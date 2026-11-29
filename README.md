@@ -43,12 +43,12 @@ en la app. `node --test tests/pricing.test.mjs` comprueba ese contrato.
 ## Mensaje de marca
 
 - **Nombre:** Menos Líos, con espacio y tilde. El dominio se escribe `menoslios.com`.
-- **Promesa principal:** «Del presupuesto al cobro, sin líos». Acompáñala con la categoría «Software de gestión para empresas de servicios».
+- **Promesa principal:** «Del presupuesto al cobro». Acompáñala con la categoría «Software de gestión para empresas de servicios».
 - **Oficina y calle:** «La oficina y el equipo, en la misma página».
 - **Por sector:** «Cada oficio tiene su ritmo».
 - **Tarifas:** «Empieza con lo que necesitas». La cuota y los módulos vienen del catálogo, no de textos de campaña.
 
-En `src/config/brand.ts` se comparte el nombre, la promesa de portada y la descripción social. Conservamos el verde, la lima y los fondos aprobados, asignados a tokens de texto y superficie en `src/styles/global.css`, junto con los activos existentes. La portada no reproduce vídeos de fondo.
+En `src/config/brand.ts` se comparte el nombre, la promesa de portada y la descripción social. Conservamos el verde, la lima y los fondos aprobados, asignados a tokens de texto y superficie en `src/styles/global.css`, junto con los activos existentes. La portada no reproduce vídeos de fondo. Onest se sirve localmente en WOFF2; su licencia SIL OFL está junto al archivo en `public/fonts/`.
 
 ## Recorrido interactivo y alcance
 
@@ -56,7 +56,7 @@ La portada muestra una simulación con datos ficticios de cuatro pasos: respuest
 agenda, borrador del parte y registro de un cobro recibido. No conecta con la app, no pide datos
 y no envía documentos ni pagos. Sin JavaScript se ven los cuatro ejemplos como contenido de
 lectura. Con JavaScript pueden abrirse con flechas, Inicio y Fin, y la animación respeta la
-preferencia de movimiento reducido.
+preferencia de movimiento reducido. Los ejemplos de jornada y cierre trimestral funcionan sin JavaScript ni llamadas de red; el CSV contiene solo los datos ficticios del periodo elegido.
 
 El texto se contrasta con los flujos `public-estimate-page`, `visit-report-editor`, `worker-paper-report`
 e `invoice-detail-page` de la app. En sectores, se distingue la emisión programada de facturas

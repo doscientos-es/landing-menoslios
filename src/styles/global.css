@@ -1,13 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: Onest;
+  src: url("/fonts/onest-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --primary: #2a4227;
   --primary-foreground: #fff;
   --primary-light: #e8f0e7;
   --accent: #bdff7b;
   --accent-foreground: #171717;
-  --background: #f8f9f7;
-  --foreground: #171717;
+  --background: #fbfbf7;
+  --foreground: #1e2820;
 }
 
 @theme inline {

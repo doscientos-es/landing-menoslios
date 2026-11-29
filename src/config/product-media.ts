@@ -11,11 +11,29 @@ export const captures = {
     height: 760,
     alt: 'Lista de presupuestos de ejemplo con estados y filtros Sin respuesta y Vigencia pasada.',
   },
+  semana: {
+    src: '/producto/semana-tecnico.webp',
+    width: 390,
+    height: 850,
+    alt: 'Mi jornada en el móvil: calendario semanal con el total de visitas hechas y previstas y el detalle por día.',
+  },
+  jornada: {
+    src: '/producto/mi-jornada.webp',
+    width: 390,
+    height: 850,
+    alt: 'Pantalla Mi jornada con la agenda y la próxima visita de ejemplo.',
+  },
   parte: {
     src: '/producto/parte-movil.webp',
     width: 390,
     height: 850,
     alt: 'Parte de visita de ejemplo en el móvil: lista de comprobaciones, notas del técnico y botón Guardar parte.',
+  },
+  trimestre: {
+    src: '/producto/facturas-trimestre.webp',
+    width: 832,
+    height: 615,
+    alt: 'Facturas emitidas filtradas por fecha: dos facturas, un total de 631 euros y la acción para descargar el CSV.',
   },
   cobros: {
     src: '/producto/cobros.webp',

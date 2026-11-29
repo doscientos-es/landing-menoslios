@@ -82,7 +82,7 @@ test('la portada conserva el hero activo y sus secciones principales', () => {
   assert.match(home, /<main\b[^>]*id="contenido"/)
   assert.match(home, /<img\b[^>]*src="\/producto\/agenda\.webp"[^>]*fetchpriority="high"/)
   assert.doesNotMatch(home, /\/fondo\.mp4/)
-  assert.match(home, /<h1[^>]*>Del presupuesto al cobro, <span[^>]*>sin líos\.<\/span><\/h1>/)
+  assert.match(home, /<h1[^>]*>Del presupuesto al cobro\.<\/h1>/)
   assert.equal((home.match(/<h1\b/g) ?? []).length, 1)
   assert.match(home, /Presupuestos, agenda, partes y cobros para empresas de servicios/)
   assert.match(home, /Elige tu oficio/)
@@ -128,12 +128,14 @@ test('Ir a mi panel enlaza al login normal en portada y sectores', () => {
 })
 
 test('las capturas reales tienen un texto alternativo y un presupuesto de transferencia pequeño', async () => {
-  assert.match(home, /pantallas reales de la aplicación con datos ficticios/)
+  assert.match(home, /pantallas reales de la aplicación con datos ficticios/i)
   for (const [file, width, height] of [
     ['agenda.webp', 1080, 760],
     ['presupuesto.webp', 1080, 760],
     ['parte-movil.webp', 390, 850],
     ['cobros.webp', 1080, 760],
+    ['semana-tecnico.webp', 390, 850],
+    ['facturas-trimestre.webp', 832, 615],
   ]) {
     const img = [...home.matchAll(/<img\b[^>]+>/g)]
       .map(([tag]) => tag)
@@ -158,7 +160,7 @@ test('dos vídeos locales solo bajo demanda con alternativa textual por rol', as
     assert.match(tag, /\bplaysinline\b/)
     assert.match(tag, /preload="none"/)
     assert.doesNotMatch(tag, /autoplay|\bloop\b/)
-    assert.ok(home.includes(`<source src="/producto/${id}.mp4" type="video/mp4">`))
+    assert.ok(home.includes(`<source src="/producto/${id}.mp4" type="video/mp4"`))
     const clip = await readFile(new URL(`../dist/producto/${id}.mp4`, import.meta.url))
     assert.equal(clip.toString('ascii', 4, 8), 'ftyp')
     assert.ok(clip.length < 110_000)
@@ -255,4 +257,16 @@ test('los precios tienen periodicidad accesible y no llevan importes estáticos'
   }
   assert.match(home, /data-base-amount><\/span>/)
   assert.match(home, /Consulta los importes en el catálogo/)
+})
+
+test('la portada carga Onest local y enlaza las dos escenas con datos de ejemplo', async () => {
+  assert.match(home, /<link rel="preload" href="\/fonts\/onest-latin\.woff2" as="font"/)
+  const font = await readFile(new URL('../dist/fonts/onest-latin.woff2', import.meta.url))
+  assert.equal(font.toString('ascii', 0, 4), 'wOF2')
+  assert.ok(font.length < 40_000)
+  assert.match(home, /href="#ejemplo-ruta"/)
+  assert.match(home, /href="#ejemplo-trimestre"/)
+  assert.match(home, /download="menos-lios-ejemplo-t2.csv"/)
+  assert.match(home, /download="menos-lios-ejemplo-t1.csv"/)
+  assert.match(home, /30 o 60 días/)
 })

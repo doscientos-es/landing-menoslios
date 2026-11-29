@@ -16,7 +16,7 @@ const mobileLinks = [...links, { id: 'preguntas', label: 'Preguntas frecuentes' 
 <header class="sticky top-0 z-20 border-b border-primary/10 bg-background shadow-sm">
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
   <div class="site-container flex min-h-17 items-center justify-between gap-2 sm:gap-4">
-    <a href="/" class="inline-flex shrink-0 items-center gap-2 rounded text-xl font-black tracking-tight text-primary sm:text-2xl" aria-label={`${brand.name}, inicio`}>
+    <a href="/" class="inline-flex shrink-0 items-center gap-2 rounded text-xl font-semibold tracking-tight text-primary sm:text-2xl" aria-label={`${brand.name}, inicio`}>
       <img alt="" src="/favicon.svg" width="28" height="28" class="hidden size-7 sm:block" />
       {brand.name}
     </a>
@@ -27,12 +27,12 @@ const mobileLinks = [...links, { id: 'preguntas', label: 'Preguntas frecuentes' 
       ))}
     </nav>
     <div class="ml-auto flex shrink-0 items-center gap-3 lg:ml-0">
-      <a href={brand.appLoginUrl} class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary/20 px-3 text-center text-xs font-bold text-primary hover:bg-primary-light sm:px-4 sm:text-sm">Ir a mi panel</a>
+      <a href={brand.appLoginUrl} class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary/20 px-3 text-center text-xs font-medium text-primary hover:bg-primary-light sm:px-4 sm:text-sm">Ir a mi panel</a>
       <div class="hidden lg:block"><DemoLink variant="primary" /></div>
     </div>
 
     <details class="lg:hidden" data-header-menu>
-      <summary aria-controls="mobile-menu-links" class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-2 rounded-lg px-2.5 text-sm font-bold text-primary hover:bg-primary-light [&::-webkit-details-marker]:hidden">
+      <summary aria-controls="mobile-menu-links" class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-2 rounded-lg px-2.5 text-sm font-medium text-primary hover:bg-primary-light [&::-webkit-details-marker]:hidden">
         <Menu class="menu-hamburger size-5 shrink-0" aria-hidden="true" />
         <X class="menu-close size-5 shrink-0" aria-hidden="true" />
         <span class="sr-only sm:not-sr-only">Menú</span>
