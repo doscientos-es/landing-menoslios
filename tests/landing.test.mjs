@@ -13,22 +13,34 @@ test('la landing utiliza la nueva marca y el dominio canónico', () => {
   assert.match(home, /<title>Software para empresas de servicios \| Menos Líos<\/title>/)
   assert.match(home, /rel="canonical" href="https:\/\/www\.menoslios\.com\/"/)
   assert.match(home, /property="og:site_name" content="Menos Líos"/)
-  assert.match(home, /name="twitter:title" content="Software para empresas de servicios \| Menos Líos"/)
+  assert.match(
+    home,
+    /name="twitter:title" content="Software para empresas de servicios \| Menos Líos"/,
+  )
   assert.doesNotMatch(home, /Ábaco|PoolOps|MenosLios|Menos Lios|abaco-logo\.svg/)
   assert.doesNotMatch(home, /href="https:\/\/abaco\.doscientos\.es\//)
 })
 
 test('las páginas de sectores tienen metadatos propios', () => {
   assert.match(sector, /<title>[^<]+ \| Menos Líos<\/title>/)
-  assert.match(sector, /rel="canonical" href="https:\/\/www\.menoslios\.com\/sectores\/electricidad"/)
+  assert.match(
+    sector,
+    /rel="canonical" href="https:\/\/www\.menoslios\.com\/sectores\/electricidad"/,
+  )
   assert.doesNotMatch(sector, /Ábaco|MenosLios|Menos Lios|abaco-logo\.svg/)
   assert.match(sector, /<h1[^>]*>Software de gestión para electricistas<\/h1>/)
-  assert.match(sector, /Prepara presupuestos de instalaciones eléctricas, reparte avisos entre técnicos/)
+  assert.match(
+    sector,
+    /Prepara presupuestos de instalaciones eléctricas, reparte avisos entre técnicos/,
+  )
   assert.match(sector, /href="\/#precios"/)
   assert.match(sector, /<footer\b/)
   assert.match(sector, /Del aviso eléctrico al parte de intervención/)
   assert.match(sector, /Materiales y cableado/)
-  assert.match(sector, /¿Puedo detallar los materiales eléctricos específicos utilizados en una avería\?/)
+  assert.match(
+    sector,
+    /¿Puedo detallar los materiales eléctricos específicos utilizados en una avería\?/,
+  )
   assert.doesNotMatch(sector, /14 días gratis|prueba gratuita/i)
 })
 
@@ -37,7 +49,10 @@ test('los sectores sin comparativa se generan correctamente', async () => {
     new URL('../dist/sectores/climatizacion/index.html', import.meta.url),
     'utf8',
   )
-  assert.match(climatizacion, /<title>Software para instaladores de climatización \| Menos Líos<\/title>/)
+  assert.match(
+    climatizacion,
+    /<title>Software para instaladores de climatización \| Menos Líos<\/title>/,
+  )
   assert.doesNotMatch(climatizacion, /undefined/)
 })
 
@@ -57,6 +72,12 @@ test('los CTA comerciales enlazan a la inscripción de la demo semanal', () => {
   }
 })
 
+test('las preguntas frecuentes enlazan al contacto de Doscientos', () => {
+  for (const html of [home, sector]) {
+    assert.match(html, /href="https:\/\/doscientos\.es\/contact"[^>]*>Contacta con nosotros<\/a>/)
+  }
+})
+
 test('la portada conserva el hero activo y sus secciones principales', () => {
   assert.match(home, /<main\b[^>]*id="contenido"/)
   assert.match(home, /<img\b[^>]*src="\/producto\/agenda\.webp"[^>]*fetchpriority="high"/)
@@ -69,10 +90,25 @@ test('la portada conserva el hero activo y sus secciones principales', () => {
   assert.doesNotMatch(home, /<video\b[^>]*autoplay/)
   assert.match(home, /href="#contenido"[^>]*>Saltar al contenido/)
   assert.match(home, /<details\b[^>]*data-header-menu/)
-  for (const step of ['Presupuesta y envía', 'Organiza las visitas', 'Deja el parte hecho', 'Factura y sigue los cobros']) {
+  for (const step of [
+    'Presupuesta y envía',
+    'Organiza las visitas',
+    'Deja el parte hecho',
+    'Factura y sigue los cobros',
+  ]) {
     assert.ok(home.includes(step), step)
   }
-  for (const id of ['en-pantalla', 'demo-producto', 'ejemplos', 'pasos', 'sectores', 'asistente', 'integraciones', 'precios', 'preguntas']) {
+  for (const id of [
+    'en-pantalla',
+    'demo-producto',
+    'ejemplos',
+    'pasos',
+    'sectores',
+    'asistente',
+    'integraciones',
+    'precios',
+    'preguntas',
+  ]) {
     assert.match(home, new RegExp(`id="${id}"`))
   }
   assert.doesNotMatch(home, /Más piscinas/)
@@ -81,7 +117,11 @@ test('la portada conserva el hero activo y sus secciones principales', () => {
 
 test('Ir a mi panel enlaza al login normal en portada y sectores', () => {
   for (const page of [home, sector]) {
-    const links = [...page.matchAll(/<a\b[^>]*href="https:\/\/app\.menoslios\.com\/entrar"[^>]*>Ir a mi panel<\/a>/g)]
+    const links = [
+      ...page.matchAll(
+        /<a\b[^>]*href="https:\/\/app\.menoslios\.com\/entrar"[^>]*>Ir a mi panel<\/a>/g,
+      ),
+    ]
     assert.ok(links.length >= 2)
     assert.doesNotMatch(page, /href="[^"]*superadmin/i)
   }
@@ -90,9 +130,14 @@ test('Ir a mi panel enlaza al login normal en portada y sectores', () => {
 test('las capturas reales tienen un texto alternativo y un presupuesto de transferencia pequeño', async () => {
   assert.match(home, /pantallas reales de la aplicación con datos ficticios/)
   for (const [file, width, height] of [
-    ['agenda.webp', 1080, 760], ['presupuesto.webp', 1080, 760], ['parte-movil.webp', 390, 850], ['cobros.webp', 1080, 760],
+    ['agenda.webp', 1080, 760],
+    ['presupuesto.webp', 1080, 760],
+    ['parte-movil.webp', 390, 850],
+    ['cobros.webp', 1080, 760],
   ]) {
-    const img = [...home.matchAll(/<img\b[^>]+>/g)].map(([tag]) => tag).find((tag) => tag.includes(`/producto/${file}`))
+    const img = [...home.matchAll(/<img\b[^>]+>/g)]
+      .map(([tag]) => tag)
+      .find((tag) => tag.includes(`/producto/${file}`))
     assert.ok(img, file)
     assert.match(img, /alt="[^"]{24,}"/)
     assert.match(img, new RegExp(`width="${width}" height="${height}"`))
@@ -155,7 +200,6 @@ test('pricing preserves the live catalogue without adding commercial buttons or 
   assert.doesNotMatch(home, /Prueba Gratuita|14 días gratis|>20€</i)
 })
 
-
 test('el recorrido se identifica como simulación y conserva los pasos sin JavaScript', () => {
   assert.match(home, /href="#demo-producto"/)
   assert.match(home, /simulación de Menos Líos con datos ficticios/)
@@ -178,10 +222,17 @@ test('los siete sectores conservan sus rutas y no ofrecen firmas legales ni cobr
     ['limpieza', 'registra cada cobro cuando lo recibas'],
   ])
   for (const [slug, texto] of sectores) {
-    const html = await readFile(new URL(`../dist/sectores/${slug}/index.html`, import.meta.url), 'utf8')
+    const html = await readFile(
+      new URL(`../dist/sectores/${slug}/index.html`, import.meta.url),
+      'utf8',
+    )
     assert.ok(html.toLowerCase().includes(texto.toLowerCase()), slug)
     assert.ok(html.includes(`https://www.menoslios.com/sectores/${slug}`), slug)
-    assert.doesNotMatch(html, /firma digital|parte certificado|certificación instantánea|cobro[s]? inmediato[s]?|cobro[s]? automátic[oa][s]?|14 días gratis/i, slug)
+    assert.doesNotMatch(
+      html,
+      /firma digital|parte certificado|certificación instantánea|cobro[s]? inmediato[s]?|cobro[s]? automátic[oa][s]?|14 días gratis/i,
+      slug,
+    )
   }
 })
 
@@ -196,7 +247,10 @@ test('el asistente explica propuestas con revisión e integraciones sin cobro au
 })
 
 test('los precios tienen periodicidad accesible y no llevan importes estáticos', () => {
-  for (const [key, label] of [['monthly', 'Mensual'], ['yearly', 'Anual']]) {
+  for (const [key, label] of [
+    ['monthly', 'Mensual'],
+    ['yearly', 'Anual'],
+  ]) {
     assert.match(home, new RegExp(`data-billing="${key}"[^>]*>${label}<`))
   }
   assert.match(home, /data-base-amount><\/span>/)

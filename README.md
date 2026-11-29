@@ -33,7 +33,8 @@ Publica el contenido de `dist/` y configura `menoslios.com` y su DNS en el prove
 
 ## Precios
 
-La sección pública consulta en cada carga `https://app.menoslios.com/api/public-pricing`.
+La sección pública consulta `https://app.menoslios.com/api/public-pricing` y guarda el catálogo validado
+en el navegador durante una hora. Si el almacenamiento no está disponible, consulta la API directamente.
 El importe base, los asientos extra y las tarifas de módulos se publican desde
 **Superadmin → Planes y precios** en la aplicación. No hay precios de reserva
 en la landing: si falla el catálogo, se puede reintentar o abrir el catálogo
@@ -48,7 +49,6 @@ en la app. `node --test tests/pricing.test.mjs` comprueba ese contrato.
 - **Tarifas:** «Empieza con lo que necesitas». La cuota y los módulos vienen del catálogo, no de textos de campaña.
 
 En `src/config/brand.ts` se comparte el nombre, la promesa de portada y la descripción social. Conservamos el verde, la lima y los fondos aprobados, asignados a tokens de texto y superficie en `src/styles/global.css`, junto con los activos existentes. La portada no reproduce vídeos de fondo.
-
 
 ## Recorrido interactivo y alcance
 

@@ -3,26 +3,68 @@ const names = {
   procurement: 'Proveedores',
   ai: 'Asistente de IA',
   mcp: 'MCP',
-};
-const validAmount = (value) => Number.isSafeInteger(value) && value > 0;
+}
+const validAmount = (value) => Number.isSafeInteger(value) && value > 0
+const cacheLifetime = 60 * 60 * 1000
 
-// Live catalogue: no fallback amounts and no private credentials in the landing.
-export async function loadPricing(endpoint, fetcher = fetch) {
-  const response = await fetcher(endpoint, {
-    credentials: 'omit',
-    signal: AbortSignal.timeout(6000),
-  });
-  if (!response.ok) throw new Error('Pricing unavailable');
-  const value = await response.json();
-  const base = ['base_monthly_cents', 'base_yearly_cents', 'seat_monthly_cents', 'seat_yearly_cents'];
+function validatePricing(value) {
+  const base = [
+    'base_monthly_cents',
+    'base_yearly_cents',
+    'seat_monthly_cents',
+    'seat_yearly_cents',
+  ]
   if (!value || !base.every((key) => validAmount(value[key])) || !Array.isArray(value.modules))
-    throw new Error('Invalid catalogue');
+    throw new Error('Invalid catalogue')
   const modules = value.modules
     .filter((rate) => rate && Object.hasOwn(names, rate.code))
     .map((rate) => {
-      if (!validAmount(rate.monthly_cents) || !validAmount(rate.yearly_cents) ||
-          (rate.unit !== 'company' && rate.unit !== 'person')) throw new Error('Invalid module');
-      return { ...rate, name: names[rate.code] };
-    });
-  return { ...value, modules };
+      if (
+        !validAmount(rate.monthly_cents) ||
+        !validAmount(rate.yearly_cents) ||
+        (rate.unit !== 'company' && rate.unit !== 'person')
+      )
+        throw new Error('Invalid module')
+      return { ...rate, name: names[rate.code] }
+    })
+  return { ...value, modules }
+}
+
+function browserStorage() {
+  try {
+    return globalThis.localStorage
+  } catch {
+    return undefined
+  }
+}
+
+// Cache only validated public rates. Storage may be unavailable or disabled.
+export async function loadPricing(
+  endpoint,
+  fetcher = fetch,
+  { storage = browserStorage(), now = Date.now } = {},
+) {
+  const key = `menoslios:pricing:${endpoint}`
+  try {
+    const cached = JSON.parse(storage?.getItem(key) ?? 'null')
+    const age = now() - cached?.storedAt
+    if (Number.isFinite(age) && age >= 0 && age < cacheLifetime)
+      return validatePricing(cached.value)
+  } catch {
+    // Ignore corrupt or inaccessible cache entries and fetch the current catalogue.
+  }
+
+  const response = await fetcher(endpoint, {
+    credentials: 'omit',
+    signal: AbortSignal.timeout(6000),
+  })
+  if (!response.ok) throw new Error('Pricing unavailable')
+  const value = await response.json()
+  const pricing = validatePricing(value)
+  try {
+    storage?.setItem(key, JSON.stringify({ storedAt: now(), value }))
+  } catch {
+    /* Continue without cache. */
+  }
+  return pricing
 }
