@@ -8,16 +8,16 @@ const app = new URL(brand.appLoginUrl).origin;
   <div class="site-container py-16 sm:py-22">
     <div class="mb-7 flex flex-wrap items-end justify-between gap-5 sm:mb-9">
       <div>
-        <h2 class="text-3xl font-black tracking-tight text-primary sm:text-5xl" id="pricing-title">Precios</h2>
+        <h2 class="text-3xl font-semibold tracking-tight text-primary sm:text-5xl" id="pricing-title">Precios</h2>
         <p class="mt-3 max-w-[54ch] leading-relaxed text-gray-700">Empieza con una persona. Añade usuarios o módulos cuando los necesites.</p>
       </div>
-      <a class="inline-flex min-h-11 items-center text-sm font-bold text-primary underline underline-offset-4" href={`${app}/precios`}>Ver catálogo completo</a>
+      <a class="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4" href={`${app}/precios`}>Ver catálogo completo</a>
     </div>
 
     <div class="pricing" data-pricing-endpoint={`${app}/api/public-pricing`}>
       <article class="plan" aria-labelledby="base-price-title">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="text-xl font-bold" id="base-price-title">Plan base</h3>
+          <h3 class="text-xl font-medium" id="base-price-title">Plan base</h3>
           <div class="period" role="group" aria-label="Periodicidad de pago" data-period hidden>
             <button type="button" aria-pressed="true" data-billing="monthly">Mensual</button>
             <button type="button" aria-pressed="false" data-billing="yearly">Anual</button>
@@ -43,11 +43,11 @@ const app = new URL(brand.appLoginUrl).origin;
       </article>
 
       <article class="extras" aria-labelledby="module-price-title">
-        <h3 class="text-xl font-bold text-primary" id="module-price-title">Módulos opcionales</h3>
+        <h3 class="text-xl font-medium text-primary" id="module-price-title">Módulos opcionales</h3>
         <p class="mt-2 text-sm text-gray-700">Se suman al plan base. El asistente se cobra por usuario.</p>
         <ul class="module-list" data-module-prices hidden></ul>
         <p class="mt-4 text-sm text-gray-600" data-no-modules hidden>No hay módulos publicados en este momento.</p>
-        <button type="button" class="mt-4 min-h-11 text-sm font-bold text-primary underline underline-offset-4" data-pricing-retry hidden>Reintentar carga</button>
+        <button type="button" class="mt-4 min-h-11 text-sm font-medium text-primary underline underline-offset-4" data-pricing-retry hidden>Reintentar carga</button>
       </article>
     </div>
     <p class="mt-4 text-sm text-gray-700">Importes sin IVA.</p>
@@ -55,23 +55,23 @@ const app = new URL(brand.appLoginUrl).origin;
 </section>
 
 <style is:global>
-  .pricing{display:grid;gap:1rem}
+  .pricing{display:grid;gap:clamp(1rem,4vw,3.25rem);align-items:start}
   @media(min-width:64rem){.pricing{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}}
-  .pricing .plan,.pricing .extras{min-width:0;border-radius:1.25rem;padding:clamp(1.1rem,3.3vw,2.1rem)}
+  .pricing .plan,.pricing .extras{min-width:0;border-radius:.6rem;padding:clamp(1.1rem,3.3vw,2.1rem)}
   .pricing .plan{color:#fff;background:#243b26}
-  .pricing .extras{background:#fff;border:1px solid #dce5d7}
+  .pricing .extras{padding-inline:0}
   .pricing .period{display:flex;gap:.12rem;padding:.2rem;border-radius:2rem;border:1px solid #718672;background:#142c1c}
   .pricing [hidden]{display:none!important}
-  .pricing .period button{border-radius:2rem;padding:.25rem .66rem;min-height:2.75rem;color:#fff;font-size:.8125rem;font-weight:750}
+  .pricing .period button{border-radius:2rem;padding:.25rem .66rem;min-height:2.75rem;color:#fff;font-size:.8125rem;font-weight:550}
   .pricing .period button[aria-pressed=true]{background:#e2f1d9;color:#21371f}
-  .pricing .price{font-size:clamp(2.45rem,6vw,4.75rem);font-weight:850;line-height:1.02;letter-spacing:-.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .pricing .price{font-size:clamp(2.45rem,6vw,4.75rem);font-weight:550;line-height:1.02;letter-spacing:-.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
   .pricing .inclusions{list-style:none;padding:1rem 0 0;margin:1.15rem 0 0;border-top:1px solid #65816a;display:grid;gap:.55rem;font-size:.9rem}
   .pricing .inclusions li{display:flex;gap:.55rem;align-items:center}
   .pricing .seat{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem .75rem;border-top:1px solid #65816a;margin-top:1.2rem;padding-top:1rem;font-size:.875rem}
   .pricing .module-list{list-style:none;margin:1rem 0 0;padding:0}
   .pricing .module-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .7rem;align-items:start;padding:.8rem .1rem;border-top:1px solid #e1e9dc;color:#293929}
-  .pricing .module-list li[data-ai]{background:#e9f3e2;border:1px solid #dbe8d4;border-radius:.65rem;padding:.65rem .6rem;margin-bottom:.3rem}
-  .pricing .module-list .rate{text-align:right;overflow-wrap:anywhere;font-weight:800;font-variant-numeric:tabular-nums}
+  .pricing .module-list li[data-ai]{background:#e5eddf;padding:.8rem .55rem}
+  .pricing .module-list .rate{text-align:right;overflow-wrap:anywhere;font-weight:550;font-variant-numeric:tabular-nums}
   .pricing .module-list small{font-size:.75rem;color:#465547}
   @media (max-width:23rem){.pricing .module-list li{grid-template-columns:minmax(0,1fr)}.pricing .module-list .rate{text-align:left}}
   @media (prefers-reduced-motion:no-preference){.pricing .period button{transition:background-color 140ms ease,color 140ms ease}}
