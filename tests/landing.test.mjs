@@ -303,6 +303,10 @@ test('los precios tienen periodicidad accesible y no llevan importes estáticos'
   assert.match(home, /aria-pressed="false" data-billing="monthly"/)
   assert.match(home, /aria-pressed="true" data-billing="yearly"/)
   assert.match(home, /data-base-amount><\/span>/)
+  assert.match(home, /data-base-unit>\/mes<\/span>/)
+  assert.match(home, /<summary>Detalles de pago<\/summary>/)
+  assert.match(home, /data-payment-charge><\/p>/)
+  assert.match(home, /data-price-savings hidden><\/p>/)
   assert.match(home, /Consulta el precio del plan base en el catálogo/)
 })
 

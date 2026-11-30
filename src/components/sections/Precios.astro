@@ -34,11 +34,18 @@ const included = [
           <p class="mt-5 text-sm" data-price-status role="status">Consulta el precio del plan base en el catálogo.</p>
           <div class="mt-5" data-base-prices hidden aria-live="polite" aria-atomic="true">
             <p class="mb-1 text-sm font-medium">Desde</p>
-            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0">
-              <span class="price" data-base-amount></span>
-              <span class="text-base text-white/80" data-base-unit></span>
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <div class="inline-flex min-w-0 items-baseline gap-x-0.5">
+                <span class="price" data-base-amount></span>
+                <span class="shrink-0 text-base text-white/80" data-base-unit>/mes</span>
+              </div>
+              <span class="text-sm font-medium text-white/90" data-base-detail></span>
             </div>
-            <p class="mt-2 min-h-6 text-sm text-white/88" data-base-detail></p>
+            <p class="savings mt-3" data-price-savings hidden></p>
+            <details class="payment-details mt-2">
+              <summary>Detalles de pago</summary>
+              <p class="max-w-[38ch] pb-2 text-sm leading-relaxed text-white/88" data-payment-charge></p>
+            </details>
           </div>
           <button type="button" class="mt-4 min-h-11 text-sm font-medium underline underline-offset-4" data-pricing-retry hidden>Reintentar carga</button>
         </div>
@@ -79,39 +86,39 @@ const included = [
   .pricing .inclusions li svg{margin-top:.1rem}
   .pricing .details-cta{display:inline-flex;min-height:2.75rem;align-items:center;border-radius:9999px;background:#e2f1d9;padding:.65rem 1rem;color:#21371f;font-size:.875rem;font-weight:600;text-decoration:none}
   .pricing .details-cta:hover{background:#fff}
+  .pricing .savings{display:inline-block;border-radius:9999px;background:#e2f1d9;color:#21371f;padding:.3rem .7rem;font-size:.8125rem;font-weight:600}
+  .pricing .payment-details summary{width:fit-content;min-height:2.75rem;align-content:center;cursor:pointer;font-size:.875rem;text-decoration:underline;text-underline-offset:.2em;color:#fff}
   @media (prefers-reduced-motion:no-preference){.pricing .period button{transition:background-color 140ms ease,color 140ms ease}}
 </style>
 
 <script>
-  import { loadPricing } from '../../config/pricing.mjs';
+  import { loadPricing, pricingPresentation } from '../../config/pricing.mjs';
   type Period = 'monthly' | 'yearly';
   for (const root of document.querySelectorAll<HTMLElement>('[data-pricing-endpoint]')) {
     const endpoint = root.dataset.pricingEndpoint;
     const amounts = root.querySelector<HTMLElement>('[data-base-prices]');
     const amount = root.querySelector<HTMLElement>('[data-base-amount]');
-    const unit = root.querySelector<HTMLElement>('[data-base-unit]');
     const detail = root.querySelector<HTMLElement>('[data-base-detail]');
+    const badge = root.querySelector<HTMLElement>('[data-price-savings]');
+    const charge = root.querySelector<HTMLElement>('[data-payment-charge]');
     const periodGroup = root.querySelector<HTMLElement>('[data-period]');
     const periodButtons = root.querySelectorAll<HTMLButtonElement>('[data-billing]');
     const status = root.querySelector<HTMLElement>('[data-price-status]');
     const retry = root.querySelector<HTMLButtonElement>('[data-pricing-retry]');
-    if (!endpoint || !amounts || !amount || !unit || !detail || !periodGroup || !status || !retry) continue;
+    if (!endpoint || !amounts || !amount || !detail || !badge || !charge || !periodGroup || !status || !retry) continue;
 
     let pricing: Awaited<ReturnType<typeof loadPricing>> | undefined;
     let period: Period =
       periodGroup.querySelector<HTMLElement>('[aria-pressed="true"]')?.dataset.billing === 'monthly' ? 'monthly' : 'yearly';
-    const euros = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
-    const money = (cents: number) => euros.format(cents / 100);
 
     function render() {
       if (!pricing) return;
-      const monthly = period === 'monthly';
-      const saving = pricing.base_monthly_cents * 12 - pricing.base_yearly_cents;
-      amount!.textContent = money(monthly ? pricing.base_monthly_cents : pricing.base_yearly_cents);
-      unit!.textContent = monthly ? '/ mes' : '/ año';
-      detail!.textContent = monthly
-        ? 'Un pago cada mes.'
-        : [`Un único pago anual. Equivale a ${money(Math.round(pricing.base_yearly_cents / 12))} al mes.`, saving > 0 ? `Ahorras ${money(saving)} al año en el plan base.` : ''].filter(Boolean).join(' ');
+      const value = pricingPresentation(pricing, period);
+      amount!.textContent = value.amount;
+      detail!.textContent = value.qualifier;
+      badge!.textContent = value.badge;
+      badge!.hidden = !value.badge;
+      charge!.textContent = value.charge;
       for (const button of periodButtons) button.setAttribute('aria-pressed', String(button.dataset.billing === period));
       amounts!.hidden = false;
       periodGroup!.hidden = false;

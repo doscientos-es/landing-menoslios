@@ -3,8 +3,8 @@ const assert = require('node:assert/strict')
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const base = new URL(process.env.BASE_URL || 'http://127.0.0.1:4193/')
 const catalogue = {
-  base_monthly_cents: 3900,
-  base_yearly_cents: 39000,
+  base_monthly_cents: 3480,
+  base_yearly_cents: 34800,
   seat_monthly_cents: 800,
   seat_yearly_cents: 9600,
   modules: [
@@ -59,9 +59,21 @@ async function main() {
     assert.equal(await annual.evaluate((e) => e === document.activeElement), true)
     assert.equal(await annual.getAttribute('aria-pressed'), 'true')
     assert.equal(await monthly.getAttribute('aria-pressed'), 'false')
-    assert.match(await section.locator('[data-base-amount]').innerText(), /^390,00/)
-    assert.match(await section.locator('[data-base-unit]').innerText(), /\/ año/)
-    assert.match(await section.locator('[data-base-detail]').innerText(), /32,50.*78,00/)
+    const amount = section.locator('[data-base-amount]')
+    const detail = section.locator('[data-base-detail]')
+    const charge = section.locator('[data-payment-charge]')
+    const badge = section.locator('[data-price-savings]')
+    const payment = section.locator('summary').filter({ hasText: 'Detalles de pago' })
+    assert.match(await amount.innerText(), /^29\s*€$/)
+    assert.equal(await section.locator('[data-base-unit]').innerText(), '/mes')
+    assert.equal(await detail.innerText(), 'con pago anual')
+    assert.equal(await badge.innerText(), '2 meses de ahorro')
+    assert.equal(await charge.isVisible(), false)
+    assert.doesNotMatch(await section.innerText(), /348/)
+    await payment.focus()
+    await payment.press('Enter')
+    assert.equal(await charge.isVisible(), true)
+    assert.match(await charge.innerText(), /348\s*€ sin IVA en un único pago al año/)
     assert.equal(await section.locator('[data-module-prices]').count(), 0)
     assert.doesNotMatch(
       await section.innerText(),
@@ -71,12 +83,16 @@ async function main() {
     await monthly.press('Enter')
     assert.equal(await monthly.getAttribute('aria-pressed'), 'true')
     assert.equal(await annual.getAttribute('aria-pressed'), 'false')
-    assert.match(await section.locator('[data-base-amount]').innerText(), /^39,00/)
-    assert.match(await section.locator('[data-base-detail]').innerText(), /Un pago cada mes/)
+    assert.match(await amount.innerText(), /^34,80\s*€$/)
+    assert.equal(await detail.innerText(), 'con pago mensual')
+    assert.equal(await badge.isVisible(), false)
+    assert.match(await charge.innerText(), /34,80\s*€ sin IVA cada mes/)
     await annual.focus()
     await annual.press('Space')
     assert.equal(await annual.getAttribute('aria-pressed'), 'true')
-    assert.match(await section.locator('[data-base-amount]').innerText(), /^390,00/)
+    assert.match(await amount.innerText(), /^29\s*€$/)
+    assert.equal(await detail.innerText(), 'con pago anual')
+    assert.match(await charge.innerText(), /348\s*€ sin IVA en un único pago al año/)
 
     const ai = page.locator('#asistente')
     assert.equal(await ai.locator('details[open]').count(), 1)

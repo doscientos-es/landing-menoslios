@@ -68,3 +68,38 @@ export async function loadPricing(
   }
   return pricing
 }
+
+const euros = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' })
+const wholeEuros = new Intl.NumberFormat('es-ES', {
+  style: 'currency',
+  currency: 'EUR',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+})
+const money = (cents) => (cents % 100 === 0 ? wholeEuros : euros).format(cents / 100)
+
+export function pricingPresentation(pricing, period) {
+  const monthly = pricing.base_monthly_cents
+  const yearly = pricing.base_yearly_cents
+  if (period === 'monthly') {
+    return {
+      amount: money(monthly),
+      qualifier: 'con pago mensual',
+      charge: `Se cobran ${money(monthly)} sin IVA cada mes.`,
+      badge: '',
+    }
+  }
+
+  const savings = BigInt(monthly) * 12n - BigInt(yearly)
+  return {
+    amount: `${yearly % 12 ? '≈ ' : ''}${money(Math.round(yearly / 12))}`,
+    qualifier: 'con pago anual',
+    charge: `Se cobran ${money(yearly)} sin IVA en un único pago al año.`,
+    badge:
+      savings === BigInt(monthly) * 2n
+        ? '2 meses de ahorro'
+        : savings > 0n
+          ? `Ahorra ${money(Number(savings))} al año`
+          : '',
+  }
+}
