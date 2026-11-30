@@ -78,7 +78,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
       'status-parte': workStatus, 'status-factura': invoiceStatus,
     };
     const visible: Record<string, boolean> = {
-      question: state.asked, 'quote-open': !accepted,
+      question: state.asked, 'quote-open': !accepted, 'quote-status': state.quote !== 'pending',
       'needs-quote': !accepted, 'can-assign': accepted && !assigned, assigned,
       'needs-visit': !assigned, 'has-visit': assigned, 'part-open': !state.closed,
       'part-checking': !state.saved && !state.closed, 'part-closed': state.closed, 'needs-part': !state.closed,

@@ -35,6 +35,9 @@ async function smoke() {
     assert.equal(await section.getByText('Así va el trabajo').count(), 0)
     assert.equal(await section.getByRole('button', { name: 'Reiniciar ejemplo' }).count(), 0)
     assert.equal(await activePanel.count(), 1)
+    const firstAction = await activePanel.getByRole('button', { name: 'Aceptar presupuesto' }).boundingBox()
+    assert.ok(firstAction && firstAction.y >= 0 && firstAction.y + firstAction.height <= 740,
+      'La primera acción debe caber al abrir el enlace directo a 320×740')
     assert.equal(await activePanel.evaluate((panel) => getComputedStyle(panel).animationName), 'none')
 
     for (const width of [320, 390, 768, 1280]) {
