@@ -1,5 +1,6 @@
 ---
-import { ArrowLeft, ArrowRight, Check, MousePointer2, Pause, Play } from '@lucide/astro';
+import { ArrowLeft, ArrowRight, Check, MousePointer2, Pause, Play, ZoomIn } from '@lucide/astro';
+import ZoomableImage from '../ui/ZoomableImage.astro';
 import { walkthroughs } from '../../config/product-media';
 ---
 
@@ -58,6 +59,9 @@ import { walkthroughs } from '../../config/product-media';
                   </button>
                 ))}
               </div>
+              <button type="button" class="image-zoom-trigger tour-zoom" data-image-zoom aria-haspopup="dialog" aria-controls="image-zoom" aria-label={`Ampliar captura: ${stepTitle}`}>
+                <ZoomIn size={20} aria-hidden="true" />
+              </button>
             </figure>
 
             <div class="tour-note">
@@ -76,7 +80,7 @@ import { walkthroughs } from '../../config/product-media';
                     {facts && <dl class="tour-facts">
                       {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
                     </dl>}
-                    {photo && <img class="tour-result-photo" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />}
+                    {photo && <ZoomableImage {...photo} class="tour-result-photo" badge={false} />}
                     {link && <a class="tour-result-link" href={link.href}>{link.label} <ArrowRight size={15} aria-hidden="true" /></a>}
                   </div>
                 ))}
@@ -146,6 +150,7 @@ import { walkthroughs } from '../../config/product-media';
   .tour-shot img { display: block; width: 100%; max-width: none; height: auto; }
   .tour-screen-mobile { min-height: 13.5rem; background: #dde9d9; }
   .tour-screen-mobile .tour-shot { left: 50%; width: min(100%, 18rem); transform: translate(-50%, calc(-1 * var(--tour-pan, 58%))); }
+  .tour-zoom { position: absolute; inset-block-end: .5rem; inset-inline-end: .5rem; z-index: 1; }
   .tour-target {
     position: absolute; inset-inline-start: var(--x); top: var(--y); width: var(--w); height: var(--h); min-width: 44px; min-height: 44px;
     transform: translate(-50%, -50%); border: 2px solid #345e2e; border-radius: .45rem; background: #9bf27618;
@@ -175,6 +180,7 @@ import { walkthroughs } from '../../config/product-media';
   .tour-facts dd { font-weight: 650; }
   .tour-result-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; margin-inline-start: 1.3rem; text-decoration: underline; text-underline-offset: .2em; font-size: .8rem; }
   .tour-result-link svg { flex: none; }
+  .tour-result-photo :global(img) { border-radius: .3rem; }
   .tour-result-photo { width: 6rem; height: auto; margin-inline-start: 1.3rem; border-radius: .3rem; }
   .tour-footer { gap: .4rem .7rem; padding-block-start: .7rem; }
   .tour-arrows { display: flex; align-items: center; gap: .35rem; margin-inline-start: auto; }

@@ -1,6 +1,7 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight, ZoomIn } from '@lucide/astro';
 import { captures } from '../../config/product-media';
+import ZoomableImage from '../ui/ZoomableImage.astro';
 import RecorridoGuiado from './RecorridoGuiado.astro';
 
 const views = [
@@ -15,9 +16,7 @@ const views = [
 
   <div class="product-lead">
     <figure class="product-mobile">
-      <a class="product-preview" href={captures.semana.src} aria-label="Ampliar captura del resumen semanal">
-        <img src={captures.semana.src} alt={captures.semana.alt} width={captures.semana.width} height={captures.semana.height} loading="lazy" decoding="async" />
-      </a>
+      <ZoomableImage {...captures.semana} class="product-preview" badge={false} />
       <figcaption>
         <h3>La semana del técnico</h3>
         <p>Consulta las visitas hechas y las que quedan por hacer. Abre la dirección de la próxima visita en Maps desde el móvil.</p>
@@ -28,21 +27,19 @@ const views = [
       <h3>El cierre del trimestre</h3>
       <p>Filtra las facturas por fecha de emisión. El total y el CSV corresponden a las facturas que ves. Para preparar renovaciones, exporta los contratos que vencen en los próximos 30 o 60 días.</p>
       <a href="#ejemplo-trimestre">Probar el filtro y el CSV <ArrowUpRight size={15} aria-hidden="true" /></a>
-      <a class="product-preview office-preview" href={captures.trimestre.src} aria-label="Ampliar captura de facturas del trimestre">
-        <img src={captures.trimestre.src} alt={captures.trimestre.alt} width={captures.trimestre.width} height={captures.trimestre.height} loading="lazy" decoding="async" />
-      </a>
+      <ZoomableImage {...captures.trimestre} class="product-preview office-preview" />
     </div>
   </div>
 
   <ul class="product-gallery" aria-label="Más pantallas de la aplicación">
     {views.map(({ name, copy, capture }) => (
       <li>
-        <a href={capture.src} class="gallery-link" aria-label={`Abrir captura de ${name}`}>
-          <div class="gallery-media">
+        <button type="button" class="gallery-link image-zoom-trigger" data-image-zoom aria-haspopup="dialog" aria-controls="image-zoom" aria-label={`Ampliar captura de ${name}`}>
+          <span class="gallery-media">
             <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" decoding="async" />
-          </div>
-          <span>{name} <ArrowUpRight size={15} aria-hidden="true" /></span>
-        </a>
+          </span>
+          <span class="gallery-label">{name} <ZoomIn size={17} aria-hidden="true" /></span>
+        </button>
         <p>{copy}</p>
       </li>
     ))}
@@ -52,11 +49,11 @@ const views = [
 <style>
   .product-lead { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(1.5rem,4vw,4rem); }
   .product-mobile { display:grid; align-self:center; grid-template-columns:minmax(4rem,7rem) minmax(0,1fr); align-items:center; gap:clamp(.85rem,3vw,2rem); background:#e9efe4; padding:clamp(1rem,3.5vw,2.5rem); }
-  .product-preview { display:block; }
-  .product-mobile img { width:100%; height:auto; border-radius:.5rem; }
+  .product-preview { display:block; width:100%; }
+  .product-mobile :global(img) { width:100%; height:auto; border-radius:.5rem; }
   .product-office { align-self:center; }
   .office-preview { margin-top:.7rem; }
-  .office-preview img { width:100%; height:auto; border-radius:.45rem; }
+  .office-preview :global(img) { width:100%; height:auto; border-radius:.45rem; }
   .product-lead h3 { color:var(--primary); font-size:clamp(1.2rem,2.5vw,1.8rem); line-height:1.16; font-weight:550; letter-spacing:-.025em; }
   .product-lead p { max-width:42ch; margin-top:.7rem; color:#435448; line-height:1.55; }
   .product-lead a:not(.product-preview) { display:inline-flex; gap:.35rem; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:.25em; color:var(--primary); font-size:.9rem; }
@@ -64,8 +61,9 @@ const views = [
   .product-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem 1rem; margin-block:2.75rem; }
   .gallery-media { display:grid; place-items:center; overflow:hidden; aspect-ratio:1.55; padding:.65rem; background:#edf2e9; border-radius:.4rem; }
   .gallery-media img { width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; border-radius:.2rem; min-height:0; }
-  .gallery-link span { display:flex; min-height:44px; align-items:center; gap:.35rem; color:var(--primary); font-weight:550; line-height:1.25; }
-  .gallery-link:hover span { text-decoration:underline; text-underline-offset:.23em; }
+  .gallery-link { width:100%; text-align:start; }
+  .gallery-link .gallery-label { display:flex; min-height:44px; align-items:center; gap:.35rem; color:var(--primary); font-weight:550; line-height:1.25; }
+  .gallery-link:hover .gallery-label { text-decoration:underline; text-underline-offset:.23em; }
   .product-gallery p { color:#435448; font-size:.875rem; line-height:1.5; }
   @media (min-width:48rem) { .product-lead { grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); } .product-gallery { grid-template-columns:repeat(4,minmax(0,1fr)); margin-block:3.5rem; } }
   @media (min-width:64rem) { .product-mobile { grid-template-columns:minmax(0,10rem) minmax(0,1fr); } }

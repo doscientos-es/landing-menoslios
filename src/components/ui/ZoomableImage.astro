@@ -1,0 +1,21 @@
+---
+import { ZoomIn } from '@lucide/astro';
+
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  class?: string;
+  imageClass?: string;
+  eager?: boolean;
+  badge?: boolean;
+}
+const { src, alt, width, height, class: className, imageClass, eager = false, badge = true } = Astro.props;
+---
+<button type="button" class:list={['image-zoom-trigger image-zoom-thumb', className]}
+  data-image-zoom aria-haspopup="dialog" aria-controls="image-zoom" aria-label={`Ampliar imagen: ${alt}`}>
+  <img {src} {alt} {width} {height} class={imageClass} loading={eager ? undefined : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined} decoding="async" />
+  {badge && <span class="image-zoom-badge" aria-hidden="true"><ZoomIn size={20} /></span>}
+</button>

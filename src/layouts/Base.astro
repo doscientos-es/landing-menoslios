@@ -1,4 +1,5 @@
 ---
+import ImageZoom from '../components/ui/ImageZoom.astro';
 import { brand } from '../config/brand';
 import { canonicalUrl, seo } from '../config/seo';
 
@@ -62,5 +63,6 @@ const json = schema && JSON.stringify(schema).replaceAll('<', '\\u003c');
   </head>
   <body class="selection:bg-primary selection:text-white bg-background font-primary text-foreground">
     <slot />
+    <ImageZoom />
   </body>
 </html>

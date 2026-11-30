@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
+import ZoomableImage from '../../components/ui/ZoomableImage.astro';
 import DemoLink from '../../components/ui/DemoLink.astro';
 import PreguntaFrecuente from '../../components/ui/PreguntaFrecuente.astro';
 import { brand } from '../../config/brand';
@@ -65,7 +66,7 @@ const preguntas = faq_sector?.length ? faq_sector : [
           </div>
         </div>
         <figure class="min-w-0 rounded-2xl border border-white/20 bg-white/8 p-3">
-          <img src={editorial.image} alt={editorial.imageAlt} width={isMobileScreen ? 390 : 1080} height={isMobileScreen ? 850 : 760} decoding="async" fetchpriority="high" class:list={['mx-auto block h-auto rounded-lg', isMobileScreen ? 'w-[min(100%,13rem)]' : 'w-full']} />
+          <ZoomableImage src={editorial.image} alt={editorial.imageAlt} width={isMobileScreen ? 390 : 1080} height={isMobileScreen ? 850 : 760} eager class={isMobileScreen ? "mx-auto w-[min(100%,13rem)]" : "w-full"} imageClass="h-auto w-full rounded-lg" />
         </figure>
       </div>
     </section>
@@ -76,7 +77,7 @@ const preguntas = faq_sector?.length ? faq_sector : [
       {caso_uso && (
         <div class="mt-6 grid gap-4 sm:grid-cols-2">
           <article class="overflow-hidden rounded-2xl bg-primary text-primary-foreground">
-            {contextPhoto && <img src={contextPhoto.src} alt={contextPhoto.alt} width={contextPhoto.width} height={contextPhoto.height} loading="lazy" decoding="async" class="aspect-[2/1] w-full object-cover" />}
+            {contextPhoto && <ZoomableImage {...contextPhoto} class="w-full" imageClass="aspect-[2/1] w-full object-cover" />}
             <p class="max-w-[54ch] p-6 leading-relaxed text-white/95">{caso_uso.descripcion}</p>
           </article>
           <div class="rounded-2xl border border-primary/10 bg-white p-6">
