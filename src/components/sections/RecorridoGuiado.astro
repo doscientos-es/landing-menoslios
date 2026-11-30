@@ -38,34 +38,48 @@ import { walkthroughs } from '../../config/product-media';
           ))}
         </ol>
 
-        {steps.map(({ title: stepTitle, description, capture, hotspot, action, outcome }, index) => (
+        {steps.map(({ title: stepTitle, description, capture, actions }, index) => (
           <div
             class="tour-scene"
             data-tour-scene={index}
             hidden={index !== 0}
             data-tour-title={stepTitle}
-            data-tour-result-text={outcome}
           >
-            <figure class:list={['tour-screen', id === 'tecnico' && 'tour-screen-mobile']}>
+            <figure class:list={['tour-screen', id === 'tecnico' && 'tour-screen-mobile']} style={`--tour-pan:${actions[0].pan ?? 0}%`} data-tour-screen>
               <div class="tour-shot">
                 <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" decoding="async" />
-                <button type="button" class="tour-target" data-tour-reveal
-                  aria-label={action}
-                  aria-pressed="false"
-                  style={`--x:${hotspot[0]}%;--y:${hotspot[1]}%;--w:${hotspot[2]}%;--h:${hotspot[3]}%`}
-                >
-                  <span class="tour-target-icon"><MousePointer2 size={15} aria-hidden="true" /></span>
-                </button>
+                {actions.map(({ label, hotspot }, actionIndex) => hotspot && (
+                  <button type="button" class="tour-target" data-tour-target={actionIndex} hidden={actionIndex !== 0}
+                    aria-label={`Destacar ${label}`}
+                    aria-pressed="false"
+                    style={`--x:${hotspot[0]}%;--y:${hotspot[1]}%;--w:${hotspot[2]}%;--h:${hotspot[3]}%`}
+                  >
+                    <span class="tour-target-icon"><MousePointer2 size={15} aria-hidden="true" /></span>
+                  </button>
+                ))}
               </div>
             </figure>
 
             <div class="tour-note">
               <p class="tour-number">Paso {index + 1} de {steps.length}</p>
-              <h4>{stepTitle}</h4>
+              <h3>{stepTitle}</h3>
               <p>{description}</p>
+              <div class="tour-actions" role="group" aria-label={`Acciones: ${stepTitle}`}>
+                {actions.map(({ label, pan }, actionIndex) => (
+                  <button type="button" data-tour-action={actionIndex} data-tour-pan={pan} aria-pressed="false">{label}</button>
+                ))}
+              </div>
               <div class="tour-feedback-slot">
-                <div class="tour-feedback" data-tour-result hidden><Check size={17} aria-hidden="true" />{outcome}</div>
-                <p class="tour-hint" data-tour-hint>Selecciona la zona destacada para ver qué pasa.</p>
+                {actions.map(({ outcome, facts, link, photo }, actionIndex) => (
+                  <div data-tour-result={actionIndex} data-tour-result-text={outcome} hidden>
+                    <p class="tour-feedback"><Check size={17} aria-hidden="true" />{outcome}</p>
+                    {facts && <dl class="tour-facts">
+                      {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+                    </dl>}
+                    {photo && <img class="tour-result-photo" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />}
+                    {link && <a class="tour-result-link" href={link.href}>{link.label} <ArrowRight size={15} aria-hidden="true" /></a>}
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -88,7 +102,7 @@ import { walkthroughs } from '../../config/product-media';
         <div>
           <h3>{title}</h3>
           <ol>
-            {steps.map(({ title: stepTitle, description, outcome }) => <li><strong>{stepTitle}.</strong> {description} {outcome}</li>)}
+            {steps.map(({ title: stepTitle, description, actions }) => <li><strong>{stepTitle}.</strong> {description}<ul>{actions.map(({ label, outcome }) => <li><strong>{label}.</strong> {outcome}</li>)}</ul></li>)}
           </ol>
         </div>
       ))}
@@ -126,12 +140,12 @@ import { walkthroughs } from '../../config/product-media';
   .tour-progress button span { color: #5b7257; font-variant-numeric: tabular-nums; }
   .tour-progress button:hover { background: #e3ede0; }
   .tour-progress button[aria-current="step"] { border-color: var(--primary); color: var(--primary); font-weight: 650; }
-  .tour-scene { display: grid; min-width: 0; gap: .85rem; }
-  .tour-screen { position: relative; margin: 0; overflow: hidden; isolation: isolate; aspect-ratio: 1.56; min-height: 10rem; background: #f6f7f3; border-radius: .5rem; }
-  .tour-shot { position: absolute; left: -31.25%; top: 0; width: 133.33%; }
+  .tour-scene { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: .85rem; }
+  .tour-screen { position: relative; min-width: 0; width: 100%; margin: 0; overflow: hidden; isolation: isolate; aspect-ratio: 1.56; min-height: 10rem; background: #f6f7f3; border-radius: .5rem; }
+  .tour-shot { position: absolute; left: -31.25%; top: 0; width: 133.33%; transform: translateY(calc(-1 * var(--tour-pan, 0%))); }
   .tour-shot img { display: block; width: 100%; max-width: none; height: auto; }
   .tour-screen-mobile { min-height: 13.5rem; background: #dde9d9; }
-  .tour-screen-mobile .tour-shot { left: 50%; width: min(100%, 18rem); transform: translate(-50%, -58%); }
+  .tour-screen-mobile .tour-shot { left: 50%; width: min(100%, 18rem); transform: translate(-50%, calc(-1 * var(--tour-pan, 58%))); }
   .tour-target {
     position: absolute; inset-inline-start: var(--x); top: var(--y); width: var(--w); height: var(--h); min-width: 44px; min-height: 44px;
     transform: translate(-50%, -50%); border: 2px solid #345e2e; border-radius: .45rem; background: #9bf27618;
@@ -146,12 +160,22 @@ import { walkthroughs } from '../../config/product-media';
   .tour-note { min-width: 0; align-self: center; }
   .tour-note p, .tour-feedback { color: #435448; line-height: 1.5; font-size: .9rem; }
   .tour-note .tour-number { font-variant-numeric: tabular-nums; font-size: .75rem; }
-  .tour-note h4 { margin-block: .2rem .35rem; font-size: clamp(1.17rem, 2.5vw, 1.65rem); line-height: 1.2; letter-spacing: -.026em; font-weight: 650; }
-  .tour-feedback-slot { display: grid; align-items: start; min-height: 3.5rem; margin-block-start: .6rem; }
-  .tour-feedback, .tour-note .tour-hint { padding-block: .4rem; }
+  .tour-note h3 { margin-block: .2rem .35rem; font-size: clamp(1.17rem, 2.5vw, 1.65rem); line-height: 1.2; letter-spacing: -.026em; font-weight: 650; }
+  .tour-actions { display: flex; flex-wrap: wrap; gap: .3rem; margin-block-start: .7rem; }
+  .tour-actions button { min-height: 44px; padding-inline: .55rem; border: 1px solid #aec4ac; border-radius: .35rem; font-size: .8rem; background: #f9fbf7; }
+  .tour-actions button:hover { background: #dfeadb; }
+  .tour-actions button[aria-pressed="true"] { border-color: var(--primary); color: white; background: var(--primary); }
+  .tour-feedback-slot { display: grid; align-items: start; margin-block-start: .4rem; }
+  .tour-feedback-slot:has([data-tour-result]:not([hidden])) { min-height: 4.2rem; }
+  .tour-feedback { padding-block: .4rem; }
   .tour-feedback { display: flex; gap: .4rem; font-weight: 580; color: #28462b; }
   .tour-feedback svg { margin-block-start: .12rem; flex: none; }
-  .tour-note .tour-hint { font-size: .8rem; }
+  .tour-facts { display: flex; flex-wrap: wrap; column-gap: .95rem; row-gap: .35rem; margin: .15rem 0 .4rem 1.3rem; font-size: .8rem; line-height: 1.4; }
+  .tour-facts dt { color: #435448; }
+  .tour-facts dd { font-weight: 650; }
+  .tour-result-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; margin-inline-start: 1.3rem; text-decoration: underline; text-underline-offset: .2em; font-size: .8rem; }
+  .tour-result-link svg { flex: none; }
+  .tour-result-photo { width: 6rem; height: auto; margin-inline-start: 1.3rem; border-radius: .3rem; }
   .tour-footer { gap: .4rem .7rem; padding-block-start: .7rem; }
   .tour-arrows { display: flex; align-items: center; gap: .35rem; margin-inline-start: auto; }
   .tour-arrows button { background: #f9fbf7; }
@@ -159,12 +183,14 @@ import { walkthroughs } from '../../config/product-media';
   .tour-reading h3 { font-weight: 650; }
   .tour-reading ol { margin-inline-start: 1.1rem; list-style: decimal; padding-block-start: .25rem; color: #435448; font-size: .9rem; line-height: 1.6; }
   .tour-reading li + li { margin-top: .25rem; }
+  .tour-reading ul { margin-inline-start: 1rem; list-style: disc; }
   @media (min-width: 50rem) {
     .tour-scene { grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); }
     .tour-screen { aspect-ratio: 1.77; }
     .tour-reading { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: no-preference) {
+    .tour-shot { transition: transform 290ms ease-out; }
     [data-tour-scene]:not([hidden]) .tour-screen { animation: tour-arrival 240ms ease-out both; }
     [data-tour-result]:not([hidden]) { animation: tour-result 180ms ease-out both; }
     [data-tour-playing] [data-tour-scene]:not([hidden]) .tour-target { animation: tour-aim 930ms ease-out both; }

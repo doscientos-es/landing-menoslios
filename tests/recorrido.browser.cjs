@@ -117,7 +117,7 @@ async function smoke() {
     await activePanel.getByRole('button', { name: 'Registrar saldo recibido' }).click()
     assert.equal(await activePanel.locator('[data-demo-value="status-factura"]').textContent(), 'Cobrada')
     assert.match(await activePanel.locator('[data-demo-value="remaining"]').textContent(), /^0,00\s*€$/u)
-    assert.match(await status.textContent(), /No se ha movido dinero/)
+    assert.match(await status.textContent(), /Factura saldada/)
 
     await agenda.click()
     await activePanel.getByRole('button', { name: 'Cambiar asignación' }).click()

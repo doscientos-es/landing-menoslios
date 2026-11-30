@@ -1,5 +1,6 @@
-const stepDuration = 3300
-const actionDelay = 680
+const firstActionDelay = 480
+const actionGap = 1000
+const holdAfterLastAction = 2200
 
 for (const root of document.querySelectorAll<HTMLElement>('[data-tour]')) {
   const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)
@@ -15,32 +16,52 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tour]')) {
   const roles = [...root.querySelectorAll<HTMLElement>('[data-tour-role]')].map((element) => ({
     element,
     id: element.dataset.tourRole,
-    scenes: Array.from(element.querySelectorAll<HTMLElement>('[data-tour-scene]')),
-    links: Array.from(element.querySelectorAll<HTMLButtonElement>('[data-tour-seek]')),
+    scenes: [...element.querySelectorAll<HTMLElement>('[data-tour-scene]')].map((panel) => ({
+      panel,
+      screen: panel.querySelector<HTMLElement>('[data-tour-screen]'),
+      buttons: [...panel.querySelectorAll<HTMLButtonElement>('[data-tour-action]')],
+      results: [...panel.querySelectorAll<HTMLElement>('[data-tour-result]')],
+      targets: [...panel.querySelectorAll<HTMLButtonElement>('[data-tour-target]')],
+    })),
+    links: [...element.querySelectorAll<HTMLButtonElement>('[data-tour-seek]')],
   }))
 
   if (!player || !play || !playLabel || !playIcon || !pauseIcon || !previous || !next ||
-      modes.length !== roles.length || !roles.length || roles.some((item) => !item.scenes.length)) continue
+      modes.length !== roles.length || !roles.length || roles.some((role) =>
+        !role.scenes.length || role.scenes.some((scene) => !scene.buttons.length))) continue
 
   let activeRole = roles[0]
   let position = 0
+  let selection: number | null = null
   let playing = false
   let finished = false
-  let revealed = false
   let startTime = 0
-  let remaining = stepDuration
-  let sceneTimer: number | undefined
-  let revealTimer: number | undefined
+  let remaining = duration()
+  const timers = new Set<number>()
+
+  function scene() {
+    return activeRole.scenes[position]
+  }
+
+  function duration() {
+    return firstActionDelay + (scene().buttons.length - 1) * actionGap + holdAfterLastAction
+  }
 
   function announce(message: string) {
     if (announcement) announcement.textContent = message
   }
 
   function clearTimers() {
-    window.clearTimeout(sceneTimer)
-    window.clearTimeout(revealTimer)
-    sceneTimer = undefined
-    revealTimer = undefined
+    for (const timer of timers) window.clearTimeout(timer)
+    timers.clear()
+  }
+
+  function scheduleAt(delay: number, callback: () => void) {
+    const timer = window.setTimeout(() => {
+      timers.delete(timer)
+      callback()
+    }, delay)
+    timers.add(timer)
   }
 
   function renderControls() {
@@ -53,35 +74,45 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tour]')) {
     next.disabled = position === activeRole.scenes.length - 1
   }
 
-  function renderResult() {
-    const scene = activeRole.scenes[position]
-    scene.querySelector('[data-tour-reveal]')?.setAttribute('aria-pressed', String(revealed))
-    scene.querySelector('[data-tour-result]')?.toggleAttribute('hidden', !revealed)
-    scene.querySelector('[data-tour-hint]')?.toggleAttribute('hidden', revealed)
+  function renderAction() {
+    const active = scene()
+    const spotlight = selection ?? 0
+    active.screen?.style.setProperty('--tour-pan', (active.buttons[spotlight].dataset.tourPan ?? '0') + '%')
+    active.targets.forEach((target) => {
+      const targetIndex = Number(target.dataset.tourTarget)
+      target.hidden = targetIndex !== spotlight
+      target.setAttribute('aria-pressed', String(targetIndex === selection))
+    })
+    active.buttons.forEach((button, index) => {
+      button.setAttribute('aria-pressed', String(index === selection))
+    })
+    active.results.forEach((result, index) => {
+      result.hidden = index !== selection
+    })
   }
 
-  function reveal(report: boolean) {
-    if (revealed) return
-    revealed = true
-    renderResult()
-    if (report) announce(activeRole.scenes[position].dataset.tourResultText ?? '')
+  function select(index: number | null, report: boolean) {
+    const active = scene()
+    if (index !== null && (!Number.isInteger(index) || !active.buttons[index])) return
+    selection = index
+    renderAction()
+    if (report && index !== null) announce(active.results[index].dataset.tourResultText ?? '')
   }
 
   function show(index: number, report: boolean) {
     position = index
     finished = false
-    revealed = false
-    remaining = stepDuration
+    remaining = duration()
     for (const role of roles) role.element.hidden = role !== activeRole
     for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.tourMode === activeRole.id))
-    activeRole.scenes.forEach((scene, i) => { scene.hidden = i !== position })
+    activeRole.scenes.forEach(({ panel }, i) => { panel.hidden = i !== position })
     activeRole.links.forEach((link, i) => {
       if (i === position) link.setAttribute('aria-current', 'step')
       else link.removeAttribute('aria-current')
     })
-    renderResult()
+    select(null, false)
     renderControls()
-    if (report) announce(`Paso ${position + 1} de ${activeRole.scenes.length}: ${activeRole.scenes[position].dataset.tourTitle}`)
+    if (report) announce(`Paso ${position + 1} de ${activeRole.scenes.length}: ${scene().panel.dataset.tourTitle}`)
   }
 
   function pause() {
@@ -94,23 +125,23 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tour]')) {
 
   function schedule() {
     startTime = performance.now()
-    if (!revealed) {
-      const delay = Math.max(0, actionDelay - (stepDuration - remaining))
-      revealTimer = window.setTimeout(() => reveal(false), delay)
-    }
-    sceneTimer = window.setTimeout(() => {
+    const elapsed = duration() - remaining
+    scene().buttons.forEach((_, index) => {
+      const offset = firstActionDelay + actionGap * index - elapsed
+      if (offset >= 0) scheduleAt(offset, () => select(index, false))
+    })
+    scheduleAt(remaining, () => {
       clearTimers()
       if (position + 1 === activeRole.scenes.length) {
         playing = false
         finished = true
-        remaining = stepDuration
         renderControls()
         announce('Recorrido terminado.')
         return
       }
       show(position + 1, true)
       schedule()
-    }, remaining)
+    })
   }
 
   function seek(index: number) {
@@ -135,21 +166,22 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tour]')) {
     }
     if (button === previous || button === next) {
       seek(position + (button === previous ? -1 : 1))
-      if (button.disabled) {
-        activeRole.links[position]?.focus({ preventScroll: true })
-      }
+      if (button.disabled) activeRole.links[position]?.focus({ preventScroll: true })
       return
     }
     if (button.hasAttribute('data-tour-seek')) {
       seek(Number(button.dataset.tourSeek))
       return
     }
-    if (button.hasAttribute('data-tour-reveal')) {
+    const action = button.dataset.tourAction ?? button.dataset.tourTarget
+    if (action !== undefined) {
       pause()
-      if (revealed) {
-        revealed = false
-        renderResult()
-      } else reveal(true)
+      const index = Number(action)
+      const hadFocus = document.activeElement === button
+      select(selection === index ? null : index, true)
+      if (button.hidden && hadFocus) {
+        scene().buttons[index]?.focus({ preventScroll: true })
+      }
       return
     }
     const role = roles.find((item) => item.id === button.dataset.tourMode)
