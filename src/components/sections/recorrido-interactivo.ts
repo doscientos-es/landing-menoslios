@@ -26,10 +26,11 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-demo-tab]')];
   const panels = [...root.querySelectorAll<HTMLElement>('[data-recorrido-panel]')];
   const checks = [...root.querySelectorAll<HTMLInputElement>('[data-recorrido-comprobacion]')];
-  const radios = [...root.querySelectorAll<HTMLInputElement>('input[name="recorrido-case"]')];
+  const casePicker = root.querySelector<HTMLSelectElement>('[data-demo-case]');
+  const prerequisites = [...root.querySelectorAll<HTMLButtonElement>('[data-demo-prerequisite]')];
   const person = root.querySelector<HTMLSelectElement>('[data-demo-select="person"]');
   const slot = root.querySelector<HTMLSelectElement>('[data-demo-select="slot"]');
-  if (!interactive || !fallback || !announcement || !person || !slot ||
+  if (!interactive || !fallback || !announcement || !person || !slot || !casePicker ||
       tabs.length !== ids.length || panels.length !== ids.length || checks.length !== 2) continue;
 
   const bind = new Map<string, HTMLElement[]>();
@@ -64,7 +65,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
       remaining === 0 ? 'Cobrada' : state.paid > 0 ? 'Cobro parcial' : 'Pendiente de cobro';
 
     const values: Record<string, string> = {
-      title: variation.title, context: variation.context, customer: variation.customer,
+      title: variation.title, customer: variation.customer,
       question: variation.question, clarification: variation.clarification, location: variation.location,
       quoteNumber: 'Presupuesto de ejemplo · ' + variation.quoteNumber,
       invoiceNumber: state.invoice ? 'Factura de ejemplo · ' + variation.invoiceNumber : 'Factura de ejemplo',
@@ -77,27 +78,40 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
       'status-parte': workStatus, 'status-factura': invoiceStatus,
     };
     const visible: Record<string, boolean> = {
-      question: state.asked, 'quote-open': !accepted,
+      question: state.asked, 'quote-open': !accepted, 'quote-status': state.quote !== 'pending',
       'needs-quote': !accepted, 'can-assign': accepted && !assigned, assigned,
       'needs-visit': !assigned, 'has-visit': assigned, 'part-open': !state.closed,
-      'part-closed': state.closed, 'needs-part': !state.closed,
+      'part-checking': !state.saved && !state.closed, 'part-closed': state.closed, 'needs-part': !state.closed,
       'can-invoice': state.closed && !state.invoice, 'has-invoice': state.invoice,
-      unpaid: remaining > 0,
+      unpaid: remaining > 0, paid: state.invoice && remaining === 0,
+      'done-0': accepted, 'done-1': assigned, 'done-2': state.closed,
+      'can-reset': state.quote !== 'pending' || stage !== 0,
     };
     for (const [key, elements] of bind) {
       for (const element of elements) element.textContent = values[key] ?? '';
     }
     for (const element of visibility) element.hidden = !visible[element.dataset.demoIf ?? ''];
-    for (const radio of radios) radio.checked = radio.value === variation.id;
+    if (casePicker) casePicker.value = variation.id;
+    const prerequisite = !accepted ? 0 : !assigned ? 1 : 2;
+    for (const button of prerequisites) {
+      button.dataset.demoGo = String(prerequisite);
+      button.textContent = ['Volver al presupuesto', 'Ir a la agenda', 'Abrir el parte'][prerequisite];
+    }
     for (const [i, check] of checks.entries()) {
       check.checked = state.checks.has(i);
       check.disabled = !assigned || state.closed;
     }
     for (const button of actions) {
       switch (button.dataset.demoAction) {
-        case 'question': button.disabled = state.asked; break;
-        case 'save-part': button.disabled = !state.checks.size || state.saved; break;
-        case 'close-part': button.disabled = !state.saved || state.checks.size !== checks.length; break;
+        case 'question': button.hidden = state.asked; break;
+        case 'save-part':
+          button.disabled = state.checks.size !== checks.length || state.saved;
+          button.hidden = state.saved;
+          break;
+        case 'close-part':
+          button.disabled = !state.saved || state.checks.size !== checks.length;
+          button.hidden = !state.saved;
+          break;
         case 'partial': button.hidden = state.paid > 0; break;
       }
     }
@@ -134,8 +148,11 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
       activate(Number(button.dataset.demoTab), false);
       return;
     }
-    if (button.dataset.demoNext !== undefined) {
-      activate(Number(button.dataset.demoNext), true);
+    const destination = button.dataset.demoNext ?? button.dataset.demoGo;
+    if (destination !== undefined) {
+      const index = Number(destination);
+      activate(index, false);
+      panels[index]?.querySelector<HTMLElement>('h3')?.focus();
       return;
     }
 
@@ -144,6 +161,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
     const action = button.dataset.demoAction;
     if (action === 'reset') {
       reset(variation);
+      panels[0]?.querySelector<HTMLElement>('h3')?.focus();
       say('Ejemplo reiniciado: ' + variation.name + '.');
       return;
     }
@@ -153,7 +171,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
         state.asked = true;
         state.quote = 'question';
         message = 'Se muestra la aclaración del ejemplo. No se ha enviado ningún mensaje.';
-        nextFocus = actions.find((item) => item.dataset.demoAction === 'accept');
+        nextFocus = root.querySelector<HTMLElement>('[data-demo-value="question"]') ?? undefined;
         break;
       case 'accept':
         if (state.quote === 'accepted') return;
@@ -173,11 +191,10 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
         nextFocus = person;
         break;
       case 'save-part':
-        if (!state.assignment || !state.checks.size || state.closed) return;
+        if (!state.assignment || state.checks.size !== checks.length || state.closed) return;
         state.saved = true;
         message = 'Borrador de ejemplo guardado en esta pantalla.';
-        nextFocus = state.checks.size === checks.length ?
-          actions.find((item) => item.dataset.demoAction === 'close-part') : checks.find((item) => !item.checked);
+        nextFocus = actions.find((item) => item.dataset.demoAction === 'close-part');
         break;
       case 'close-part':
         if (!state.saved || state.checks.size !== checks.length) return;
@@ -189,7 +206,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
         if (!state.closed || state.invoice) return;
         state.invoice = true;
         message = 'Factura de ejemplo preparada. Saldo pendiente: ' + demoEuros(variation.price) + '.';
-        nextFocus = actions.find((item) => item.dataset.demoAction === 'partial');
+        nextFocus = actions.find((item) => item.dataset.demoAction === 'full');
         break;
       case 'partial':
         if (!state.invoice || state.paid !== 0) return;
@@ -201,7 +218,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
         if (!state.invoice || state.paid >= variation.price) return;
         state.paid = variation.price;
         message = 'Factura de ejemplo cobrada. No se ha movido dinero.';
-        nextFocus = panels[stage];
+        nextFocus = panels[stage]?.querySelector<HTMLElement>('[data-demo-if="paid"]') ?? undefined;
         break;
       default: return;
     }
@@ -212,15 +229,16 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
   });
 
   interactive.addEventListener('change', (event) => {
-    if (!(event.target instanceof HTMLInputElement)) return;
-    if (event.target.name === 'recorrido-case') {
-      const next = demoCases.find(({ id }) => id === (event.target as HTMLInputElement).value);
+    if (event.target instanceof HTMLSelectElement && event.target === casePicker) {
+      const selected = event.target.value;
+      const next = demoCases.find(({ id }) => id === selected);
       if (next && next !== variation) {
         reset(next);
         say('Ejemplo de ' + next.name.toLowerCase() + ' listo.');
       }
       return;
     }
+    if (!(event.target instanceof HTMLInputElement)) return;
     if (event.target.dataset.recorridoComprobacion === undefined || !state.assignment || state.closed) return;
     const index = Number(event.target.dataset.recorridoComprobacion);
     if (event.target.checked) state.checks.add(index);

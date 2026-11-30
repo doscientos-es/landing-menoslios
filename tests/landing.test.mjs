@@ -204,8 +204,8 @@ test('pricing preserves the live catalogue without adding commercial buttons or 
 
 test('el recorrido se identifica como simulación y conserva los pasos sin JavaScript', () => {
   assert.match(home, /href="#demo-producto"/)
-  assert.match(home, /simulación de Menos Líos con datos ficticios/)
-  assert.match(home, /no guarda datos ni envía documentos o pagos/)
+  assert.match(home, /Simulación con datos ficticios/)
+  assert.match(home, /No se envían documentos ni se mueve dinero/)
   assert.equal((home.match(/data-recorrido-panel[\s>]/g) ?? []).length, 4)
   assert.match(home, /Aceptar presupuesto/)
   assert.match(home, /data-recorrido-comprobacion/)
