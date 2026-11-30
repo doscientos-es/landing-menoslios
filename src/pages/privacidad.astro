@@ -13,7 +13,8 @@ import { company } from '../config/legal'
     <p>
       El responsable es {company.name} (NIF {company.taxId}), con domicilio en {company.address}.
       Puedes contactar con nosotros en <a href={`mailto:${company.email}`}>{company.email}</a>.
-      Esta política se refiere a la web comercial. El registro, el uso del producto y los pagos en la aplicación no se realizan en esta web.
+      Esta política se refiere a la web comercial. Más abajo explicamos también el uso de datos de Contactos de Google
+      cuando una empresa activa esa opción en la aplicación. El registro, el uso del producto y los pagos no se realizan en esta web.
     </p>
   </section>
 
@@ -65,6 +66,27 @@ import { company } from '../config/legal'
       Los datos técnicos se conservan según cuánto tiempo sean necesarios para prestar el servicio, resolver incidencias
       o prevenir abusos. Se podrán conservar los datos que corresponda durante los plazos legales aplicables
       si es necesario cumplir obligaciones o atender reclamaciones.
+    </p>
+  </section>
+
+  <section aria-labelledby="contactos-google">
+    <h2 id="contactos-google">Importar desde Contactos de Google</h2>
+    <p>
+      La importación es opcional. Si un administrador conecta su cuenta, solicitamos a Google acceso de solo lectura
+      para mostrarle sus contactos guardados. Solo consultamos nombre, empresa, teléfono y correo electrónico.
+      No leemos Gmail, el directorio de su organización ni «Otros contactos», y no escribimos en la agenda de Google.
+    </p>
+    <p>
+      Nada se importa al conectar la cuenta. Solo se guardan como clientes de la empresa los contactos que el
+      administrador selecciona y confirma. Los contactos no seleccionados no se guardan. No hay sincronización
+      en segundo plano ni se guardan credenciales de renovación; la sesión de importación termina al confirmar,
+      al cancelar o después de 15 minutos como máximo.
+    </p>
+    <p>
+      Los datos importados siguen las reglas de conservación de los clientes que gestiona cada empresa en Menos Líos.
+      Puedes cerrar la importación desde la aplicación o retirar el permiso desde
+      <a href="https://myaccount.google.com/connections">tu cuenta de Google</a>. Retirar el permiso no borra los clientes
+      que la empresa ya importó; pueden gestionarse desde la aplicación.
     </p>
   </section>
 
