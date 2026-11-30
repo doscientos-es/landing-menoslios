@@ -45,24 +45,62 @@ export const captures = {
 
 export const walkthroughs = [
   {
+    id: 'oficina',
+    label: 'Oficina',
     title: 'Desde la oficina',
-    duration: '14 s',
-    src: '/producto/recorrido-oficina.mp4',
-    poster: '/producto/recorrido-oficina-poster.webp',
-    description: [
-      'Envía un presupuesto. En la lista puedes ver cuáles se han aceptado y cuáles siguen sin respuesta.',
-      'Asigna el trabajo. En Planificación aparecen las visitas previstas y las que aún no tienen persona ni equipo.',
-      'Consulta las facturas pendientes y vencidas. Usa Registrar cobro cuando ya hayas recibido el dinero.',
+    steps: [
+      {
+        label: 'Presupuesto',
+        title: 'Comprueba que lo han aceptado',
+        description: 'La lista distingue las propuestas aceptadas de las que siguen sin respuesta.',
+        action: 'Destacar el presupuesto aceptado',
+        outcome: 'Aceptado. Ya puedes preparar la visita.',
+        capture: captures.presupuesto,
+        hotspot: [84.5, 48.2, 14, 8],
+      },
+      {
+        label: 'Agenda',
+        title: 'Encuentra la visita sin asignar',
+        description: 'Planificación separa las visitas previstas de las que aún necesitan persona o equipo.',
+        action: 'Destacar la visita por resolver',
+        outcome: 'Aquí ves qué visita te queda por asignar.',
+        capture: captures.agenda,
+        hotspot: [60, 25.9, 72, 20],
+      },
+      {
+        label: 'Cobro',
+        title: 'Anota el cobro cuando llegue',
+        description: 'En Facturas puedes revisar el saldo por cobrar y localizar las vencidas.',
+        action: 'Destacar Registrar cobro',
+        outcome: 'Registra el dinero recibido. Este paso no cobra al cliente.',
+        capture: captures.cobros,
+        hotspot: [86.7, 37.6, 13, 7],
+      },
     ],
   },
   {
+    id: 'tecnico',
+    label: 'Técnico',
     title: 'Desde el móvil del técnico',
-    duration: '9 s',
-    src: '/producto/recorrido-tecnico.mp4',
-    poster: '/producto/recorrido-tecnico-poster.webp',
-    description: [
-      'Abre Mi jornada para encontrar tu próxima visita y consultar sus indicaciones si están disponibles.',
-      'En el parte, marca las comprobaciones realizadas, anota lo que convenga y guarda el parte.',
+    steps: [
+      {
+        label: 'Visita',
+        title: 'Abre tu próxima visita',
+        description: 'Desde Mi jornada ves a qué centro ir y puedes abrir el detalle de la visita.',
+        action: 'Destacar Ver visita',
+        outcome: 'En la visita tienes su dirección y el parte.',
+        capture: captures.jornada,
+        hotspot: [50, 84, 83, 7],
+      },
+      {
+        label: 'Parte',
+        title: 'Deja anotado lo que has hecho',
+        description: 'Marca las comprobaciones y añade tus notas. Guarda el parte cuando acabes.',
+        action: 'Destacar Guardar parte',
+        outcome: 'Guardado en la empresa. La oficina puede revisarlo.',
+        capture: captures.parte,
+        hotspot: [50, 86, 69, 7],
+      },
     ],
   },
 ] as const;

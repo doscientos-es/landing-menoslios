@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
-import { captures, walkthroughs } from '../../config/product-media';
+import { captures } from '../../config/product-media';
+import RecorridoGuiado from './RecorridoGuiado.astro';
 
 const views = [
   { name: 'Agenda del equipo', copy: 'Reparte las visitas y localiza las que siguen sin asignar.', capture: captures.agenda },
@@ -14,6 +15,8 @@ const views = [
     <h2 id="pantalla-title" class="text-3xl font-semibold tracking-tight text-primary sm:text-5xl">El producto en pantalla</h2>
     <p class="mt-3 max-w-[54ch] leading-relaxed text-gray-700">Pantallas reales de la aplicación con datos ficticios.</p>
   </header>
+
+  <RecorridoGuiado />
 
   <div class="product-lead">
     <figure class="product-mobile">
@@ -50,29 +53,6 @@ const views = [
     ))}
   </ul>
 
-  <section class="product-videos" aria-labelledby="producto-video-title">
-    <h3 id="producto-video-title" class="mb-5 text-2xl font-medium tracking-tight text-primary sm:mb-7 sm:text-3xl">Un trabajo, dos puntos de vista</h3>
-    <div class="grid min-w-0 gap-7 lg:grid-cols-2">
-      {walkthroughs.map(({ title, duration, src, poster, description }) => (
-        <article class="min-w-0">
-          <div class="mb-2 flex flex-wrap items-center justify-between gap-2 text-primary">
-            <h4 class="font-medium">{title}</h4>
-            <span class="text-xs text-gray-700">{duration} · sin audio</span>
-          </div>
-          <video class="aspect-video h-auto w-full rounded-md bg-[#f5f7f1] object-contain" width="960" height="540" controls playsinline preload="none" poster={poster} aria-label={`Vídeo: ${title}`}>
-            <source src={src} type="video/mp4" />
-            Tu navegador no puede reproducir el vídeo. Puedes abrir la descripción que aparece debajo.
-          </video>
-          <details>
-            <summary class="min-h-11 cursor-pointer py-3 text-sm text-primary">Leer la descripción del vídeo</summary>
-            <ol class="space-y-2 pb-4 pl-5 text-sm leading-relaxed text-gray-700 [list-style:decimal]">
-              {description.map((step) => <li>{step}</li>)}
-            </ol>
-          </details>
-        </article>
-      ))}
-    </div>
-  </section>
 </section>
 <style>
   .product-lead { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(1.5rem,4vw,4rem); }
@@ -92,7 +72,6 @@ const views = [
   .gallery-link span { display:flex; min-height:44px; align-items:center; gap:.35rem; color:var(--primary); font-weight:550; line-height:1.25; }
   .gallery-link:hover span { text-decoration:underline; text-underline-offset:.23em; }
   .product-gallery p { color:#435448; font-size:.875rem; line-height:1.5; }
-  .product-videos { border-top:1px solid #d5dfd2; padding-top:clamp(1.5rem,3.5vw,2.5rem); }
   @media (min-width:48rem) { .product-lead { grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); } .product-gallery { grid-template-columns:repeat(4,minmax(0,1fr)); margin-block:3.5rem; } }
   @media (min-width:64rem) { .product-mobile { grid-template-columns:minmax(0,10rem) minmax(0,1fr); } }
 </style>

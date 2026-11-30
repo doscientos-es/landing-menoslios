@@ -149,25 +149,17 @@ test('las capturas reales tienen un texto alternativo y un presupuesto de transf
   }
 })
 
-test('dos vídeos locales solo bajo demanda con alternativa textual por rol', async () => {
-  const video = [...home.matchAll(/<video\b[^>]+>/g)].map(([tag]) => tag)
-  assert.equal(video.length, 2)
-  for (const role of ['oficina', 'tecnico']) {
-    const id = `recorrido-${role}`
-    const tag = video.find((element) => element.includes(`/producto/${id}-poster.webp`))
-    assert.ok(tag, id)
-    assert.match(tag, /\bcontrols\b/)
-    assert.match(tag, /\bplaysinline\b/)
-    assert.match(tag, /preload="none"/)
-    assert.doesNotMatch(tag, /autoplay|\bloop\b/)
-    assert.ok(home.includes(`<source src="/producto/${id}.mp4" type="video/mp4"`))
-    const clip = await readFile(new URL(`../dist/producto/${id}.mp4`, import.meta.url))
-    assert.equal(clip.toString('ascii', 4, 8), 'ftyp')
-    assert.ok(clip.length < 110_000)
-  }
-  assert.equal((home.match(/Leer la descripción del vídeo/g) ?? []).length, 2)
-  assert.match(home, /Registra(?:r)? cobro cuando ya hayas recibido el dinero/)
-  assert.match(home, /En el parte, marca las comprobaciones realizadas/)
+test('los recorridos guiados usan capturas sin vídeo automático y conservan alternativa textual', () => {
+  const tour = home.match(/<section[^>]*data-tour[\s>][\s\S]*?<\/section>/)?.[0]
+  assert.ok(tour)
+  assert.doesNotMatch(home, /<video\b|recorrido-(?:oficina|tecnico)\.mp4/)
+  assert.match(tour, /data-tour-player hidden/)
+  assert.match(tour, /data-tour-reading open/)
+  assert.equal((tour.match(/data-tour-mode=/g) ?? []).length, 2)
+  assert.equal((tour.match(/data-tour-reveal[\s>]/g) ?? []).length, 5)
+  assert.match(tour, /Registra el dinero recibido. Este paso no cobra al cliente./)
+  assert.match(tour, /Guardado en la empresa. La oficina puede revisarlo./)
+  assert.match(tour, /href="#demo-producto"/)
 })
 
 test('las guías enlazan al oficio con un texto descriptivo', () => {

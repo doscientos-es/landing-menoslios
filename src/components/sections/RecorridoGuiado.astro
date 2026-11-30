@@ -1,0 +1,186 @@
+---
+import { ArrowLeft, ArrowRight, Check, MousePointer2, Pause, Play } from '@lucide/astro';
+import { walkthroughs } from '../../config/product-media';
+---
+
+<section class="tour" aria-labelledby="tour-title" data-tour>
+  <div class="tour-intro">
+    <div>
+      <h3 id="tour-title">Del presupuesto al parte y al cobro</h3>
+      <p>Sigue el recorrido desde la oficina o desde el móvil del técnico.</p>
+    </div>
+    <a href="#demo-producto">Probar el proceso completo <ArrowRight size={16} aria-hidden="true" /></a>
+  </div>
+
+  <div data-tour-player hidden>
+    <div class="tour-toolbar">
+      <div class="tour-role" role="group" aria-label="Punto de vista">
+        {walkthroughs.map(({ id, label }, index) => (
+          <button type="button" data-tour-mode={id} aria-pressed={index === 0}>{label}</button>
+        ))}
+      </div>
+      <button type="button" class="tour-play" data-tour-play>
+        <Play size={15} data-tour-play-icon aria-hidden="true" />
+        <Pause size={15} data-tour-pause-icon aria-hidden="true" hidden />
+        <span data-tour-play-label>Reproducir</span>
+      </button>
+    </div>
+
+    {walkthroughs.map(({ id, title, steps }, roleIndex) => (
+      <div data-tour-role={id} hidden={roleIndex !== 0}>
+        <ol class="tour-progress" aria-label={`Pasos: ${title}`} style={`--tour-count:${steps.length}`}>
+          {steps.map(({ label }, index) => (
+            <li>
+              <button type="button" data-tour-seek={index} aria-current={index === 0 ? 'step' : undefined}>
+                <span aria-hidden="true">{index + 1}</span>{label}
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        {steps.map(({ title: stepTitle, description, capture, hotspot, action, outcome }, index) => (
+          <div
+            class="tour-scene"
+            data-tour-scene={index}
+            hidden={index !== 0}
+            data-tour-title={stepTitle}
+            data-tour-result-text={outcome}
+          >
+            <figure class:list={['tour-screen', id === 'tecnico' && 'tour-screen-mobile']}>
+              <div class="tour-shot">
+                <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" decoding="async" />
+                <button type="button" class="tour-target" data-tour-reveal
+                  aria-label={action}
+                  aria-pressed="false"
+                  style={`--x:${hotspot[0]}%;--y:${hotspot[1]}%;--w:${hotspot[2]}%;--h:${hotspot[3]}%`}
+                >
+                  <span class="tour-target-icon"><MousePointer2 size={15} aria-hidden="true" /></span>
+                </button>
+              </div>
+            </figure>
+
+            <div class="tour-note">
+              <p class="tour-number">Paso {index + 1} de {steps.length}</p>
+              <h4>{stepTitle}</h4>
+              <p>{description}</p>
+              <div class="tour-feedback-slot">
+                <div class="tour-feedback" data-tour-result hidden><Check size={17} aria-hidden="true" />{outcome}</div>
+                <p class="tour-hint" data-tour-hint>Selecciona la zona destacada para ver qué pasa.</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    ))}
+
+    <div class="tour-footer">
+      <p>Capturas de ejemplo. Aquí no se cambia ningún dato.</p>
+      <div class="tour-arrows">
+        <button type="button" data-tour-prev aria-label="Paso anterior" disabled><ArrowLeft size={18} aria-hidden="true" /></button>
+        <button type="button" data-tour-next><span>Siguiente</span><ArrowRight size={18} aria-hidden="true" /></button>
+      </div>
+    </div>
+    <output class="sr-only" data-tour-announcement aria-live="polite"></output>
+  </div>
+
+  <details class="tour-reading" data-tour-reading open>
+    <summary>Leer el recorrido en texto</summary>
+    <div>
+      {walkthroughs.map(({ title, steps }) => (
+        <div>
+          <h4>{title}</h4>
+          <ol>
+            {steps.map(({ title: stepTitle, description, outcome }) => <li><strong>{stepTitle}.</strong> {description} {outcome}</li>)}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </details>
+</section>
+
+<style>
+  [data-tour] [hidden] { display: none !important; }
+  .tour { margin-block-end: clamp(2.5rem, 5vw, 4.5rem); color: var(--primary); }
+  .tour-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .3rem 1.5rem; margin-block-end: 1.15rem; }
+  .tour-intro h3 { font-size: clamp(1.4rem, 2.75vw, 2rem); letter-spacing: -.03em; font-weight: 600; line-height: 1.15; }
+  .tour-intro p { margin-block-start: .4rem; color: #435448; font-size: .9rem; line-height: 1.5; }
+  .tour-intro a { display: flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .875rem; font-weight: 550; text-decoration: underline; text-underline-offset: .25em; }
+  .tour-intro a svg { flex: none; }
+  [data-tour-player] { background: #eef3eb; border-radius: .75rem; padding: clamp(.8rem, 2.5vw, 1.5rem); }
+  .tour-toolbar, .tour-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; }
+  .tour button { cursor: pointer; }
+  .tour button:disabled { cursor: default; opacity: .48; }
+  .tour button:focus-visible { outline-offset: 2px; }
+  .tour-role { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .tour-role button, .tour-play, .tour-arrows button {
+    display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+    min-height: 44px; min-width: 44px; padding-inline: .72rem; border-radius: .4rem; font-weight: 600; font-size: .82rem;
+  }
+  .tour-role button:hover, .tour-play:hover, .tour-arrows button:not(:disabled):hover { background: #dfeadb; }
+  .tour-role button[aria-pressed="true"] { background: var(--primary); color: white; }
+  .tour-play { background: #f9fbf7; }
+  .tour-progress { display: grid; grid-template-columns: repeat(var(--tour-count), minmax(0, 1fr)); gap: .4rem; margin-block: .65rem .8rem; }
+  .tour-progress button {
+    display: flex; justify-content: start; align-items: center; gap: .35rem; min-height: 44px; width: 100%;
+    padding: .25rem .15rem; border-block-start: 2px solid #b5cab1; font-size: clamp(.7rem, 1.8vw, .9rem);
+    color: #435448; text-align: left; overflow-wrap: anywhere;
+  }
+  .tour-progress button span { color: #5b7257; font-variant-numeric: tabular-nums; }
+  .tour-progress button:hover { background: #e3ede0; }
+  .tour-progress button[aria-current="step"] { border-color: var(--primary); color: var(--primary); font-weight: 650; }
+  .tour-scene { display: grid; min-width: 0; gap: .85rem; }
+  .tour-screen { position: relative; margin: 0; overflow: hidden; isolation: isolate; aspect-ratio: 1.56; min-height: 10rem; background: #f6f7f3; border-radius: .5rem; }
+  .tour-shot { position: absolute; left: -31.25%; top: 0; width: 133.33%; }
+  .tour-shot img { display: block; width: 100%; max-width: none; height: auto; }
+  .tour-screen-mobile { min-height: 13.5rem; background: #dde9d9; }
+  .tour-screen-mobile .tour-shot { left: 50%; width: min(100%, 18rem); transform: translate(-50%, -58%); }
+  .tour-target {
+    position: absolute; inset-inline-start: var(--x); top: var(--y); width: var(--w); height: var(--h); min-width: 44px; min-height: 44px;
+    transform: translate(-50%, -50%); border: 2px solid #345e2e; border-radius: .45rem; background: #9bf27618;
+    box-shadow: 0 0 0 2px #ffffffed;
+  }
+  .tour-target:hover, .tour-target[aria-pressed="true"] { background: #8fe96932; }
+  .tour-target-icon {
+    position: absolute; inset-inline-end: -.28rem; bottom: -.25rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem;
+    color: white; background: #345e2e; border: 2px solid white; border-radius: 50%; box-shadow: 0 2px 6px #243d2b28;
+  }
+  .tour-target[aria-pressed="true"] .tour-target-icon { box-shadow: 0 0 0 4px #a9df975e; }
+  .tour-note { min-width: 0; align-self: center; }
+  .tour-note p, .tour-feedback { color: #435448; line-height: 1.5; font-size: .9rem; }
+  .tour-note .tour-number { font-variant-numeric: tabular-nums; font-size: .75rem; }
+  .tour-note h4 { margin-block: .2rem .35rem; font-size: clamp(1.17rem, 2.5vw, 1.65rem); line-height: 1.2; letter-spacing: -.026em; font-weight: 650; }
+  .tour-feedback-slot { display: grid; align-items: start; min-height: 3.5rem; margin-block-start: .6rem; }
+  .tour-feedback, .tour-note .tour-hint { padding-block: .4rem; }
+  .tour-feedback { display: flex; gap: .4rem; font-weight: 580; color: #28462b; }
+  .tour-feedback svg { margin-block-start: .12rem; flex: none; }
+  .tour-note .tour-hint { font-size: .8rem; }
+  .tour-footer { gap: .4rem .7rem; padding-block-start: .7rem; }
+  .tour-footer > p { font-size: .75rem; line-height: 1.45; color: #435448; }
+  .tour-arrows { display: flex; align-items: center; gap: .35rem; margin-inline-start: auto; }
+  .tour-arrows button { background: #f9fbf7; }
+  .tour-reading { margin-top: .5rem; }
+  .tour-reading summary { cursor: pointer; width: fit-content; min-height: 44px; padding-block: .7rem; font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; }
+  .tour-reading > div { display: grid; gap: .85rem 1.5rem; padding-bottom: .75rem; }
+  .tour-reading h4 { font-weight: 650; }
+  .tour-reading ol { margin-inline-start: 1.1rem; list-style: decimal; padding-block-start: .25rem; color: #435448; font-size: .9rem; line-height: 1.6; }
+  .tour-reading li + li { margin-top: .25rem; }
+  @media (min-width: 50rem) {
+    .tour-scene { grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); }
+    .tour-screen { aspect-ratio: 1.77; }
+    .tour-reading > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-tour-scene]:not([hidden]) .tour-screen { animation: tour-arrival 240ms ease-out both; }
+    [data-tour-result]:not([hidden]) { animation: tour-result 180ms ease-out both; }
+    [data-tour-playing] [data-tour-scene]:not([hidden]) .tour-target { animation: tour-aim 930ms ease-out both; }
+    @keyframes tour-arrival { from { opacity: .55; transform: translateX(5px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes tour-result { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes tour-aim {
+      0%, 42% { box-shadow: 0 0 0 2px #ffffffed; }
+      65% { box-shadow: 0 0 0 7px #7fc46775; }
+      100% { box-shadow: 0 0 0 2px #ffffffed; }
+    }
+  }
+</style>
+
+<script src="./recorrido-guiado.ts"></script>
