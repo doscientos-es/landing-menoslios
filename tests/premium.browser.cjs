@@ -10,7 +10,7 @@ async function smoke() {
   const browser = await chromium.launch({
     ...(process.env.CHROMIUM_PATH && { executablePath: process.env.CHROMIUM_PATH }),
     ...(process.env.CHROMIUM_RESTRICTED === '1' && {
-      args: ['--no-zygote', '--single-process', '--disable-gpu'],
+      args: ['--no-zygote', '--single-process', '--disable-gpu', '--disable-software-rasterizer'],
     }),
   })
   const clips = []
@@ -48,33 +48,19 @@ async function smoke() {
     }
 
     const product = page.locator('#en-pantalla')
-    for (const image of await product.locator('img').all()) {
+    for (const image of await product.locator('img:visible').all()) {
       await image.scrollIntoViewIfNeeded()
       await image.evaluate((element) => element.decode())
       assert.ok(await image.evaluate((element) => element.naturalWidth > 0 && Boolean(element.alt)))
     }
-    const descriptions = product.getByText('Leer la descripción del vídeo', { exact: true })
-    assert.equal(await descriptions.count(), 2)
-    for (const disclosure of await descriptions.all()) {
-      await disclosure.focus()
-      await disclosure.press('Enter')
-      assert.equal(await disclosure.evaluate((element) => element.parentElement.open), true)
-    }
-    const videos = await product.locator('video').all()
-    assert.equal(videos.length, 2)
-    for (const video of videos) {
-      assert.deepEqual(
-        await video.evaluate((element) => ({
-          controls: element.controls,
-          paused: element.paused,
-          autoplay: element.autoplay,
-          preload: element.preload,
-          reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
-        })),
-        { controls: true, paused: true, autoplay: false, preload: 'none', reduced: true },
-      )
-    }
-    assert.deepEqual(clips, [], 'Un vídeo sin reproducir no debe solicitar su MP4.')
+    const tour = product.locator('[data-tour]')
+    const reading = tour.getByText('Leer el recorrido en texto', { exact: true })
+    await reading.press('Enter')
+    assert.equal(await reading.evaluate((element) => element.parentElement.open), true)
+    assert.equal(await tour.getByRole('list', { name: 'Pasos: Desde la oficina' }).getByRole('button').count(), 3)
+    assert.equal(await tour.getByRole('button', { name: 'Reproducir' }).isVisible(), true)
+    assert.equal(await tour.locator('.tour-screen:visible').evaluate((element) => getComputedStyle(element).animationName), 'none')
+    assert.deepEqual(clips, [], 'El recorrido no solicita ningún MP4.')
 
     for (const width of [320, 390, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 800 })
@@ -92,7 +78,7 @@ async function smoke() {
   } finally {
     await browser.close()
   }
-  console.log('Landing premium: a 320/390/768/1024/1280 px; panel normal, menú con teclado, cuatro imágenes, alternativas de vídeo y ningún MP4 previo a la reproducción.')
+  console.log('Landing premium: a 320/390/768/1024/1280 px; panel normal, menú con teclado, cuatro imágenes, alternativa de texto y ningún MP4 previo a la reproducción.')
 }
 
 smoke().catch((error) => {
