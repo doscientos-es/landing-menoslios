@@ -1,0 +1,125 @@
+---
+import { X } from '@lucide/astro';
+---
+<dialog class="image-zoom-dialog" id="image-zoom" aria-labelledby="image-zoom-title">
+  <h2 class="sr-only" id="image-zoom-title">Imagen ampliada</h2>
+  <form method="dialog">
+    <button class="image-zoom-close" type="submit" autofocus aria-label="Cerrar imagen ampliada">
+      <X size={23} aria-hidden="true" />
+    </button>
+  </form>
+  <figure class="image-zoom-frame" data-image-zoom-frame>
+    <img alt="" data-image-zoom-view />
+    <p hidden data-image-zoom-error role="status">No se ha podido cargar la imagen ampliada.</p>
+  </figure>
+</dialog>
+
+<style is:global>
+  .image-zoom-trigger { cursor: zoom-in; min-height: 44px; }
+  .image-zoom-thumb { display: block; position: relative; }
+  .image-zoom-thumb > img { display: block; }
+  .image-zoom-badge, .image-zoom-close, .tour-zoom {
+    display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px;
+    color: #233624; background: #fbfbf7; border: 1px solid #2a422766;
+    box-shadow: 0 3px 12px #17281840;
+  }
+  .image-zoom-badge { position: absolute; inset-block-end: .45rem; inset-inline-end: .45rem; pointer-events: none; }
+  .image-zoom-trigger:hover .image-zoom-badge, .image-zoom-close:hover, .tour-zoom:hover { background: #e8f0e7; }
+  .image-zoom-trigger:focus-visible, .image-zoom-close:focus-visible { outline: 2px solid #233624; outline-offset: 3px; box-shadow: 0 0 0 3px #fbfbf7; }
+  html:has(.image-zoom-dialog[open]) { overflow: hidden; }
+  .image-zoom-dialog {
+    box-sizing: border-box; position: fixed; inset: 0; width: 100%; max-width: none; height: 100%;
+    max-height: none; margin: 0; border: 0; padding: 0; background: transparent; color: #fbfbf7;
+  }
+  .image-zoom-dialog[open] { display: grid; }
+  .image-zoom-dialog::backdrop { background: #102015eb; }
+  .image-zoom-frame {
+    display: grid; place-items: center; min-width: 0; margin: 0;
+    padding: max(4.3rem, env(safe-area-inset-top)) max(clamp(.6rem, 3vw, 2rem), env(safe-area-inset-right))
+      max(1.15rem, env(safe-area-inset-bottom)) max(clamp(.6rem, 3vw, 2rem), env(safe-area-inset-left));
+  }
+  .image-zoom-frame img {
+    display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 5.5rem);
+    object-fit: contain; border-radius: .35rem;
+  }
+  .image-zoom-frame [hidden] { display: none; }
+  .image-zoom-dialog form { position: absolute; z-index: 1; inset-block-start: max(.65rem, env(safe-area-inset-top)); inset-inline-end: max(.65rem, env(safe-area-inset-right)); }
+  .image-zoom-close { cursor: pointer; }
+  @media (prefers-reduced-motion: no-preference) {
+    .image-zoom-dialog[open]::backdrop { animation: image-zoom-backdrop 180ms ease-out; }
+    @keyframes image-zoom-backdrop { from { opacity: 0; } }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#image-zoom')
+  const view = dialog?.querySelector<HTMLImageElement>('[data-image-zoom-view]')
+  const error = dialog?.querySelector<HTMLElement>('[data-image-zoom-error]')
+  const frame = dialog?.querySelector<HTMLElement>('[data-image-zoom-frame]')
+
+  if (dialog && view && error && frame) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let trigger: HTMLButtonElement | null = null
+    let animation: Animation | undefined
+    let sourceRect: DOMRect | null = null
+
+    function zoomFrom(clientRect: DOMRect, enlarged: HTMLImageElement) {
+      if (reducedMotion.matches) return
+      const end = enlarged.getBoundingClientRect()
+      if (!end.width || !end.height) return
+      const scale = Math.min(clientRect.width / end.width, clientRect.height / end.height, 1)
+      if (!Number.isFinite(scale) || scale <= 0) return
+      const x = clientRect.x + clientRect.width / 2 - (end.x + end.width / 2)
+      const y = clientRect.y + clientRect.height / 2 - (end.y + end.height / 2)
+      return enlarged.animate(
+        [{ transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: .6 }, { transform: 'none', opacity: 1 }],
+        { duration: 230, easing: 'cubic-bezier(.2,.7,.25,1)' },
+      )
+    }
+
+    function playZoom(enlarged: HTMLImageElement) {
+      if (!sourceRect || !enlarged.naturalWidth) return
+      animation = zoomFrom(sourceRect, enlarged)
+      sourceRect = null
+    }
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element) || dialog.open || typeof dialog.showModal !== 'function') return
+      const button = event.target.closest<HTMLButtonElement>('button[data-image-zoom]')
+      if (!button) return
+      const source = button.querySelector('img') ?? button.closest('figure')?.querySelector('img')
+      if (!source) return
+      const src = source.currentSrc || source.src
+      if (!src) return
+
+      trigger = button
+      sourceRect = (button.contains(source) ? source : button.closest('figure') ?? button).getBoundingClientRect()
+      error.hidden = true
+      view.hidden = false
+      view.alt = source.alt
+      view.src = src
+      dialog.showModal()
+      if (view.complete) playZoom(view)
+    })
+
+    view.addEventListener('load', () => {
+      if (dialog.open) playZoom(view)
+    })
+    view.addEventListener('error', () => {
+      if (!dialog.open) return
+      view.hidden = true
+      error.hidden = false
+    })
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || event.target === frame) dialog.close()
+    })
+    dialog.addEventListener('close', () => {
+      animation?.cancel()
+      animation = undefined
+      sourceRect = null
+      view.removeAttribute('src')
+      trigger?.focus({ preventScroll: true })
+      trigger = null
+    })
+  }
+</script>

@@ -1,5 +1,6 @@
 ---
 import { ArrowDown } from '@lucide/astro';
+import ZoomableImage from '../ui/ZoomableImage.astro';
 import SignupLink from '../ui/SignupLink.astro';
 import { brand } from '../../config/brand';
 import { captures } from '../../config/product-media';
@@ -18,7 +19,7 @@ import { captures } from '../../config/product-media';
       <p class="mt-2 text-sm text-primary/85">Elige usuarios y módulos antes de confirmar el pago.</p>
     </div>
     <figure class="hero-figure">
-      <img src={captures.agenda.src} alt={captures.agenda.alt} width={captures.agenda.width} height={captures.agenda.height} fetchpriority="high" decoding="async" />
+      <ZoomableImage {...captures.agenda} eager class="hero-image" />
     </figure>
   </div>
 </section>
@@ -29,6 +30,7 @@ import { captures } from '../../config/product-media';
   h1 { max-width: 16ch; text-wrap: balance; font-size: clamp(2.55rem, 5.15vw, 4.55rem); font-weight: 550; line-height: 1.035; letter-spacing: -.067em; }
   .hero-copy { max-width: 40ch; margin-top: 1.2rem; font-size: clamp(1rem, 1.6vw, 1.18rem); line-height: 1.62; color: #435448; }
   .hero-link { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; text-underline-offset: .28em; text-decoration: underline; }
-  .hero-figure img { display: block; width: 100%; height: auto; border-radius: .65rem; box-shadow: 0 16px 28px -18px #263a29a6; }
+  .hero-image { width: 100%; }
+  .hero-figure :global(img) { display: block; width: 100%; height: auto; border-radius: .65rem; box-shadow: 0 16px 28px -18px #263a29a6; }
   @media (min-width: 55rem) { .hero-layout { grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); } }
 </style>

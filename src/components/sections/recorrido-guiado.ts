@@ -151,6 +151,10 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tour]')) {
   }
 
   player.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('[data-image-zoom]')) {
+      pause()
+      return
+    }
     if (!(event.target instanceof Element)) return
     const button = event.target.closest<HTMLButtonElement>('button')
     if (!button || button.disabled) return
