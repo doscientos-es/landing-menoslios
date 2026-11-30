@@ -85,7 +85,7 @@ test('la portada conserva el hero activo y sus secciones principales', () => {
   assert.match(home, /<h1[^>]*>Del presupuesto al cobro\.<\/h1>/)
   assert.equal((home.match(/<h1\b/g) ?? []).length, 1)
   assert.match(home, /Presupuestos, agenda, partes y cobros para empresas de servicios/)
-  assert.match(home, /Elige tu oficio/)
+  assert.match(home, /id="sectores-title"[^>]*>¿Cuál es tu sector\?<\/h2>/)
   assert.match(home, /id="pricing-title"[^>]*>Precios<\/h2>/)
   assert.doesNotMatch(home, /<video\b[^>]*autoplay/)
   assert.match(home, /href="#contenido"[^>]*>Saltar al contenido/)
@@ -246,10 +246,14 @@ test('los siete sectores conservan sus rutas y no ofrecen firmas legales ni cobr
   }
 })
 
-test('el asistente explica propuestas con revisión e integraciones sin cobro automático', () => {
-  assert.match(home, /id="ai-title"[^>]*>Pídeselo a la IA\./)
+test('Lía presenta acciones disponibles y deja claro que las propuestas se revisan', () => {
+  assert.match(home, /id="ai-title"[^>]*>Lía de Menos Líos<\/h2>/)
   assert.equal((home.match(/name="asistente-ejemplos"/g) ?? []).length, 3)
-  assert.match(home, /Tú la revisas antes de guardar/)
+  for (const action of ['Preparar un presupuesto', 'Buscar un presupuesto', 'Redactar un parte'])
+    assert.match(home, new RegExp(`<summary[^>]*>[^<]*<span[^>]*>\\d+<\\/span>${action}<\\/summary>`))
+  assert.match(home, /Desde el parte de la visita, Lía ordena tus notas/)
+  assert.match(home, /Lía prepara la propuesta. Tú la revisas antes de guardar/)
+  assert.match(home, /href="https:\/\/app\.menoslios\.com\/precios"[^>]*>\s*Ver precios y módulos/)
   assert.match(home, /Ejemplos ilustrativos\. No ejecutan acciones en la web/)
   assert.match(home, /id="integraciones"/)
   assert.match(home, /Google Calendar/)

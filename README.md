@@ -44,6 +44,7 @@ el catálogo en la app. `node --test tests/pricing.test.mjs` comprueba ese contr
 
 - **Nombre:** Menos Líos, con espacio y tilde. El dominio se escribe `menoslios.com`.
 - **Promesa principal:** «Del presupuesto al cobro». Acompáñala con la categoría «Software de gestión para empresas de servicios».
+- **Asistente integrado:** «Lía de Menos Líos» en la web y «Lía» en el chat. Presenta acciones que ya existen y deja claro que la propuesta se revisa antes de guardarla.
 - **Oficina y calle:** «La oficina y el equipo, en la misma página».
 - **Por sector:** «Cada oficio tiene su ritmo».
 - **Tarifas:** «Empieza con lo que necesitas». La cuota y los módulos vienen del catálogo, no de textos de campaña.
