@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Check, FileSpreadsheet } from '@lucide/astro';
+import { ArrowUpRight, Check } from '@lucide/astro';
 
 const examples = [
   {
@@ -70,7 +70,8 @@ const examples = [
       </div>
     </article>
     <article class="integration">
-      <FileSpreadsheet class="size-6 shrink-0" aria-hidden="true" />
+      {/* Source: Microsoft Excel product page, app icon Icon-Excel-28x281. */}
+      <img src="/integraciones/microsoft-excel-logo.svg" alt="" width="26" height="26" loading="lazy" decoding="async" />
       <div>
         <h3 class="text-lg font-medium">Microsoft Excel y CSV</h3>
         <p>Importa contactos desde Excel y abre los CSV de facturas en tu hoja de cálculo.</p>

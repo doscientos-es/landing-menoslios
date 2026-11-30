@@ -277,8 +277,20 @@ test('Lía presenta acciones disponibles y deja claro que las propuestas se revi
   assert.match(home, /Microsoft Excel y CSV/)
   assert.match(home, /Importa contactos desde Excel/)
   assert.match(home, /Stripe<\/h3>[\s\S]*?Los cobros con Stripe aún no están activos/)
-  for (const logo of ['google-calendar-logo', 'stripe-logo'])
+  for (const logo of ['google-calendar-logo', 'microsoft-excel-logo', 'stripe-logo'])
     assert.match(home, new RegExp(`<img src="/integraciones/${logo}\\.svg" alt="" width="26" height="26"`))
+})
+
+test('Microsoft Excel y CSV usa el icono local con una única etiqueta accesible', async () => {
+  const article = [...home.matchAll(/<article[^>]*>[\s\S]*?<\/article>/g)].find(([markup]) =>
+    markup.includes('>Microsoft Excel y CSV</h3>'),
+  )?.[0] ?? ''
+  assert.match(article, /<img src="\/integraciones\/microsoft-excel-logo\.svg" alt="" width="26" height="26"/)
+  assert.doesNotMatch(article, /<svg|https?:\/\//)
+  const icon = await readFile(new URL('../dist/integraciones/microsoft-excel-logo.svg', import.meta.url), 'utf8')
+  assert.match(icon, /^<svg\b/)
+  assert.match(icon, /viewBox="0 0 2000 2000"/)
+  assert.ok(icon.length < 4000)
 })
 
 test('los precios tienen periodicidad accesible y no llevan importes estáticos', () => {
