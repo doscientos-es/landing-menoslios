@@ -63,7 +63,7 @@ test('reuses a validated catalogue for one hour, then loads the latest prices', 
 test('does not reuse a cache from another endpoint or a corrupt catalogue', async () => {
   const storage = memoryStorage()
   const options = { storage, now: () => 1000 }
-  const key = `menoslios:pricing:${endpoint}`
+  const key = `menoslios:pricing:v2:${endpoint}`
   storage.setItem(key, JSON.stringify({ storedAt: 1000, value: { base_monthly_cents: 1 } }))
   assert.equal(
     (await loadPricing(endpoint, () => response(2900, 375), options)).base_monthly_cents,
@@ -73,6 +73,52 @@ test('does not reuse a cache from another endpoint or a corrupt catalogue', asyn
     (await loadPricing(`${endpoint}/other`, () => response(3100, 400), options)).base_monthly_cents,
     3100,
   )
+})
+
+test('ignores cached prices from before the current public offer', async () => {
+  const storage = memoryStorage()
+  storage.setItem(
+    `menoslios:pricing:${endpoint}`,
+    JSON.stringify({ storedAt: 1000, value: await response(2900, 375).json() }),
+  )
+  let calls = 0
+  const pricing = await loadPricing(
+    endpoint,
+    () => {
+      calls++
+      return response(3900, 375)
+    },
+    { storage, now: () => 1000 },
+  )
+  assert.equal(calls, 1)
+  assert.equal(pricing.base_monthly_cents, 3900)
+})
+
+test('ignores the previous catalogue cache and reloads Trabajadores at 9 euros per company', async () => {
+  const storage = memoryStorage()
+  const stale = await response(3900, 375).json()
+  stale.modules = [{ code: 'workers', monthly_cents: 800, yearly_cents: 8000, unit: 'company' }]
+  storage.setItem(
+    `menoslios:pricing:v2:${endpoint}`,
+    JSON.stringify({ storedAt: 1000, value: stale }),
+  )
+  const current = {
+    ...stale,
+    modules: [{ code: 'workers', monthly_cents: 900, yearly_cents: 9000, unit: 'company' }],
+  }
+
+  const pricing = await loadPricing(endpoint, () => Response.json(current), {
+    storage,
+    now: () => 1000,
+  })
+
+  assert.deepEqual(pricing.modules[0], {
+    code: 'workers',
+    monthly_cents: 900,
+    yearly_cents: 9000,
+    unit: 'company',
+    name: 'Trabajadores',
+  })
 })
 
 test('ignores unavailable storage and never caches failed responses', async () => {

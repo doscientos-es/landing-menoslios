@@ -44,7 +44,7 @@ export async function loadPricing(
   fetcher = fetch,
   { storage = browserStorage(), now = Date.now } = {},
 ) {
-  const key = `menoslios:pricing:${endpoint}`
+  const key = `menoslios:pricing:v3:${endpoint}`
   try {
     const cached = JSON.parse(storage?.getItem(key) ?? 'null')
     const age = now() - cached?.storedAt

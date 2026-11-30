@@ -193,11 +193,19 @@ test('el trabajo de campo se explica con una foto y una captura, sin repetir tar
   assert.doesNotMatch(flow, /cualquier dispositivo|cobra automátic[ao]/i)
 })
 
-test('pricing preserves the live catalogue without adding commercial buttons or trial claims', () => {
+test('pricing shows the base price and links to the full catalogue without trial claims', () => {
   assert.match(home, /data-pricing-endpoint="https:\/\/app\.menoslios\.com\/api\/public-pricing"/)
   const pricing = home.match(/<section[^>]+id="precios"[\s\S]*?<\/section>/)?.[0]
   assert.ok(pricing)
-  assert.match(pricing, /href="https:\/\/app\.menoslios\.com\/precios"/)
+  assert.match(
+    pricing,
+    /href="https:\/\/app\.menoslios\.com\/precios"[^>]*>Ver precios de usuarios y módulos<\/a>/,
+  )
+  assert.match(pricing, />Desde<\/p>/)
+  assert.doesNotMatch(
+    pricing,
+    /data-module-prices|data-seat-price|Módulos opcionales|Asistente de IA/,
+  )
   assert.doesNotMatch(pricing, /\/registro|cal\.com|Crear mi empresa/)
   assert.doesNotMatch(home, /Prueba Gratuita|14 días gratis|>20€</i)
 })
@@ -255,8 +263,10 @@ test('los precios tienen periodicidad accesible y no llevan importes estáticos'
   ]) {
     assert.match(home, new RegExp(`data-billing="${key}"[^>]*>${label}<`))
   }
+  assert.match(home, /aria-pressed="false" data-billing="monthly"/)
+  assert.match(home, /aria-pressed="true" data-billing="yearly"/)
   assert.match(home, /data-base-amount><\/span>/)
-  assert.match(home, /Consulta los importes en el catálogo/)
+  assert.match(home, /Consulta el precio del plan base en el catálogo/)
 })
 
 test('la portada carga Onest local y enlaza las dos escenas con datos de ejemplo', async () => {
