@@ -1,21 +1,21 @@
 ---
-import { ArrowDown, CalendarDays, Check, FileSpreadsheet } from '@lucide/astro';
+import { ArrowUpRight, CalendarDays, Check, FileSpreadsheet } from '@lucide/astro';
 
 const examples = [
   {
     name: 'Preparar un presupuesto',
-    prompt: 'Prepara un presupuesto para el mantenimiento trimestral de Servicios Horizonte.',
-    result: 'Busca al cliente y propone un borrador con las partidas que le indiques. Si no tiene un precio, te lo pide.',
+    prompt: 'Lía, prepara un presupuesto para el mantenimiento trimestral de Servicios Horizonte.',
+    result: 'Lía busca al cliente y prepara una propuesta con las partidas que le indiques. Tú revisas los importes antes de guardar el borrador.',
   },
   {
-    name: 'Encontrar un dato',
+    name: 'Buscar un presupuesto',
     prompt: '¿Qué presupuestos de Servicios Horizonte siguen pendientes de respuesta?',
-    result: 'Consulta los presupuestos del cliente dentro de la app y te muestra los que siguen en estado enviado.',
+    result: 'Lía busca entre los presupuestos a los que tienes acceso y te muestra los que siguen en estado enviado.',
   },
   {
-    name: 'Actualizar el catálogo',
-    prompt: 'Propón subir un 3 % los precios de los materiales.',
-    result: 'Prepara una revisión de los precios antes y después. Tú decides si aplicas los cambios.',
+    name: 'Redactar un parte',
+    prompt: 'Cambié el filtro, comprobé la presión y hay que volver el martes.',
+    result: 'Desde el parte de la visita, Lía ordena tus notas en trabajo realizado, incidencias y próximos pasos. Puedes corregir el texto antes de añadirlo al borrador.',
   },
 ];
 ---
@@ -24,17 +24,17 @@ const examples = [
   <div class="site-container py-16 sm:py-22">
     <div class="grid items-start gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
       <div>
-        <h2 id="ai-title" class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Pídeselo a la IA.</h2>
-        <p class="mt-4 max-w-[42ch] text-base leading-relaxed text-white/88 sm:text-lg">Que busque ese presupuesto, prepare uno nuevo o te deje listos los cambios del catálogo. Trabaja con los datos de tu empresa a los que tienes acceso.</p>
+        <h2 id="ai-title" class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Lía de Menos Líos</h2>
+        <p class="mt-4 max-w-[42ch] text-base leading-relaxed text-white/88 sm:text-lg">Pídele a Lía que prepare un presupuesto, encuentre uno que ya enviaste o te ayude a poner en limpio las notas de una visita. Trabaja con los datos de tu empresa a los que tienes acceso.</p>
         <p class="mt-6 flex max-w-[44ch] items-start gap-2 text-sm leading-relaxed text-white/90">
           <Check class="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
-          La IA prepara la propuesta. Tú la revisas antes de guardar.
+          Lía prepara la propuesta. Tú la revisas antes de guardar.
         </p>
-        <a href="#precios" class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4">
-          Ver precio del asistente <ArrowDown class="size-4" aria-hidden="true" />
+        <a href="https://app.menoslios.com/precios" class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4">
+          Ver precios y módulos <ArrowUpRight class="size-4" aria-hidden="true" />
         </a>
       </div>
-      <div class="examples" aria-label="Ejemplos del asistente">
+      <div class="examples" aria-label="Ejemplos de Lía">
         {examples.map(({ name, prompt, result }, i) => (
           <details name="asistente-ejemplos" open={i === 0}>
             <summary><span aria-hidden="true">0{i + 1}</span>{name}</summary>
