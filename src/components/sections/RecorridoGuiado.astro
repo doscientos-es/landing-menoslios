@@ -3,10 +3,10 @@ import { ArrowLeft, ArrowRight, Check, MousePointer2, Pause, Play } from '@lucid
 import { walkthroughs } from '../../config/product-media';
 ---
 
-<section class="tour" aria-labelledby="tour-title" data-tour>
+<div class="tour" data-tour>
   <div class="tour-intro">
     <div>
-      <h3 id="tour-title">Del presupuesto al parte y al cobro</h3>
+      <h2 id="tour-title">Del presupuesto al parte y al cobro</h2>
       <p>Sigue el recorrido desde la oficina o desde el móvil del técnico.</p>
     </div>
     <a href="#demo-producto">Probar el proceso completo <ArrowRight size={16} aria-hidden="true" /></a>
@@ -74,7 +74,6 @@ import { walkthroughs } from '../../config/product-media';
     ))}
 
     <div class="tour-footer">
-      <p>Capturas de ejemplo. Aquí no se cambia ningún dato.</p>
       <div class="tour-arrows">
         <button type="button" data-tour-prev aria-label="Paso anterior" disabled><ArrowLeft size={18} aria-hidden="true" /></button>
         <button type="button" data-tour-next><span>Siguiente</span><ArrowRight size={18} aria-hidden="true" /></button>
@@ -83,26 +82,25 @@ import { walkthroughs } from '../../config/product-media';
     <output class="sr-only" data-tour-announcement aria-live="polite"></output>
   </div>
 
-  <details class="tour-reading" data-tour-reading open>
-    <summary>Leer el recorrido en texto</summary>
-    <div>
+  <noscript>
+    <div class="tour-reading">
       {walkthroughs.map(({ title, steps }) => (
         <div>
-          <h4>{title}</h4>
+          <h3>{title}</h3>
           <ol>
             {steps.map(({ title: stepTitle, description, outcome }) => <li><strong>{stepTitle}.</strong> {description} {outcome}</li>)}
           </ol>
         </div>
       ))}
     </div>
-  </details>
-</section>
+  </noscript>
+</div>
 
 <style>
   [data-tour] [hidden] { display: none !important; }
   .tour { margin-block-end: clamp(2.5rem, 5vw, 4.5rem); color: var(--primary); }
   .tour-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .3rem 1.5rem; margin-block-end: 1.15rem; }
-  .tour-intro h3 { font-size: clamp(1.4rem, 2.75vw, 2rem); letter-spacing: -.03em; font-weight: 600; line-height: 1.15; }
+  .tour-intro h2 { font-size: clamp(1.85rem, 4.2vw, 3rem); letter-spacing: -.03em; font-weight: 600; line-height: 1.15; }
   .tour-intro p { margin-block-start: .4rem; color: #435448; font-size: .9rem; line-height: 1.5; }
   .tour-intro a { display: flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .875rem; font-weight: 550; text-decoration: underline; text-underline-offset: .25em; }
   .tour-intro a svg { flex: none; }
@@ -155,19 +153,16 @@ import { walkthroughs } from '../../config/product-media';
   .tour-feedback svg { margin-block-start: .12rem; flex: none; }
   .tour-note .tour-hint { font-size: .8rem; }
   .tour-footer { gap: .4rem .7rem; padding-block-start: .7rem; }
-  .tour-footer > p { font-size: .75rem; line-height: 1.45; color: #435448; }
   .tour-arrows { display: flex; align-items: center; gap: .35rem; margin-inline-start: auto; }
   .tour-arrows button { background: #f9fbf7; }
-  .tour-reading { margin-top: .5rem; }
-  .tour-reading summary { cursor: pointer; width: fit-content; min-height: 44px; padding-block: .7rem; font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; }
-  .tour-reading > div { display: grid; gap: .85rem 1.5rem; padding-bottom: .75rem; }
-  .tour-reading h4 { font-weight: 650; }
+  .tour-reading { display: grid; gap: .85rem 1.5rem; padding-block: .75rem; }
+  .tour-reading h3 { font-weight: 650; }
   .tour-reading ol { margin-inline-start: 1.1rem; list-style: decimal; padding-block-start: .25rem; color: #435448; font-size: .9rem; line-height: 1.6; }
   .tour-reading li + li { margin-top: .25rem; }
   @media (min-width: 50rem) {
     .tour-scene { grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); }
     .tour-screen { aspect-ratio: 1.77; }
-    .tour-reading > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tour-reading { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: no-preference) {
     [data-tour-scene]:not([hidden]) .tour-screen { animation: tour-arrival 240ms ease-out both; }

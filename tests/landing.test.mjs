@@ -128,7 +128,6 @@ test('Ir a mi panel enlaza al login normal en portada y sectores', () => {
 })
 
 test('las capturas reales tienen un texto alternativo y un presupuesto de transferencia pequeño', async () => {
-  assert.match(home, /pantallas reales de la aplicación con datos ficticios/i)
   for (const [file, width, height] of [
     ['agenda.webp', 1080, 760],
     ['presupuesto.webp', 1080, 760],
@@ -149,12 +148,22 @@ test('las capturas reales tienen un texto alternativo y un presupuesto de transf
   }
 })
 
+test('la portada y los sectores no repiten leyendas de las imágenes ni ejemplos', () => {
+  for (const page of [home, sector]) {
+    assert.doesNotMatch(page, /Pantallas? reales? (?:de [^<]+ )?con datos ficticios|Capturas de ejemplo\.|Ejemplos ilustrativos\.|En el móvil: Mi jornada, con una visita de ejemplo/i)
+  }
+  assert.match(home, /<img[^>]*alt="Pantalla de Planificación con visitas ficticias y una visita sin persona ni equipo en Por resolver\."/)
+  assert.match(home, /Descargar CSV de ejemplo/)
+})
+
 test('los recorridos guiados usan capturas sin vídeo automático y conservan alternativa textual', () => {
-  const tour = home.match(/<section[^>]*data-tour[\s>][\s\S]*?<\/section>/)?.[0]
+  const tour = home.match(/<div[^>]*data-tour[\s>][\s\S]*?<\/noscript>/)?.[0]
   assert.ok(tour)
   assert.doesNotMatch(home, /<video\b|recorrido-(?:oficina|tecnico)\.mp4/)
   assert.match(tour, /data-tour-player hidden/)
-  assert.match(tour, /data-tour-reading open/)
+  assert.match(tour, /id="tour-title"[^>]*>Del presupuesto al parte y al cobro<\/h2>/)
+  assert.match(tour, /<noscript>[\s\S]*Desde la oficina[\s\S]*Desde el móvil del técnico/)
+  assert.doesNotMatch(home, /El producto en pantalla|Leer el recorrido en texto/)
   assert.equal((tour.match(/data-tour-mode=/g) ?? []).length, 2)
   assert.equal((tour.match(/data-tour-reveal[\s>]/g) ?? []).length, 5)
   assert.match(tour, /Registra el dinero recibido. Este paso no cobra al cliente./)
@@ -162,14 +171,21 @@ test('los recorridos guiados usan capturas sin vídeo automático y conservan al
   assert.match(tour, /href="#demo-producto"/)
 })
 
-test('las guías enlazan al oficio con un texto descriptivo', () => {
-  for (const [slug, label] of [
-    ['limpieza', 'Organizar rutas de limpieza por centro'],
-    ['mantenimiento', 'Preparar partes de mantenimiento'],
-    ['instalaciones', 'Planificar un montaje tras el presupuesto'],
-  ]) {
-    assert.match(home, new RegExp(`href="/sectores/${slug}"[^>]*>${label}</a>`))
-  }
+test('los siete sectores aparecen en su apartado sin repetir el bloque de enlaces', () => {
+  assert.doesNotMatch(home, /Llévalo a tu oficio/)
+  const sectores = home.match(/<section[^>]+id="sectores"[\s\S]*?<\/section>/)?.[0]
+  assert.ok(sectores)
+  for (const id of ['limpieza', 'mantenimiento', 'instalaciones', 'reformas', 'fontaneria', 'climatizacion', 'electricidad'])
+    assert.match(sectores, new RegExp(`href="/sectores/${id}"`))
+})
+
+test('la demo y los ejemplos secundarios son superficies independientes', () => {
+  const demo = home.match(/<section[^>]+id="demo-producto"[\s\S]*?<\/section>/)?.[0]
+  assert.ok(demo)
+  assert.match(demo, /data-recorrido[^>]*aria-labelledby="demo-window-title"/)
+  assert.match(demo, /id="demo-window-title"[^>]*>Demo interactiva/)
+  assert.doesNotMatch(demo, /id="ejemplo-(?:ruta|trimestre)"/)
+  assert.match(home, /id="ejemplos"[\s\S]*?Agenda y facturas[\s\S]*?id="ejemplo-ruta"[\s\S]*?id="ejemplo-trimestre"/)
 })
 
 test('el trabajo de campo se explica con una foto y una captura, sin repetir tarjetas', () => {
@@ -194,6 +210,12 @@ test('pricing shows the base price and links to the full catalogue without trial
     /href="https:\/\/app\.menoslios\.com\/precios"[^>]*>Ver precios de usuarios y módulos<\/a>/,
   )
   assert.match(pricing, />Desde<\/p>/)
+  for (const feature of [
+    'Incluido en la cuota base', '1 persona incluida', 'plantillas, envío y aceptación en línea',
+    'contratos recurrentes, visitas y partes', 'Horario personal y solicitudes de ausencia',
+    'cobros y contabilidad básica', 'Permisos por rol y soporte por correo',
+    'las personas adicionales y los módulos opcionales se contratan aparte',
+  ]) assert.ok(pricing.toLowerCase().includes(feature.toLowerCase()), feature)
   assert.doesNotMatch(
     pricing,
     /data-module-prices|data-seat-price|Módulos opcionales|Asistente de IA/,
@@ -204,8 +226,7 @@ test('pricing shows the base price and links to the full catalogue without trial
 
 test('el recorrido se identifica como simulación y conserva los pasos sin JavaScript', () => {
   assert.match(home, /href="#demo-producto"/)
-  assert.match(home, /Simulación con datos ficticios/)
-  assert.match(home, /No se envían documentos ni se mueve dinero/)
+  assert.equal((home.match(/Simulación: no se envían documentos ni se mueve dinero\./g) ?? []).length, 1)
   assert.equal((home.match(/data-recorrido-panel[\s>]/g) ?? []).length, 4)
   assert.match(home, /Aceptar presupuesto/)
   assert.match(home, /data-recorrido-comprobacion/)
@@ -246,10 +267,13 @@ test('Lía presenta acciones disponibles y deja claro que las propuestas se revi
   assert.match(home, /Desde el parte de la visita, Lía ordena tus notas/)
   assert.match(home, /Lía prepara la propuesta. Tú la revisas antes de guardar/)
   assert.match(home, /href="https:\/\/app\.menoslios\.com\/precios"[^>]*>\s*Ver precios y módulos/)
-  assert.match(home, /Ejemplos ilustrativos\. No ejecutan acciones en la web/)
   assert.match(home, /id="integraciones"/)
   assert.match(home, /Google Calendar/)
-  assert.match(home, /Excel y CSV/)
+  assert.match(home, /Microsoft Excel y CSV/)
+  assert.match(home, /Importa contactos desde Excel/)
+  assert.match(home, /Stripe<\/h3>[\s\S]*?Los cobros con Stripe aún no están activos/)
+  for (const logo of ['google-calendar-logo', 'stripe-logo'])
+    assert.match(home, new RegExp(`<img src="/integraciones/${logo}\\.svg" alt="" width="26" height="26"`))
 })
 
 test('los precios tienen periodicidad accesible y no llevan importes estáticos', () => {

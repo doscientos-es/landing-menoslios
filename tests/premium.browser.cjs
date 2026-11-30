@@ -54,9 +54,7 @@ async function smoke() {
       assert.ok(await image.evaluate((element) => element.naturalWidth > 0 && Boolean(element.alt)))
     }
     const tour = product.locator('[data-tour]')
-    const reading = tour.getByText('Leer el recorrido en texto', { exact: true })
-    await reading.press('Enter')
-    assert.equal(await reading.evaluate((element) => element.parentElement.open), true)
+    assert.equal(await tour.getByText('Leer el recorrido en texto', { exact: true }).count(), 0)
     assert.equal(await tour.getByRole('list', { name: 'Pasos: Desde la oficina' }).getByRole('button').count(), 3)
     assert.equal(await tour.getByRole('button', { name: 'Reproducir' }).isVisible(), true)
     assert.equal(await tour.locator('.tour-screen:visible').evaluate((element) => getComputedStyle(element).animationName), 'none')
