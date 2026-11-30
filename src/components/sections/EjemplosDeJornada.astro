@@ -2,9 +2,9 @@
 import { ArrowDownToLine, MapPin } from '@lucide/astro';
 
 const days = [
-  { day: 'Lunes', date: '18 de mayo', title: 'Revisión de climatización', address: 'Centro Mar Blau · Dirección ficticia', status: 'Hecha' },
-  { day: 'Miércoles', date: '20 de mayo', title: 'Cambio de filtros', address: 'Taller del Port · Dirección ficticia', status: 'Prevista' },
-  { day: 'Viernes', date: '22 de mayo', title: 'Mantenimiento preventivo', address: 'Centre Llevant · Dirección ficticia', status: 'Prevista' },
+  { day: 'Lunes', date: '18 de mayo', title: 'Revisión de climatización', address: 'Centro Mar Blau', status: 'Hecha' },
+  { day: 'Miércoles', date: '20 de mayo', title: 'Cambio de filtros', address: 'Taller del Port', status: 'Prevista' },
+  { day: 'Viernes', date: '22 de mayo', title: 'Mantenimiento preventivo', address: 'Centre Llevant', status: 'Prevista' },
 ];
 const quarters = [
   { label: '2.º trimestre', rows: [{ n: 'EJ-024', date: '16/04', cents: 24600 }, { n: 'EJ-031', date: '12/05', cents: 38500 }] },
@@ -17,50 +17,56 @@ const csvLink = (rows: typeof quarters[number]['rows']) =>
     rows.map((r) => [r.n, r.date, (r.cents / 100).toFixed(2).replace('.', ',')].join(';')).join('\r\n'));
 ---
 
-<div class="day-examples">
-  <section id="ejemplo-ruta" aria-labelledby="ruta-title">
-    <h3 id="ruta-title">¿Qué tengo esta semana?</h3>
-    <p>Abre un día para ver la visita y su estado.</p>
-    <p class="example-note">1 hecha · 2 previstas</p>
-    {days.map(({ day, date, title, address, status }, i) => (
-      <details name="ruta-ficticia" open={i === 1}>
-        <summary><span>{day} <small>{date}</small></span><span>{status}</span></summary>
-        <p>{title}</p>
-        <p class="example-address"><MapPin size={15} aria-hidden="true" /> {address}</p>
-      </details>
-    ))}
-    <p class="hint">En la aplicación, pulsa «Cómo llegar» en la próxima visita para abrir Maps. Aquí no se abre un mapa real.</p>
-  </section>
-  <section id="ejemplo-trimestre" aria-labelledby="trimestre-title">
-    <h3 id="trimestre-title">¿Cuánto he facturado este trimestre?</h3>
-    <p>Elige un periodo y descarga solo las facturas que ves.</p>
-    <div class="quarter-picker" role="group" aria-label="Trimestre de emisión">
-      {quarters.map(({label}, i) => (
-        <label>
-          <input type="radio" name="trimestre-ficticio" value={i} checked={i === 0} />
-          <span>{label}</span>
-        </label>
-      ))}
+<section class="day-section" id="ejemplos" aria-labelledby="day-title">
+  <div class="site-container py-10 sm:py-14">
+    <h2 id="day-title" class="mb-5 text-2xl font-semibold tracking-tight sm:mb-7 sm:text-3xl">Agenda y facturas</h2>
+    <div class="day-examples">
+      <section id="ejemplo-ruta" aria-labelledby="ruta-title">
+        <h3 id="ruta-title">¿Qué tengo esta semana?</h3>
+        <p>Abre un día para ver la visita y su estado.</p>
+        <p class="example-note">1 hecha · 2 previstas</p>
+        {days.map(({ day, date, title, address, status }, i) => (
+          <details name="ruta-ficticia" open={i === 1}>
+            <summary><span>{day} <small>{date}</small></span><span>{status}</span></summary>
+            <p>{title}</p>
+            <p class="example-address"><MapPin size={15} aria-hidden="true" /> {address}</p>
+          </details>
+        ))}
+        <p class="hint">En la app, «Cómo llegar» abre Maps desde la visita.</p>
+      </section>
+      <section id="ejemplo-trimestre" aria-labelledby="trimestre-title">
+        <h3 id="trimestre-title">¿Cuánto he facturado este trimestre?</h3>
+        <p>Elige un periodo y descarga solo las facturas que ves.</p>
+        <div class="quarter-picker" role="group" aria-label="Trimestre de emisión">
+          {quarters.map(({label}, i) => (
+            <label>
+              <input type="radio" name="trimestre-ficticio" value={i} checked={i === 0} />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+        {quarters.map(({label, rows}, i) => (
+          <div data-example-period={i} class="example-period">
+            <table>
+              <caption class="sr-only">Facturas ficticias del {label.toLowerCase()}</caption>
+              <thead><tr><th scope="col">Factura</th><th scope="col">Emisión</th><th scope="col">Importe</th></tr></thead>
+              <tbody>
+                {rows.map(({ n, date, cents }) => <tr><td>{n}</td><td>{date}</td><td>{money(cents)}</td></tr>)}
+              </tbody>
+              <tfoot><tr><th scope="row" colspan="2">Total del periodo</th><td>{money(rows.reduce((sum, {cents}) => sum + cents, 0))}</td></tr></tfoot>
+            </table>
+            <a class="csv-link" href={csvLink(rows)} download={`menos-lios-ejemplo-t${2 - i}.csv`}><ArrowDownToLine size={16} aria-hidden="true" /> Descargar CSV de ejemplo</a>
+          </div>
+        ))}
+      </section>
     </div>
-    {quarters.map(({label, rows}, i) => (
-      <div data-example-period={i} class="example-period">
-        <table>
-          <caption class="sr-only">Facturas ficticias del {label.toLowerCase()}</caption>
-          <thead><tr><th scope="col">Factura</th><th scope="col">Emisión</th><th scope="col">Importe</th></tr></thead>
-          <tbody>
-            {rows.map(({ n, date, cents }) => <tr><td>{n}</td><td>{date}</td><td>{money(cents)}</td></tr>)}
-          </tbody>
-          <tfoot><tr><th scope="row" colspan="2">Total del periodo</th><td>{money(rows.reduce((sum, {cents}) => sum + cents, 0))}</td></tr></tfoot>
-        </table>
-        <a class="csv-link" href={csvLink(rows)} download={`menos-lios-ejemplo-t${2 - i}.csv`}><ArrowDownToLine size={16} aria-hidden="true" /> Descargar CSV de ejemplo</a>
-      </div>
-    ))}
-  </section>
-</div>
+  </div>
+</section>
 
 <style>
-  .day-examples { display:grid; gap:2.75rem; border-top:1px solid #d8e2d5; margin-top:3rem; padding-top:2.5rem; color:var(--primary); }
-  section { min-width:0; }
+  .day-section { color:var(--primary); background:#f1f5ee; }
+  .day-examples { display:grid; gap:1rem; }
+  .day-examples > section { min-width:0; padding:clamp(.8rem, 3vw, 1.45rem); border:1px solid #d8e2d5; border-radius:.75rem; background:#fff; }
   h3 { font-size:clamp(1.25rem,2.2vw,1.65rem); font-weight:550; line-height:1.15; letter-spacing:-.025em; }
   h3 + p { margin:.6rem 0 .9rem; color:#435448; }
   .example-note { margin-bottom:.4rem; font-variant-numeric:tabular-nums; font-size:.875rem; color:#435448; }
@@ -85,5 +91,5 @@ const csvLink = (rows: typeof quarters[number]['rows']) =>
   th { font-weight:550; }
   tr > :last-child { text-align:right; font-variant-numeric:tabular-nums; }
   .csv-link { display:inline-flex; min-height:44px; align-items:center; gap:.4rem; text-decoration:underline; text-underline-offset:.22em; font-size:.875rem; }
-  @media (min-width:50rem) { .day-examples { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2.5rem,7vw,6rem); } }
+  @media (min-width:50rem) { .day-examples { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,3vw,2.5rem); } }
 </style>

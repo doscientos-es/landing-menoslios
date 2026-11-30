@@ -56,17 +56,18 @@ async function main() {
     const monthly = section.getByRole('button', { name: 'Mensual', exact: true })
     const annual = section.getByRole('button', { name: 'Anual', exact: true })
     await monthly.waitFor()
-    assert.equal(await monthly.evaluate((e) => e === document.activeElement), true)
+    assert.equal(await annual.evaluate((e) => e === document.activeElement), true)
     assert.equal(await annual.getAttribute('aria-pressed'), 'true')
     assert.equal(await monthly.getAttribute('aria-pressed'), 'false')
-    assert.match(await section.locator('[data-base-amount]').innerText(), /^32,50/)
-    assert.match(await section.locator('[data-base-unit]').innerText(), /\/ mes/)
-    assert.match(await section.locator('[data-base-detail]').innerText(), /390,00.*78,00/)
+    assert.match(await section.locator('[data-base-amount]').innerText(), /^390,00/)
+    assert.match(await section.locator('[data-base-unit]').innerText(), /\/ año/)
+    assert.match(await section.locator('[data-base-detail]').innerText(), /32,50.*78,00/)
     assert.equal(await section.locator('[data-module-prices]').count(), 0)
     assert.doesNotMatch(
       await section.innerText(),
       /Trabajadores|Proveedores|Asistente de IA|\bMCP\b/,
     )
+    await monthly.focus()
     await monthly.press('Enter')
     assert.equal(await monthly.getAttribute('aria-pressed'), 'true')
     assert.equal(await annual.getAttribute('aria-pressed'), 'false')
@@ -75,15 +76,15 @@ async function main() {
     await annual.focus()
     await annual.press('Space')
     assert.equal(await annual.getAttribute('aria-pressed'), 'true')
-    assert.match(await section.locator('[data-base-amount]').innerText(), /^32,50/)
+    assert.match(await section.locator('[data-base-amount]').innerText(), /^390,00/)
 
     const ai = page.locator('#asistente')
     assert.equal(await ai.locator('details[open]').count(), 1)
-    const catalogueExample = ai.getByText('Actualizar el catálogo', { exact: false }).first()
-    await catalogueExample.press('Enter')
+    const partExample = ai.getByText('Redactar un parte', { exact: false }).first()
+    await partExample.press('Enter')
     assert.equal(await ai.locator('details[open]').count(), 1)
-    assert.match(await ai.locator('details[open]').innerText(), /3 %.*materiales/s)
-    assert.match(await page.locator('#integraciones').innerText(), /Google Calendar.*Excel y CSV/s)
+    assert.match(await ai.locator('details[open]').innerText(), /trabajo realizado, incidencias y próximos pasos/s)
+    assert.match(await page.locator('#integraciones').innerText(), /Google Calendar.*Microsoft Excel y CSV.*Stripe.*aún no están activos/s)
     assert.equal(pricingRequests, 2)
 
     for (const width of [320, 390, 768, 1024, 1440]) {

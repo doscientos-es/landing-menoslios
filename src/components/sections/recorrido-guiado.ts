@@ -4,7 +4,6 @@ const actionDelay = 680
 for (const root of document.querySelectorAll<HTMLElement>('[data-tour]')) {
   const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)
   const player = find<HTMLElement>('[data-tour-player]')
-  const reading = find<HTMLDetailsElement>('[data-tour-reading]')
   const play = find<HTMLButtonElement>('[data-tour-play]')
   const playLabel = find<HTMLElement>('[data-tour-play-label]')
   const playIcon = root.querySelector('[data-tour-play-icon]')
@@ -20,7 +19,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tour]')) {
     links: Array.from(element.querySelectorAll<HTMLButtonElement>('[data-tour-seek]')),
   }))
 
-  if (!player || !reading || !play || !playLabel || !playIcon || !pauseIcon || !previous || !next ||
+  if (!player || !play || !playLabel || !playIcon || !pauseIcon || !previous || !next ||
       modes.length !== roles.length || !roles.length || roles.some((item) => !item.scenes.length)) continue
 
   let activeRole = roles[0]
@@ -177,5 +176,4 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-tour]')) {
 
   show(0, false)
   player.hidden = false
-  reading.open = false
 }

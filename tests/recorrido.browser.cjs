@@ -26,7 +26,9 @@ async function smoke() {
     )
     await page.goto(new URL('?ejemplo=mantenimiento#demo-producto', base).href)
     const section = page.locator('#demo-producto')
-    const activePanel = section.getByRole('tabpanel')
+    const frame = section.getByRole('group', { name: 'Demo interactiva', exact: true })
+    const miniGames = page.getByRole('region', { name: 'Agenda y facturas', exact: true })
+    const activePanel = frame.getByRole('tabpanel')
     const status = section.getByRole('status')
     const examplePicker = section.getByRole('combobox', { name: 'Ejemplo', exact: true })
     await examplePicker.waitFor()
@@ -40,9 +42,24 @@ async function smoke() {
       'La primera acción debe caber al abrir el enlace directo a 320×740')
     assert.equal(await activePanel.evaluate((panel) => getComputedStyle(panel).animationName), 'none')
 
+    assert.equal(await miniGames.locator('section').count(), 2)
+    assert.equal(await frame.locator('#ejemplo-ruta, #ejemplo-trimestre').count(), 0)
+    assert.equal(await frame.getByRole('link', { name: 'Unirme a la siguiente demo' }).count(), 0)
+    await section.getByRole('link', { name: 'Unirme a la siguiente demo' }).waitFor()
     for (const width of [320, 390, 768, 1280]) {
       await page.setViewportSize({ width, height: 800 })
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Desbordamiento a ${width}px`)
+      assert.ok(await frame.evaluate((element) => {
+        const rect = element.getBoundingClientRect()
+        const title = element.querySelector('#demo-window-title')
+        const actions = [...element.querySelectorAll('select, button')].filter(node => node.getClientRects().length)
+        return Boolean(title && Number.parseFloat(getComputedStyle(element).borderTopWidth) > 0 &&
+          rect.left >= 0 && rect.right <= innerWidth &&
+          actions.every(node => {
+            const action = node.getBoundingClientRect()
+            return action.left >= rect.left && action.right <= rect.right && action.height >= 44
+          }))
+      }), `Los botones y el selector deben quedar dentro del marco a ${width}px`)
     }
     await page.setViewportSize({ width: 320, height: 740 })
     const requestsBefore = requests.length
@@ -87,12 +104,12 @@ async function smoke() {
     assert.equal(await activePanel.getByRole('checkbox', { name: 'Revisar filtros y conexiones' }).isChecked(), true)
     await activePanel.getByRole('checkbox', { name: 'Comprobar el funcionamiento' }).check()
     await save.click()
-    assert.match(await status.textContent(), /Borrador de ejemplo guardado/)
+    assert.match(await status.textContent(), /Borrador guardado/)
     assert.equal(await save.count(), 0)
     await close.click()
     assert.match(await activePanel.textContent(), /recuperó el caudal/)
     await activePanel.getByRole('button', { name: 'Ir a factura y cobro' }).click()
-    await activePanel.getByRole('button', { name: 'Preparar factura de ejemplo' }).click()
+    await activePanel.getByRole('button', { name: 'Preparar factura' }).click()
     assert.match(await activePanel.locator('[data-demo-value="remaining"]').textContent(), /260,00\s*€/u)
     await activePanel.getByRole('button', { name: /Registrar 100,00.*recibidos/ }).click()
     assert.match(await activePanel.locator('[data-demo-value="status-factura"]').textContent(), /Cobro parcial/)
@@ -152,6 +169,10 @@ async function smoke() {
       assert.match(await example.locator('ol').textContent(), /quedan.*por cobrar/u)
     }
     assert.equal(await section.getByRole('tab').count(), 0)
+    const guided = page.locator('[data-tour]')
+    assert.equal(await guided.getByRole('button', { name: 'Reproducir' }).count(), 0)
+    assert.equal(await guided.getByRole('heading', { name: 'Desde la oficina' }).isVisible(), true)
+    assert.equal(await guided.getByRole('heading', { name: 'Desde el móvil del técnico' }).isVisible(), true)
   } finally {
     await browserSinJS.close()
   }

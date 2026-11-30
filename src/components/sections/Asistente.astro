@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, CalendarDays, Check, FileSpreadsheet } from '@lucide/astro';
+import { ArrowUpRight, Check, FileSpreadsheet } from '@lucide/astro';
 
 const examples = [
   {
@@ -44,7 +44,6 @@ const examples = [
             </div>
           </details>
         ))}
-        <p class="mt-3 px-1 text-xs text-white/76">Ejemplos ilustrativos. No ejecutan acciones en la web.</p>
       </div>
     </div>
   </div>
@@ -52,9 +51,9 @@ const examples = [
 
 <section id="integraciones" class="site-container py-14 sm:py-18" aria-labelledby="integrations-title">
   <h2 id="integrations-title" class="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Integraciones</h2>
-  <div class="mt-6 grid gap-5 sm:grid-cols-2">
+  <div class="mt-6 grid gap-5 md:grid-cols-3">
     <article class="integration">
-      <CalendarDays class="size-6 shrink-0" aria-hidden="true" />
+      <img src="/integraciones/google-calendar-logo.svg" alt="" width="26" height="26" loading="lazy" decoding="async" />
       <div>
         <h3 class="text-lg font-medium">Google Calendar</h3>
         <p>Conecta tu calendario para ver allí las visitas que te asignen en Menos Líos.</p>
@@ -63,8 +62,15 @@ const examples = [
     <article class="integration">
       <FileSpreadsheet class="size-6 shrink-0" aria-hidden="true" />
       <div>
-        <h3 class="text-lg font-medium">Excel y CSV</h3>
-        <p>Importa contactos y lleva tus listados de facturas a una hoja de cálculo.</p>
+        <h3 class="text-lg font-medium">Microsoft Excel y CSV</h3>
+        <p>Importa contactos desde Excel y abre los CSV de facturas en tu hoja de cálculo.</p>
+      </div>
+    </article>
+    <article class="integration">
+      <img src="/integraciones/stripe-logo.svg" alt="" width="26" height="26" loading="lazy" decoding="async" />
+      <div>
+        <h3 class="text-lg font-medium">Stripe</h3>
+        <p>Conecta la cuenta de tu empresa. Los cobros con Stripe aún no están activos.</p>
       </div>
     </article>
   </div>
@@ -83,5 +89,6 @@ const examples = [
   .example blockquote{max-width:44ch;border-inline-start:2px solid #afdf88;margin:0;padding:.4rem .75rem;background:#2b4737;font-weight:500;color:white}
   .example p{margin-top:.55rem;font-size:.9rem;line-height:1.5;color:#e7f0e8}
   .integration{display:flex;gap:.8rem;padding:1.15rem 0;border-top:1px solid #c8d4c6;color:#263c2a}
+  .integration > img{width:26px;height:26px;flex:none}
   .integration p{margin-top:.25rem;max-width:34ch;color:#37473b;font-size:.92rem;line-height:1.6}
 </style>

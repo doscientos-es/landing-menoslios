@@ -67,8 +67,8 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
     const values: Record<string, string> = {
       title: variation.title, customer: variation.customer,
       question: variation.question, clarification: variation.clarification, location: variation.location,
-      quoteNumber: 'Presupuesto de ejemplo · ' + variation.quoteNumber,
-      invoiceNumber: state.invoice ? 'Factura de ejemplo · ' + variation.invoiceNumber : 'Factura de ejemplo',
+      quoteNumber: 'Presupuesto · ' + variation.quoteNumber,
+      invoiceNumber: state.invoice ? 'Factura · ' + variation.invoiceNumber : 'Factura',
       amount: demoEuros(variation.price), paid: demoEuros(state.paid), remaining: demoEuros(remaining),
       'partial-amount': demoEuros(variation.firstPayment), 'progress-balance': state.invoice ? demoEuros(remaining) : 'Sin factura',
       person: state.assignment?.person ?? '', slot: state.assignment?.slot ?? '',
@@ -170,54 +170,54 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
         if (state.quote !== 'pending') return;
         state.asked = true;
         state.quote = 'question';
-        message = 'Se muestra la aclaración del ejemplo. No se ha enviado ningún mensaje.';
+        message = 'Aclaración abierta. No se ha enviado ningún mensaje.';
         nextFocus = root.querySelector<HTMLElement>('[data-demo-value="question"]') ?? undefined;
         break;
       case 'accept':
         if (state.quote === 'accepted') return;
         state.quote = 'accepted';
-        message = 'Presupuesto de ejemplo aceptado. Ya puedes asignar la visita.';
+        message = 'Presupuesto aceptado. Ya puedes asignar la visita.';
         nextFocus = nextButtons[0];
         break;
       case 'assign':
         if (state.quote !== 'accepted' || state.assignment || !person.value || !slot.value) return;
         state.assignment = { person: person.value, slot: slot.value };
-        message = 'Visita de ejemplo asignada a ' + state.assignment.person + '.';
+        message = 'Visita asignada a ' + state.assignment.person + '.';
         nextFocus = nextButtons[1];
         break;
       case 'unassign':
         state = { ...fresh(), quote: state.quote, asked: state.asked };
-        message = 'Se ha borrado la asignación y se han reiniciado el parte y los cobros de ejemplo.';
+        message = 'Asignación quitada. Se han reiniciado el parte y los cobros.';
         nextFocus = person;
         break;
       case 'save-part':
         if (!state.assignment || state.checks.size !== checks.length || state.closed) return;
         state.saved = true;
-        message = 'Borrador de ejemplo guardado en esta pantalla.';
+        message = 'Borrador guardado.';
         nextFocus = actions.find((item) => item.dataset.demoAction === 'close-part');
         break;
       case 'close-part':
         if (!state.saved || state.checks.size !== checks.length) return;
         state.closed = true;
-        message = 'El parte del ejemplo está cerrado. Ya puedes preparar la factura de ejemplo.';
+        message = 'Parte cerrado. Ya puedes preparar la factura.';
         nextFocus = nextButtons[2];
         break;
       case 'create-invoice':
         if (!state.closed || state.invoice) return;
         state.invoice = true;
-        message = 'Factura de ejemplo preparada. Saldo pendiente: ' + demoEuros(variation.price) + '.';
+        message = 'Factura preparada. Saldo pendiente: ' + demoEuros(variation.price) + '.';
         nextFocus = actions.find((item) => item.dataset.demoAction === 'full');
         break;
       case 'partial':
         if (!state.invoice || state.paid !== 0) return;
         state.paid = variation.firstPayment;
-        message = 'Cobro parcial ficticio registrado. Quedan ' + demoEuros(variation.price - state.paid) + '.';
+        message = 'Cobro parcial registrado. Quedan ' + demoEuros(variation.price - state.paid) + '.';
         nextFocus = actions.find((item) => item.dataset.demoAction === 'full');
         break;
       case 'full':
         if (!state.invoice || state.paid >= variation.price) return;
         state.paid = variation.price;
-        message = 'Factura de ejemplo cobrada. No se ha movido dinero.';
+        message = 'Factura saldada. No se ha movido dinero.';
         nextFocus = panels[stage]?.querySelector<HTMLElement>('[data-demo-if="paid"]') ?? undefined;
         break;
       default: return;
