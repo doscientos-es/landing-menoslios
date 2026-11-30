@@ -86,13 +86,8 @@ test('la portada conserva el hero activo y sus secciones principales', () => {
   assert.equal((home.match(/<h1\b/g) ?? []).length, 1)
   assert.match(
     home,
-    /Para empresas de instalaciones, mantenimiento y servicios: asigna las visitas, recibe los partes con fotos/,
+    /Organiza visitas y partes con fotos\. Ten claro lo pendiente de facturar y cobrar\./,
   )
-  assert.match(
-    home,
-    /Del presupuesto al cobro\. Para empresas de instalaciones, mantenimiento y servicios/,
-  )
-  assert.match(home, /qué falta por facturar y qué queda por cobrar/)
   assert.match(home, /href="#demo-producto"[^>]*>\s*Probar un trabajo de ejemplo/)
   assert.match(home, /id="sectores-title"[^>]*>¿Cuál es tu sector\?<\/h2>/)
   assert.match(home, /id="pricing-title"[^>]*>Precios<\/h2>/)
@@ -332,10 +327,8 @@ test('Lía presenta acciones disponibles y deja claro que las propuestas se revi
   assert.match(home, /id="integraciones"/)
   assert.match(home, /Google Calendar/)
   assert.match(home, /\/integraciones\/google-contacts-logo\.png/)
-  assert.match(
-    home,
-    /Contactos de Google<\/h3>[\s\S]*?Conexión pendiente[\s\S]*?quieres añadir como clientes/,
-  )
+  assert.match(home, /Contactos de Google<\/h3>[\s\S]*?quieres añadir como clientes/)
+  assert.doesNotMatch(home, /Conexión pendiente/)
   assert.match(home, /Microsoft Excel y CSV/)
   assert.match(home, /Importa contactos desde Excel/)
   assert.match(home, /Stripe<\/h3>[\s\S]*?Los cobros con Stripe aún no están activos/)
