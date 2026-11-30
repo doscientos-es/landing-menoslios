@@ -47,7 +47,7 @@ const preguntas = faq_sector?.length ? faq_sector : [
 ];
 ---
 
-<Base title={`${editorial.query} | ${brand.name}`} description={editorial.description} image={isMobileScreen ? seo.shareImage : editorial.image} imageAlt={isMobileScreen ? seo.shareImageAlt : editorial.imageAlt} breadcrumbs={crumbs}>
+<Base title={`${editorial.query} | ${brand.name}`} description={editorial.description} image={isMobileScreen ? seo.shareImage : editorial.image} imageAlt={isMobileScreen ? seo.shareImageAlt : editorial.imageAlt} breadcrumbs={crumbs} faq={preguntas}>
   <Header />
   <main id="contenido" tabindex="-1">
     <section class="bg-primary text-primary-foreground" aria-labelledby="sector-title">

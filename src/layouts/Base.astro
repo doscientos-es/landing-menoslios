@@ -1,7 +1,10 @@
 ---
 import ImageZoom from '../components/ui/ImageZoom.astro';
 import { brand } from '../config/brand';
+import { company } from '../config/legal';
 import { canonicalUrl, seo } from '../config/seo';
+
+type FaqItem = { pregunta: string; respuesta: string };
 
 interface Props {
   title?: string;
@@ -9,6 +12,7 @@ interface Props {
   image?: string;
   imageAlt?: string;
   breadcrumbs?: { name: string; path: string }[];
+  faq?: FaqItem[];
 }
 
 const {
@@ -17,15 +21,62 @@ const {
   image = seo.shareImage,
   imageAlt = seo.shareImageAlt,
   breadcrumbs,
+  faq,
 } = Astro.props;
 const site = Astro.site;
 if (!site) throw new Error('Missing canonical public site');
 const canonical = canonicalUrl(Astro.url.pathname, site);
+const siteUrl = canonicalUrl('/', site);
 const socialImage = canonicalUrl(image, site);
-const schema = canonical.pathname === '/'
-  ? { '@context': 'https://schema.org', '@type': 'WebSite', name: brand.name, url: canonical.href }
-  : breadcrumbs && {
-    '@context': 'https://schema.org',
+const organizationId = `${siteUrl.href}#organization`;
+const websiteId = `${siteUrl.href}#website`;
+const softwareId = `${siteUrl.href}#software`;
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: company.name,
+    url: 'https://doscientos.es/',
+    email: company.email,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: siteUrl.href,
+    name: brand.name,
+    inLanguage: 'es-ES',
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@type': 'SoftwareApplication',
+    '@id': softwareId,
+    name: brand.name,
+    url: siteUrl.href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    description: seo.homeDescription,
+    image: socialImage.href,
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical.href}#webpage`,
+    url: canonical.href,
+    name: title,
+    description,
+    inLanguage: 'es-ES',
+    isPartOf: { '@id': websiteId },
+    primaryImageOfPage: { '@type': 'ImageObject', url: socialImage.href, caption: imageAlt },
+    ...(canonical.pathname === '/'
+      ? { mainEntity: { '@id': softwareId } }
+      : breadcrumbs
+        ? { about: { '@id': softwareId } }
+        : {}),
+  },
+];
+
+if (breadcrumbs?.length) {
+  graph.push({
     '@type': 'BreadcrumbList',
     itemListElement: breadcrumbs.map(({ name, path }, index) => ({
       '@type': 'ListItem',
@@ -33,8 +84,22 @@ const schema = canonical.pathname === '/'
       name,
       item: canonicalUrl(path, site).href,
     })),
-  };
-const json = schema && JSON.stringify(schema).replaceAll('<', '\\u003c');
+  });
+}
+
+if (faq?.length) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${canonical.href}#preguntas`,
+    mainEntity: faq.map(({ pregunta, respuesta }) => ({
+      '@type': 'Question',
+      name: pregunta,
+      acceptedAnswer: { '@type': 'Answer', text: respuesta },
+    })),
+  });
+}
+
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
 ---
 <!doctype html>
 <html lang="es">
@@ -59,7 +124,7 @@ const json = schema && JSON.stringify(schema).replaceAll('<', '\\u003c');
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
-    {json && <script type="application/ld+json" is:inline set:html={json} />}
+    <script type="application/ld+json" is:inline set:html={json} />
   </head>
   <body class="selection:bg-primary selection:text-white bg-background font-primary text-foreground">
     <slot />

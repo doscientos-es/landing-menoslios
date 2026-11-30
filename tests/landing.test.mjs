@@ -10,12 +10,12 @@ const sector = await readFile(
 
 test('la landing utiliza la nueva marca y el dominio canónico', () => {
   assert.match(home, /<html lang="es"/)
-  assert.match(home, /<title>Software para empresas de servicios \| Menos Líos<\/title>/)
+  assert.match(home, /<title>Software de gestión para empresas de servicios \| Menos Líos<\/title>/)
   assert.match(home, /rel="canonical" href="https:\/\/www\.menoslios\.com\/"/)
   assert.match(home, /property="og:site_name" content="Menos Líos"/)
   assert.match(
     home,
-    /name="twitter:title" content="Software para empresas de servicios \| Menos Líos"/,
+    /name="twitter:title" content="Software de gestión para empresas de servicios \| Menos Líos"/,
   )
   assert.doesNotMatch(home, /Ábaco|PoolOps|MenosLios|Menos Lios|abaco-logo\.svg/)
   assert.doesNotMatch(home, /href="https:\/\/abaco\.doscientos\.es\//)
@@ -82,9 +82,16 @@ test('la portada conserva el hero activo y sus secciones principales', () => {
   assert.match(home, /<main\b[^>]*id="contenido"/)
   assert.match(home, /<img\b[^>]*src="\/producto\/agenda\.webp"[^>]*fetchpriority="high"/)
   assert.doesNotMatch(home, /\/fondo\.mp4/)
-  assert.match(home, /<h1[^>]*>Del presupuesto al cobro\.<\/h1>/)
+  assert.match(home, /<h1[^>]*>Software de gestión para empresas de servicios<\/h1>/)
   assert.equal((home.match(/<h1\b/g) ?? []).length, 1)
-  assert.match(home, /Para empresas de instalaciones, mantenimiento y servicios: asigna las visitas, recibe los partes con fotos/)
+  assert.match(
+    home,
+    /Para empresas de instalaciones, mantenimiento y servicios: asigna las visitas, recibe los partes con fotos/,
+  )
+  assert.match(
+    home,
+    /Del presupuesto al cobro\. Para empresas de instalaciones, mantenimiento y servicios/,
+  )
   assert.match(home, /qué falta por facturar y qué queda por cobrar/)
   assert.match(home, /href="#demo-producto"[^>]*>\s*Probar un trabajo de ejemplo/)
   assert.match(home, /id="sectores-title"[^>]*>¿Cuál es tu sector\?<\/h2>/)
@@ -177,9 +184,15 @@ test('las capturas reales tienen un texto alternativo y un presupuesto de transf
 
 test('la portada y los sectores no repiten leyendas de las imágenes ni ejemplos', () => {
   for (const page of [home, sector]) {
-    assert.doesNotMatch(page, /Pantallas? reales? (?:de [^<]+ )?con datos ficticios|Capturas de ejemplo\.|Ejemplos ilustrativos\.|En el móvil: Mi jornada, con una visita de ejemplo/i)
+    assert.doesNotMatch(
+      page,
+      /Pantallas? reales? (?:de [^<]+ )?con datos ficticios|Capturas de ejemplo\.|Ejemplos ilustrativos\.|En el móvil: Mi jornada, con una visita de ejemplo/i,
+    )
   }
-  assert.match(home, /<img[^>]*alt="Pantalla de Planificación con visitas ficticias y una visita sin persona ni equipo en Por resolver\."/)
+  assert.match(
+    home,
+    /<img[^>]*alt="Pantalla de Planificación con visitas ficticias y una visita sin persona ni equipo en Por resolver\."/,
+  )
   assert.match(home, /Descargar CSV de ejemplo/)
 })
 
@@ -188,7 +201,7 @@ test('los recorridos guiados usan capturas sin vídeo automático y conservan al
   assert.ok(tour)
   assert.doesNotMatch(home, /<video\b|recorrido-(?:oficina|tecnico)\.mp4/)
   assert.match(tour, /data-tour-player hidden/)
-  assert.match(tour, /id="tour-title"[^>]*>Del presupuesto al parte y al cobro<\/h2>/)
+  assert.match(tour, /id="tour-title"[^>]*>Del presupuesto al parte y al cobro<\/h3>/)
   assert.match(tour, /<noscript>[\s\S]*Desde la oficina[\s\S]*Desde el móvil del técnico/)
   assert.doesNotMatch(home, /El producto en pantalla|Leer el recorrido en texto/)
   assert.equal((tour.match(/data-tour-mode=/g) ?? []).length, 2)
@@ -203,7 +216,15 @@ test('los siete sectores aparecen en su apartado sin repetir el bloque de enlace
   assert.doesNotMatch(home, /Llévalo a tu oficio/)
   const sectores = home.match(/<section[^>]+id="sectores"[\s\S]*?<\/section>/)?.[0]
   assert.ok(sectores)
-  for (const id of ['limpieza', 'mantenimiento', 'instalaciones', 'reformas', 'fontaneria', 'climatizacion', 'electricidad'])
+  for (const id of [
+    'limpieza',
+    'mantenimiento',
+    'instalaciones',
+    'reformas',
+    'fontaneria',
+    'climatizacion',
+    'electricidad',
+  ])
     assert.match(sectores, new RegExp(`href="/sectores/${id}"`))
 })
 
@@ -213,7 +234,10 @@ test('la demo y los ejemplos secundarios son superficies independientes', () => 
   assert.match(demo, /data-recorrido[^>]*aria-labelledby="demo-window-title"/)
   assert.match(demo, /id="demo-window-title"[^>]*>Demo interactiva/)
   assert.doesNotMatch(demo, /id="ejemplo-(?:ruta|trimestre)"/)
-  assert.match(home, /id="ejemplos"[\s\S]*?Agenda y facturas[\s\S]*?id="ejemplo-ruta"[\s\S]*?id="ejemplo-trimestre"/)
+  assert.match(
+    home,
+    /id="ejemplos"[\s\S]*?Agenda y facturas[\s\S]*?id="ejemplo-ruta"[\s\S]*?id="ejemplo-trimestre"/,
+  )
 })
 
 test('el trabajo de campo se explica con una foto y una captura, sin repetir tarjetas', () => {
@@ -239,11 +263,16 @@ test('pricing shows the base price and links to the full catalogue without trial
   )
   assert.match(pricing, />Desde<\/p>/)
   for (const feature of [
-    'Incluido en la cuota base', '1 persona incluida', 'plantillas, envío y aceptación en línea',
-    'contratos recurrentes, visitas y partes', 'Horario personal y solicitudes de ausencia',
-    'cobros y contabilidad básica', 'Permisos por rol y soporte por correo',
+    'Incluido en la cuota base',
+    '1 persona incluida',
+    'plantillas, envío y aceptación en línea',
+    'contratos recurrentes, visitas y partes',
+    'Horario personal y solicitudes de ausencia',
+    'cobros y contabilidad básica',
+    'Permisos por rol y soporte por correo',
     'las personas adicionales y los módulos opcionales se contratan aparte',
-  ]) assert.ok(pricing.toLowerCase().includes(feature.toLowerCase()), feature)
+  ])
+    assert.ok(pricing.toLowerCase().includes(feature.toLowerCase()), feature)
   assert.doesNotMatch(
     pricing,
     /data-module-prices|data-seat-price|Módulos opcionales|Asistente de IA/,
@@ -291,28 +320,44 @@ test('Lía presenta acciones disponibles y deja claro que las propuestas se revi
   assert.match(home, /id="ai-title"[^>]*>Lía de Menos Líos<\/h2>/)
   assert.equal((home.match(/name="asistente-ejemplos"/g) ?? []).length, 3)
   for (const action of ['Preparar un presupuesto', 'Buscar un presupuesto', 'Redactar un parte'])
-    assert.match(home, new RegExp(`<summary[^>]*>[^<]*<span[^>]*>\\d+<\\/span>${action}<\\/summary>`))
+    assert.match(
+      home,
+      new RegExp(`<summary[^>]*>[^<]*<span[^>]*>\\d+<\\/span>${action}<\\/summary>`),
+    )
   assert.match(home, /Desde el parte de la visita, Lía ordena tus notas/)
   assert.match(home, /Lía prepara la propuesta. Tú la revisas antes de guardar/)
   assert.match(home, /href="https:\/\/app\.menoslios\.com\/precios"[^>]*>\s*Ver precios y módulos/)
   assert.match(home, /id="integraciones"/)
   assert.match(home, /Google Calendar/)
   assert.match(home, /\/integraciones\/google-contacts-logo\.png/)
-  assert.match(home, /Contactos de Google<\/h3>[\s\S]*?Conexión pendiente[\s\S]*?quieres añadir como clientes/)
+  assert.match(
+    home,
+    /Contactos de Google<\/h3>[\s\S]*?Conexión pendiente[\s\S]*?quieres añadir como clientes/,
+  )
   assert.match(home, /Microsoft Excel y CSV/)
   assert.match(home, /Importa contactos desde Excel/)
   assert.match(home, /Stripe<\/h3>[\s\S]*?Los cobros con Stripe aún no están activos/)
   for (const logo of ['google-calendar-logo', 'microsoft-excel-logo', 'stripe-logo'])
-    assert.match(home, new RegExp(`<img src="/integraciones/${logo}\\.svg" alt="" width="26" height="26"`))
+    assert.match(
+      home,
+      new RegExp(`<img src="/integraciones/${logo}\\.svg" alt="" width="26" height="26"`),
+    )
 })
 
 test('Microsoft Excel y CSV usa el icono local con una única etiqueta accesible', async () => {
-  const article = [...home.matchAll(/<article[^>]*>[\s\S]*?<\/article>/g)].find(([markup]) =>
-    markup.includes('>Microsoft Excel y CSV</h3>'),
-  )?.[0] ?? ''
-  assert.match(article, /<img src="\/integraciones\/microsoft-excel-logo\.svg" alt="" width="26" height="26"/)
+  const article =
+    [...home.matchAll(/<article[^>]*>[\s\S]*?<\/article>/g)].find(([markup]) =>
+      markup.includes('>Microsoft Excel y CSV</h3>'),
+    )?.[0] ?? ''
+  assert.match(
+    article,
+    /<img src="\/integraciones\/microsoft-excel-logo\.svg" alt="" width="26" height="26"/,
+  )
   assert.doesNotMatch(article, /<svg|https?:\/\//)
-  const icon = await readFile(new URL('../dist/integraciones/microsoft-excel-logo.svg', import.meta.url), 'utf8')
+  const icon = await readFile(
+    new URL('../dist/integraciones/microsoft-excel-logo.svg', import.meta.url),
+    'utf8',
+  )
   assert.match(icon, /^<svg\b/)
   assert.match(icon, /viewBox="0 0 2000 2000"/)
   assert.ok(icon.length < 4000)

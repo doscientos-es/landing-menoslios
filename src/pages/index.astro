@@ -13,9 +13,10 @@ import Precios from '../components/sections/Precios.astro';
 import Asistente from '../components/sections/Asistente.astro';
 import PreguntasFrecuentes from '../components/sections/PreguntasFrecuentes.astro';
 import Alta from '../components/sections/Alta.astro';
+import { homeFaq } from '../config/faq';
 ---
 
-<Base>
+<Base faq={homeFaq}>
 	<Header />
 	<main id="contenido" tabindex="-1">
 		<Hero />

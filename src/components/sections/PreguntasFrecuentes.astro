@@ -1,37 +1,11 @@
 ---
 import PreguntaFrecuente from '../ui/PreguntaFrecuente.astro';
-
-const preguntas = [
-  {
-    pregunta: '¿Qué pasa cuando creo mi empresa?',
-    respuesta: 'Creas tu acceso y eliges los módulos, las personas que lo usarán y si prefieres pagar al mes o al año. Antes de confirmar el pago, verás el total. La sesión de puesta en marcha se reserva después.',
-  },
-  {
-    pregunta: '¿Tengo que mover todos mis datos para empezar?',
-    respuesta: 'No. Puedes empezar con un cliente y su próximo trabajo. Si ya tienes los contactos en Excel o CSV, puedes importarlos y revisar que queden bien antes de seguir.',
-  },
-  {
-    pregunta: '¿Necesito instalar algo para usarlo?',
-    respuesta: 'No. Menos Líos funciona desde el navegador, tanto en el ordenador de la oficina como en el móvil.',
-  },
-  {
-    pregunta: '¿Qué ve un técnico desde el móvil?',
-    respuesta: 'Puede consultar su jornada, ver las visitas asignadas y completar los partes de trabajo con tareas, materiales, fotos e incidencias.',
-  },
-  {
-    pregunta: '¿Tiene sentido para trabajos recurrentes?',
-    respuesta: 'Sí. Puedes planificar mantenimientos y visitas periódicas y consultar qué se hizo en cada intervención.',
-  },
-  {
-    pregunta: '¿Qué veré en la demo?',
-    respuesta: 'Verás el recorrido de un trabajo, desde preparar el presupuesto hasta revisar qué queda por cobrar. Puedes preguntar cómo encajaría en tu empresa.',
-  },
-];
+import { homeFaq as preguntas } from '../../config/faq';
 ---
 
 <section class="site-container grid gap-8 py-16 sm:py-22 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" id="preguntas" aria-labelledby="preguntas-title">
   <header>
-    <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl" id="preguntas-title">Antes de empezar.</h2>
+    <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl" id="preguntas-title">Preguntas frecuentes sobre Menos Líos</h2>
     <p class="mt-4 max-w-[37ch] text-base leading-relaxed text-gray-700">Si tu caso no está aquí, cuéntanos cómo trabajáis.</p>
     <a href="https://doscientos.es/contact" class="mt-4 inline-flex min-h-11 items-center rounded-full font-medium text-primary underline underline-offset-4">Contacta con nosotros</a>
   </header>
