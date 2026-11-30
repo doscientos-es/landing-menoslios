@@ -84,7 +84,7 @@ test('la portada conserva el hero activo y sus secciones principales', () => {
   assert.doesNotMatch(home, /\/fondo\.mp4/)
   assert.match(home, /<h1[^>]*>Del presupuesto al cobro\.<\/h1>/)
   assert.equal((home.match(/<h1\b/g) ?? []).length, 1)
-  assert.match(home, /Tu equipo ve su próxima visita en el móvil y guarda el parte con fotos/)
+  assert.match(home, /Para empresas de instalaciones, mantenimiento y servicios: asigna las visitas, recibe los partes con fotos/)
   assert.match(home, /qué falta por facturar y qué queda por cobrar/)
   assert.match(home, /href="#demo-producto"[^>]*>\s*Probar un trabajo de ejemplo/)
   assert.match(home, /id="sectores-title"[^>]*>¿Cuál es tu sector\?<\/h2>/)
@@ -115,6 +115,31 @@ test('la portada conserva el hero activo y sus secciones principales', () => {
   }
   assert.doesNotMatch(home, /Más piscinas/)
   assert.match(home, /<footer\b/)
+})
+
+test('el embudo separa alta, prueba interactiva y demo con el equipo', () => {
+  const signup = /href="https:\/\/app\.menoslios\.com\/registro"[^>]*>\s*Configurar mi empresa/
+  const cal = /href="https:\/\/cal\.com\/demo-grupal-de-menoslios"/
+  const hero = home.match(/<section[^>]*aria-labelledby="hero-title"[\s\S]*?<\/section>/)?.[0]
+  const interactive = home.match(/<section[^>]*id="demo-producto"[\s\S]*?<\/section>/)?.[0]
+  const close = home.match(/<section[^>]*id="alta"[\s\S]*?<\/section>/)?.[0]
+  assert.ok(hero && interactive && close)
+  assert.match(hero, signup)
+  assert.match(hero, /href="#demo-producto"[^>]*>\s*Probar un trabajo de ejemplo/)
+  assert.doesNotMatch(hero, cal)
+  assert.match(interactive, /aquí mismo, sin cuenta/)
+  assert.match(interactive, signup)
+  assert.match(interactive, cal)
+  assert.match(close, signup)
+  assert.match(close, cal)
+  assert.match(sector, signup)
+  assert.ok(home.indexOf('id="demo-producto"') < home.indexOf('id="precios"'))
+  assert.ok(home.indexOf('id="precios"') < home.indexOf('id="asistente"'))
+  assert.ok(home.indexOf('id="preguntas"') < home.indexOf('id="alta"'))
+  assert.match(home, /Antes de confirmar el pago, verás el total/)
+  assert.match(home, /La sesión de puesta en marcha se reserva después/)
+  assert.match(home, /Si ya tienes los contactos en Excel o CSV, puedes importarlos/)
+  assert.doesNotMatch(home, /Comprar ahora|últimas plazas|sin tarjeta/i)
 })
 
 test('Ir a mi panel enlaza al login normal en portada y sectores', () => {

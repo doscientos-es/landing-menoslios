@@ -2,12 +2,13 @@
 import { Menu, X } from '@lucide/astro';
 import { brand } from '../../config/brand';
 import DemoLink from '../ui/DemoLink.astro';
+import SignupLink from '../ui/SignupLink.astro';
 
 const home = Astro.url.pathname === '/' ? '' : '/';
 const links = [
-  { id: 'en-pantalla', label: 'Producto' },
-  { id: 'sectores', label: 'Sectores' },
+  { id: 'demo-producto', label: 'Producto' },
   { id: 'precios', label: 'Precios' },
+  { id: 'sectores', label: 'Sectores' },
   { id: 'asistente', label: 'IA e integraciones' },
 ];
 const mobileLinks = [...links, { id: 'preguntas', label: 'Preguntas frecuentes' }];
@@ -28,7 +29,7 @@ const mobileLinks = [...links, { id: 'preguntas', label: 'Preguntas frecuentes' 
     </nav>
     <div class="ml-auto flex shrink-0 items-center gap-3 lg:ml-0">
       <a href={brand.appLoginUrl} class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary/20 px-3 text-center text-xs font-medium text-primary hover:bg-primary-light sm:px-4 sm:text-sm">Ir a mi panel</a>
-      <div class="hidden lg:block"><DemoLink variant="primary" /></div>
+      <div class="hidden lg:block"><SignupLink variant="primary" /></div>
     </div>
 
     <details class="lg:hidden" data-header-menu>
@@ -41,7 +42,10 @@ const mobileLinks = [...links, { id: 'preguntas', label: 'Preguntas frecuentes' 
         {mobileLinks.map(({ id, label }) => (
           <a href={`${home}#${id}`} class="block rounded-lg px-3 py-3 text-sm font-semibold text-primary hover:bg-primary-light">{label}</a>
         ))}
-        <DemoLink variant="primary" class="mt-2" />
+        <div class="mt-2 flex flex-wrap gap-2">
+          <SignupLink variant="primary" />
+          <DemoLink variant="outline" />
+        </div>
       </nav>
     </details>
   </div>

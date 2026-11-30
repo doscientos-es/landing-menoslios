@@ -1,0 +1,17 @@
+---
+import DemoLink from '../ui/DemoLink.astro';
+import SignupLink from '../ui/SignupLink.astro';
+---
+
+<section id="alta" class="site-container" aria-labelledby="alta-title">
+  <div class="grid gap-6 rounded-2xl bg-primary-light px-5 py-8 text-primary sm:px-10 sm:py-11 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+    <div>
+      <h2 id="alta-title" class="text-2xl font-semibold tracking-tight text-balance sm:text-4xl">Empieza con tu próximo trabajo.</h2>
+      <p class="mt-2 max-w-[45ch] leading-relaxed">Configura tu equipo y, en la puesta en marcha, te ayudamos a importar tus contactos si los tienes en Excel.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <SignupLink variant="primary" />
+      <DemoLink variant="outline" />
+    </div>
+  </div>
+</section>
