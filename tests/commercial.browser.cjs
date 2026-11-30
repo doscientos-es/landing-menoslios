@@ -84,7 +84,7 @@ async function main() {
     await partExample.press('Enter')
     assert.equal(await ai.locator('details[open]').count(), 1)
     assert.match(await ai.locator('details[open]').innerText(), /trabajo realizado, incidencias y próximos pasos/s)
-    assert.match(await page.locator('#integraciones').innerText(), /Google Calendar.*Contactos de Google.*En pruebas.*Microsoft Excel y CSV.*Stripe.*aún no están activos/s)
+    assert.match(await page.locator('#integraciones').innerText(), /Google Calendar.*Contactos de Google.*Conexión pendiente.*Microsoft Excel y CSV.*Stripe.*aún no están activos/s)
     assert.equal(pricingRequests, 2)
 
     for (const width of [320, 390, 768, 1024, 1440]) {
