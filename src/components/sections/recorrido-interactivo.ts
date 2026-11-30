@@ -217,7 +217,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
       case 'full':
         if (!state.invoice || state.paid >= variation.price) return;
         state.paid = variation.price;
-        message = 'Factura saldada. No se ha movido dinero.';
+        message = 'Factura saldada.';
         nextFocus = panels[stage]?.querySelector<HTMLElement>('[data-demo-if="paid"]') ?? undefined;
         break;
       default: return;

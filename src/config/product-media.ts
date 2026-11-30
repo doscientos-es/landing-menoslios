@@ -43,7 +43,32 @@ export const captures = {
   },
 } as const;
 
-export const walkthroughs = [
+type TourAction = {
+  label: string
+  outcome: string
+  hotspot?: readonly [x: number, y: number, width: number, height: number]
+  pan?: number
+  facts?: readonly (readonly [label: string, value: string])[]
+  link?: { href: string; label: string }
+  photo?: { src: string; alt: string; width: number; height: number }
+}
+
+type TourStep = {
+  label: string
+  title: string
+  description: string
+  capture: (typeof captures)[keyof typeof captures]
+  actions: readonly TourAction[]
+}
+
+type Walkthrough = {
+  id: 'oficina' | 'tecnico'
+  label: string
+  title: string
+  steps: readonly TourStep[]
+}
+
+export const walkthroughs: readonly Walkthrough[] = [
   {
     id: 'oficina',
     label: 'Oficina',
@@ -51,30 +76,82 @@ export const walkthroughs = [
     steps: [
       {
         label: 'Presupuesto',
-        title: 'Comprueba que lo han aceptado',
-        description: 'La lista distingue las propuestas aceptadas de las que siguen sin respuesta.',
-        action: 'Destacar el presupuesto aceptado',
-        outcome: 'Aceptado. Ya puedes preparar la visita.',
+        title: 'De enviado a aceptado',
+        description: 'Revisa quién ha respondido antes de pasar el trabajo a agenda.',
         capture: captures.presupuesto,
-        hotspot: [84.5, 48.2, 14, 8],
+        actions: [
+          {
+            label: 'Sin respuesta',
+            outcome: 'Filtra las propuestas que todavía esperan respuesta del cliente.',
+            hotspot: [55.9, 15.6, 20.5, 9],
+            facts: [['Sin respuesta', '2 presupuestos']],
+          },
+          {
+            label: 'Ver el aceptado',
+            outcome: 'Aceptado. Ya puedes preparar la visita.',
+            hotspot: [84.5, 48.2, 14, 8],
+            facts: [['Trabajo', 'Limpieza de zonas comunes'], ['Estado', 'Aceptado']],
+          },
+        ],
       },
       {
         label: 'Agenda',
-        title: 'Encuentra la visita sin asignar',
-        description: 'Planificación separa las visitas previstas de las que aún necesitan persona o equipo.',
-        action: 'Destacar la visita por resolver',
-        outcome: 'Aquí ves qué visita te queda por asignar.',
+        title: 'Del aviso a una fecha',
+        description: 'Resuelve las visitas sin persona asignada y ajusta sus horarios.',
         capture: captures.agenda,
-        hotspot: [60, 25.9, 72, 20],
+        actions: [
+          {
+            label: 'Por resolver',
+            outcome: 'La agenda separa las visitas sin persona o equipo de las que ya están planificadas.',
+            hotspot: [60, 25.9, 72, 20],
+            facts: [['Visita', 'Comprobación de cuadro eléctrico'], ['Estado', 'Sin asignar']],
+          },
+          {
+            label: 'Asignar una visita',
+            outcome: 'Elige la persona responsable y la franja antes de guardar.',
+            hotspot: [92.1, 28.8, 12, 7],
+            facts: [['Persona', 'Ana'], ['Horario', 'Hoy, 16:00']],
+          },
+          {
+            label: 'Reprogramar',
+            outcome: 'Cambia la fecha y la hora sin perder la ficha de la visita.',
+            hotspot: [84.7, 79.4, 13, 7],
+            pan: 38,
+            facts: [['Antes', 'Hoy, 14:00'], ['Nueva franja', 'Mañana, 10:00']],
+          },
+        ],
       },
       {
-        label: 'Cobro',
-        title: 'Anota el cobro cuando llegue',
-        description: 'En Facturas puedes revisar el saldo por cobrar y localizar las vencidas.',
-        action: 'Destacar Registrar cobro',
-        outcome: 'Registra el dinero recibido. Este paso no cobra al cliente.',
+        label: 'Facturas',
+        title: 'Qué queda por cobrar',
+        description: 'Revisa los borradores, filtra las facturas emitidas o anota un ingreso.',
         capture: captures.cobros,
-        hotspot: [86.7, 37.6, 13, 7],
+        actions: [
+          {
+            label: 'Revisar borradores',
+            outcome: 'Revisa el borrador antes de emitir la factura.',
+            hotspot: [37.6, 10.8, 11, 7],
+            facts: [['Antes de emitir', 'Revisa los datos y los importes']],
+          },
+          {
+            label: 'Ver pendientes',
+            outcome: 'Compara el saldo pendiente con las facturas que ya han vencido.',
+            hotspot: [55.8, 21, 21, 9],
+            facts: [['Por cobrar', '1.640,00 €'], ['Vencidas', '1.160,00 €']],
+          },
+          {
+            label: 'Exportar CSV',
+            outcome: 'El CSV exporta las facturas que coinciden con tus filtros.',
+            hotspot: [91.4, 29.2, 10, 7],
+            link: { href: '#ejemplo-trimestre', label: 'Probar el filtro y descargar un CSV' },
+          },
+          {
+            label: 'Registrar cobro',
+            outcome: 'Anota el dinero ya recibido. Este paso no cobra al cliente.',
+            hotspot: [86.7, 37.6, 13, 7],
+            facts: [['Pendiente', '400,00 €'], ['Recibido', '180,00 €'], ['Saldo restante', '220,00 €']],
+          },
+        ],
       },
     ],
   },
@@ -86,21 +163,66 @@ export const walkthroughs = [
       {
         label: 'Visita',
         title: 'Abre tu próxima visita',
-        description: 'Desde Mi jornada ves a qué centro ir y puedes abrir el detalle de la visita.',
-        action: 'Destacar Ver visita',
-        outcome: 'En la visita tienes su dirección y el parte.',
+        description: 'Desde Mi jornada, consulta qué tienes hoy y cómo llegar.',
         capture: captures.jornada,
-        hotspot: [50, 84, 83, 7],
+        actions: [
+          {
+            label: 'Ver visita',
+            outcome: 'En la visita tienes su dirección y el parte.',
+            hotspot: [50, 84, 83, 7],
+            pan: 58,
+            facts: [['Siguiente visita', 'Limpieza de portal y escaleras'], ['Centro', 'Comunidad Roble']],
+          },
+          {
+            label: 'Cómo llegar',
+            outcome: 'Si la visita tiene dirección, puedes abrirla en Google Maps.',
+            hotspot: [38.8, 77.6, 62, 7],
+            pan: 52,
+            facts: [['Dirección', 'Calle de la Muestra, 13']],
+          },
+        ],
       },
       {
         label: 'Parte',
-        title: 'Deja anotado lo que has hecho',
-        description: 'Marca las comprobaciones y añade tus notas. Guarda el parte cuando acabes.',
-        action: 'Destacar Guardar parte',
-        outcome: 'Guardado en la empresa. La oficina puede revisarlo.',
+        title: 'Deja el trabajo listo para revisar',
+        description: 'Marca lo hecho, deja notas y guarda el parte cuando acabes.',
         capture: captures.parte,
-        hotspot: [50, 86, 69, 7],
+        actions: [
+          {
+            label: 'Comprobaciones',
+            outcome: 'Marca las tareas hechas. Puedes añadir una comprobación si la necesitas.',
+            hotspot: [51, 32.7, 74, 19],
+            pan: 10,
+            facts: [['Hechas', 'Revisar filtros y comprobar temperatura'], ['Pendiente', 'Anotar observaciones']],
+          },
+          {
+            label: 'Notas del técnico',
+            outcome: 'Deja constancia de lo que encontraste y de lo que queda por hacer.',
+            hotspot: [50, 57.3, 73, 12],
+            pan: 32,
+            facts: [['Nota', 'Se revisaron filtros y ajustes del equipo.']],
+          },
+          {
+            label: 'Fotos de la visita',
+            outcome: 'Desde la visita puedes hacer una foto o elegir una imagen, indicar el momento y añadir una descripción.',
+            pan: 44,
+            facts: [['Momento', 'Durante'], ['Descripción', 'Intervención en curso']],
+            photo: {
+              src: '/sectores/instalacion.avif',
+              alt: 'Un técnico trabaja sobre una escalera durante una instalación.',
+              width: 1200,
+              height: 630,
+            },
+          },
+          {
+            label: 'Guardar parte',
+            outcome: 'Guardado en la empresa. La oficina puede revisarlo.',
+            hotspot: [50, 86, 69, 7],
+            pan: 58,
+            facts: [['Estado', 'Guardado'], ['Revisión', '1']],
+          },
+        ],
       },
     ],
   },
-] as const;
+]
