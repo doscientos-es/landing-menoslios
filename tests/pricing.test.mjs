@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { loadPricing } from '../src/config/pricing.mjs'
+import { loadPricing, pricingPresentation } from '../src/config/pricing.mjs'
 
 const endpoint = 'https://example.test/api/public-pricing'
 const response = (base, modulePrice) =>
@@ -150,4 +150,32 @@ test('does not display expired cached prices when the API fails', async () => {
   await loadPricing(endpoint, () => response(2900, 375), options)
   time += 60 * 60 * 1000
   await assert.rejects(loadPricing(endpoint, () => new Response('', { status: 503 }), options))
+})
+
+
+const normalizeSpaces = (text) => text.replaceAll('\u00a0', ' ')
+
+test('shows the annual equivalent with a conditional badge and discloses the exact charge', () => {
+  const pricing = { base_monthly_cents: 3480, base_yearly_cents: 34800 }
+  const annual = pricingPresentation(pricing, 'yearly')
+  assert.equal(normalizeSpaces(annual.amount), '29 €')
+  assert.equal(annual.qualifier, 'con pago anual')
+  assert.equal(normalizeSpaces(annual.charge), 'Se cobran 348 € sin IVA en un único pago al año.')
+  assert.equal(annual.badge, '2 meses de ahorro')
+  const monthly = pricingPresentation(pricing, 'monthly')
+  assert.equal(normalizeSpaces(monthly.amount), '34,80 €')
+  assert.equal(monthly.qualifier, 'con pago mensual')
+  assert.equal(normalizeSpaces(monthly.charge), 'Se cobran 34,80 € sin IVA cada mes.')
+  assert.equal(monthly.badge, '')
+})
+
+test('labels rounded equivalents and never invents a two-month offer', () => {
+  const rounded = pricingPresentation({ base_monthly_cents: 3400, base_yearly_cents: 35001 }, 'yearly')
+  assert.equal(normalizeSpaces(rounded.amount), '≈ 29,17 €')
+  assert.equal(normalizeSpaces(rounded.charge), 'Se cobran 350,01 € sin IVA en un único pago al año.')
+  assert.equal(normalizeSpaces(rounded.badge), 'Ahorra 57,99 € al año')
+  for (const price of [34800, 34900]) {
+    const regular = pricingPresentation({ base_monthly_cents: 2900, base_yearly_cents: price }, 'yearly')
+    assert.equal(regular.badge, '')
+  }
 })
