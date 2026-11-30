@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Check, FileSpreadsheet } from '@lucide/astro';
+import { ArrowUpRight, BookUser, Check, FileSpreadsheet } from '@lucide/astro';
 
 const examples = [
   {
@@ -51,12 +51,22 @@ const examples = [
 
 <section id="integraciones" class="site-container py-14 sm:py-18" aria-labelledby="integrations-title">
   <h2 id="integrations-title" class="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Integraciones</h2>
-  <div class="mt-6 grid gap-5 md:grid-cols-3">
+  <div class="mt-6 grid gap-x-5 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
     <article class="integration">
       <img src="/integraciones/google-calendar-logo.svg" alt="" width="26" height="26" loading="lazy" decoding="async" />
       <div>
         <h3 class="text-lg font-medium">Google Calendar</h3>
         <p>Conecta tu calendario para ver allí las visitas que te asignen en Menos Líos.</p>
+      </div>
+    </article>
+    <article class="integration">
+      <BookUser class="size-6 shrink-0" aria-hidden="true" />
+      <div>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <h3 class="text-lg font-medium">Contactos de Google</h3>
+          <span class="rounded-full bg-[#e8eee7] px-2 py-0.5 text-xs font-medium text-[#37473b]">En pruebas</span>
+        </div>
+        <p>Elige qué contactos de tu agenda quieres añadir como clientes.</p>
       </div>
     </article>
     <article class="integration">
