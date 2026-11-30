@@ -29,7 +29,7 @@ Requiere Node.js 22.23.4 o superior y npm. Desde la raíz del proyecto:
 
 ## Publicación
 
-Publica el contenido de `dist/` y configura `menoslios.com` y su DNS en el proveedor de hosting. Los CTA comerciales enlazan a la inscripción semanal de Cal.com. Revisa las fechas disponibles y añade nuevas sesiones antes de que se agoten.
+Publica el contenido de `dist/` y configura `menoslios.com` y su DNS en el proveedor de hosting. La llamada principal abre el alta de empresa en `https://app.menoslios.com/registro`. Quien aún esté comparando puede probar el recorrido en la web sin cuenta o apuntarse a la demo semanal en Cal.com. Revisa las fechas disponibles y añade nuevas sesiones antes de que se agoten.
 
 ## Precios
 

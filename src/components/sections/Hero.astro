@@ -1,6 +1,6 @@
 ---
 import { ArrowDown } from '@lucide/astro';
-import DemoLink from '../ui/DemoLink.astro';
+import SignupLink from '../ui/SignupLink.astro';
 import { brand } from '../../config/brand';
 import { captures } from '../../config/product-media';
 ---
@@ -8,13 +8,14 @@ import { captures } from '../../config/product-media';
   <div class="site-container hero-layout">
     <div>
       <h1 id="hero-title">{brand.promise}</h1>
-      <p class="hero-copy">Tu equipo ve su próxima visita en el móvil y guarda el parte con fotos. Desde la oficina sabes qué falta por facturar y qué queda por cobrar, sin rebuscar en chats ni en Excel.</p>
+      <p class="hero-copy">Para empresas de instalaciones, mantenimiento y servicios: asigna las visitas, recibe los partes con fotos y ten claro qué falta por facturar y qué queda por cobrar.</p>
       <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mt-8">
-        <DemoLink />
+        <SignupLink />
         <a href="#demo-producto" class="hero-link">
           Probar un trabajo de ejemplo <ArrowDown size={16} aria-hidden="true" />
         </a>
       </div>
+      <p class="mt-2 text-sm text-primary/85">Elige usuarios y módulos antes de confirmar el pago.</p>
     </div>
     <figure class="hero-figure">
       <img src={captures.agenda.src} alt={captures.agenda.alt} width={captures.agenda.width} height={captures.agenda.height} fetchpriority="high" decoding="async" />

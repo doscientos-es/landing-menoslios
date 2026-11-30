@@ -33,6 +33,21 @@ async function smoke() {
     const panel = page.locator('header').getByRole('link', { name: 'Ir a mi panel' })
     assert.equal(await panel.isVisible(), true)
     assert.equal(await panel.getAttribute('href'), 'https://app.menoslios.com/entrar')
+    const signupUrl = 'https://app.menoslios.com/registro'
+    const bookingUrl = 'https://cal.com/demo-grupal-de-menoslios'
+    const heroSignup = page.locator('.hero').getByRole('link', { name: 'Configurar mi empresa' })
+    assert.equal(await heroSignup.getAttribute('href'), signupUrl)
+    assert.equal(await page.locator('#alta').getByRole('link', { name: 'Configurar mi empresa' }).getAttribute('href'), signupUrl)
+    const sample = page.locator('.hero').getByRole('link', { name: 'Probar un trabajo de ejemplo' })
+    await sample.press('Enter')
+    assert.equal(new URL(page.url()).hash, '#demo-producto')
+    const interactive = page.locator('#demo-producto')
+    await interactive.getByRole('button', { name: 'Aceptar presupuesto' }).press('Enter')
+    await interactive.getByRole('button', { name: 'Ir a la agenda' }).waitFor()
+    assert.equal(await interactive.getByRole('link', { name: 'Configurar mi empresa' }).getAttribute('href'), signupUrl)
+    assert.equal(await interactive.getByRole('link', { name: 'Unirme a la siguiente demo' }).getAttribute('href'), bookingUrl)
+    await page.evaluate(() => window.scrollTo(0, 0))
+
     const hero = page.locator('.hero img')
     assert.equal(await hero.evaluate((img) => img.complete && img.naturalWidth === 1080), true)
     const menu = page.locator('[data-header-menu]')
@@ -40,6 +55,8 @@ async function smoke() {
     await summary.focus()
     await summary.press('Enter')
     assert.equal(await menu.evaluate((element) => element.open), true)
+    assert.equal(await menu.getByRole('link', { name: 'Configurar mi empresa' }).getAttribute('href'), signupUrl)
+    assert.equal(await menu.getByRole('link', { name: 'Unirme a la siguiente demo' }).getAttribute('href'), bookingUrl)
     await page.keyboard.press('Escape')
     assert.equal(await menu.evaluate((element) => element.open), false)
     assert.equal(await summary.evaluate((element) => element === document.activeElement), true)
@@ -64,6 +81,14 @@ async function smoke() {
       await page.setViewportSize({ width, height: 800 })
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px overflow`)
       assert.ok(await panel.isVisible())
+      await page.evaluate(() => window.scrollTo(0, 0))
+      const [start, evaluate] = await Promise.all([heroSignup.boundingBox(), sample.boundingBox()])
+      assert.ok(start && start.height >= 44 && start.y + start.height <= 680, `CTA visible a ${width}px`)
+      assert.ok(evaluate && evaluate.height >= 44 && evaluate.y + evaluate.height <= 680, `Demo visible a ${width}px`)
+      if (width >= 1024) {
+        const topSignup = page.locator('header').getByRole('link', { name: 'Configurar mi empresa' })
+        assert.equal(await topSignup.getAttribute('href'), signupUrl)
+      }
     }
     if (process.env.SCREENSHOT_DIR) {
       await page.evaluate(() => {
@@ -76,7 +101,7 @@ async function smoke() {
   } finally {
     await browser.close()
   }
-  console.log('Landing premium: a 320/390/768/1024/1280 px; panel normal, menú con teclado, cuatro imágenes, alternativa de texto y ningún MP4 previo a la reproducción.')
+  console.log('Landing a 320/390/768/1024/1280 px: alta y demo por encima del primer scroll, demo interactiva con teclado, panel normal, menú accesible y vídeo sin reproducción automática.')
 }
 
 smoke().catch((error) => {

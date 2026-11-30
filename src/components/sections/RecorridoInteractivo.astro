@@ -2,6 +2,7 @@
 import { ArrowRight } from '@lucide/astro';
 import { demoCases, demoEuros } from '../../config/product-demo';
 import DemoLink from '../ui/DemoLink.astro';
+import SignupLink from '../ui/SignupLink.astro';
 
 const stages = [
   { id: 'presupuesto', label: 'Presupuesto', action: 'Revisa la propuesta' },
@@ -19,7 +20,7 @@ const [first] = demoCases;
   <div class="site-container py-4 sm:py-20">
     <header class="mb-3 max-w-[60ch] sm:mb-9">
       <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl" id="demo-producto-title">Así se resuelve un trabajo.</h2>
-      <p class="mt-2 leading-relaxed text-gray-700">Acepta un presupuesto y sigue hasta el cobro.</p>
+      <p class="mt-2 leading-relaxed text-gray-700">Acepta un presupuesto, asigna la visita y cierra el parte. Pruébalo aquí mismo, sin cuenta.</p>
     </header>
 
     <div data-recorrido class="demo-window max-w-[56rem]" role="group" aria-labelledby="demo-window-title">
@@ -188,7 +189,7 @@ const [first] = demoCases;
     </div>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
-      <p class="text-sm leading-relaxed text-gray-700">¿Lo vemos con un caso como el tuyo?</p>
+      <SignupLink variant="primary" />
       <DemoLink variant="outline" />
     </div>
   </div>
