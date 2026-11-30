@@ -143,8 +143,10 @@ test('el embudo separa alta, prueba interactiva y demo con el equipo', () => {
   assert.ok(home.indexOf('id="demo-producto"') < home.indexOf('id="precios"'))
   assert.ok(home.indexOf('id="precios"') < home.indexOf('id="asistente"'))
   assert.ok(home.indexOf('id="preguntas"') < home.indexOf('id="alta"'))
-  assert.match(home, /Antes de confirmar el pago, verás el total/)
-  assert.match(home, /La sesión de puesta en marcha se reserva después/)
+  assert.doesNotMatch(
+    home,
+    /Elige usuarios y módulos|Antes de confirmar el pago|La sesión de puesta en marcha se reserva después/,
+  )
   assert.match(home, /Si ya tienes los contactos en Excel o CSV, puedes importarlos/)
   assert.doesNotMatch(home, /Comprar ahora|últimas plazas|sin tarjeta/i)
 })

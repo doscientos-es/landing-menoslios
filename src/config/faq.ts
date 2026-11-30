@@ -2,7 +2,7 @@ export const homeFaq = [
   {
     pregunta: '¿Qué pasa cuando creo mi empresa?',
     respuesta:
-      'Creas tu acceso y eliges los módulos, las personas que lo usarán y si prefieres pagar al mes o al año. Antes de confirmar el pago, verás el total. La sesión de puesta en marcha se reserva después.',
+      'Creas tu acceso y eliges los módulos, las personas que lo usarán y si prefieres pagar al mes o al año.',
   },
   {
     pregunta: '¿Tengo que mover todos mis datos para empezar?',
