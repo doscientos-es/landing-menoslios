@@ -64,6 +64,16 @@ e `invoice-detail-page` de la app. En sectores, se distingue la emisión program
 de los cobros registrados y la aceptación online de un presupuesto de la conformidad
 documentada mediante una copia firmada a mano.
 
+### Importación de materiales
+
+Las referencias a OBRAMAT y Leroy Merlin identifican el origen de los PDF en pruebas, no
+conexiones de cuenta ni acuerdos comerciales. No anuncies compatibilidad general hasta
+validar los formatos con documentos reales anonimizados. No reutilices sus logotipos en este
+sitio sin permiso: [OBRAMAT requiere consentimiento previo](https://conoce.obramat.es/politica-privacidad/)
+y [ADEO requiere autorización previa por escrito](https://corporativo.leroymerlin.es/aviso-legal).
+La [sala de prensa de Leroy Merlin](https://corporativo.leroymerlin.es/recursos-graficos)
+ofrece un logotipo oficial, pero no concede autorización de uso en una landing comercial.
+
 ### Medios de producto
 
 En `public/producto/` hay capturas de la aplicación y dos vídeos cortos sin audio obtenidos con datos ficticios. No uses cuentas, nombres, direcciones ni documentos reales al reemplazarlos. Los textos alternativos, dimensiones y descripciones están en `src/config/product-media.ts`. Los vídeos deben seguir siendo locales, de inicio manual y con alternativa textual que describa sus escenas en orden. «Ir a mi panel» utiliza el acceso normal de la aplicación (`/entrar`), no el área de plataforma.
