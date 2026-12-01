@@ -109,6 +109,10 @@ async function main() {
       /Google Calendar.*Contactos de Google.*Microsoft Excel y CSV.*Stripe.*aún no están activos/s,
     )
     assert.doesNotMatch(integrations, /Conexión pendiente/)
+    const supplierDocuments = page.getByRole('region', { name: 'Importar materiales desde PDF' })
+    assert.equal(await supplierDocuments.getByText('OBRAMAT', { exact: true }).isVisible(), true)
+    assert.equal(await supplierDocuments.getByText('Leroy Merlin', { exact: true }).isVisible(), true)
+    assert.match(await supplierDocuments.innerText(), /Estamos probando.*No necesitas conectar/s)
     assert.equal(pricingRequests, 2)
 
     for (const width of [320, 390, 768, 1024, 1440]) {
@@ -125,6 +129,10 @@ async function main() {
     })
     const fallback = await noScript.newPage()
     await fallback.goto(base.href)
+    assert.equal(
+      await fallback.getByRole('region', { name: 'Importar materiales desde PDF' }).isVisible(),
+      true,
+    )
     assert.match(await fallback.locator('[data-price-status]').innerText(), /catálogo/)
     assert.equal(await fallback.locator('[data-period]').isVisible(), false)
     assert.equal(

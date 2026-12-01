@@ -339,6 +339,16 @@ test('Lía presenta acciones disponibles y deja claro que las propuestas se revi
     )
 })
 
+test('la importación de materiales distingue los PDF en pruebas de las conexiones de cuenta', () => {
+  const supplierDocuments =
+    home.match(/<section[^>]*aria-labelledby="supplier-documents-title"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? ''
+  assert.match(supplierDocuments, /Estamos probando/)
+  assert.match(supplierDocuments, /revisas las líneas que se han leído y eliges qué guardar/)
+  assert.match(supplierDocuments, /No necesitas conectar una cuenta del proveedor/)
+  assert.match(supplierDocuments, />OBRAMAT<\/dt>\s*<dd[^>]*>Presupuestos y facturas en PDF/)
+  assert.match(supplierDocuments, />Leroy Merlin<\/dt>\s*<dd[^>]*>Facturas en PDF emitidas por Leroy Merlin/)
+})
+
 test('Microsoft Excel y CSV usa el icono local con una única etiqueta accesible', async () => {
   const article =
     [...home.matchAll(/<article[^>]*>[\s\S]*?<\/article>/g)].find(([markup]) =>
