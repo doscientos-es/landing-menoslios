@@ -63,17 +63,13 @@ async function main() {
     const detail = section.locator('[data-base-detail]')
     const charge = section.locator('[data-payment-charge]')
     const badge = section.locator('[data-price-savings]')
-    const payment = section.locator('summary').filter({ hasText: 'Detalles de pago' })
     assert.match(await amount.innerText(), /^29\s*€$/)
     assert.equal(await section.locator('[data-base-unit]').innerText(), '/mes')
     assert.equal(await detail.innerText(), 'con pago anual')
     assert.equal(await badge.innerText(), '2 meses de ahorro')
-    assert.equal(await charge.isVisible(), false)
-    assert.doesNotMatch(await section.innerText(), /348/)
-    await payment.focus()
-    await payment.press('Enter')
+    assert.equal(await section.locator('details').count(), 0)
     assert.equal(await charge.isVisible(), true)
-    assert.match(await charge.innerText(), /348\s*€ sin IVA en un único pago al año/)
+    assert.match(await charge.innerText(), /^Se cobran 348\s*€ sin IVA en un único pago al año\.$/)
     assert.equal(await section.locator('[data-module-prices]').count(), 0)
     assert.doesNotMatch(
       await section.innerText(),
@@ -86,6 +82,7 @@ async function main() {
     assert.match(await amount.innerText(), /^34,80\s*€$/)
     assert.equal(await detail.innerText(), 'con pago mensual')
     assert.equal(await badge.isVisible(), false)
+    assert.equal(await charge.isVisible(), true)
     assert.match(await charge.innerText(), /34,80\s*€ sin IVA cada mes/)
     await annual.focus()
     await annual.press('Space')
@@ -124,6 +121,7 @@ async function main() {
 
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 800 })
+      assert.equal(await charge.isVisible(), true)
       assert.ok(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         `Overflow a ${width}px`,
@@ -142,6 +140,7 @@ async function main() {
     )
     assert.match(await fallback.locator('[data-price-status]').innerText(), /catálogo/)
     assert.equal(await fallback.locator('[data-period]').isVisible(), false)
+    assert.equal(await fallback.locator('[data-payment-charge]').isVisible(), false)
     assert.equal(
       await fallback.getByRole('link', { name: 'Ver precios de usuarios y módulos' }).isVisible(),
       true,

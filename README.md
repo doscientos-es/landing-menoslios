@@ -34,7 +34,7 @@ Publica el contenido de `dist/` y configura `menoslios.com` y su DNS en el prove
 ## Precios
 
 La sección pública consulta `https://app.menoslios.com/api/public-pricing` y guarda el catálogo validado
-en el navegador durante una hora. En la landing solo muestra el precio del plan base; la vista anual expresa su equivalente mensual, indica el pago anual y deja el importe exacto en «Detalles de pago». Los precios de
+en el navegador durante una hora. En la landing solo muestra el precio del plan base; la vista anual expresa su equivalente mensual y muestra debajo el importe exacto del pago anual. Los precios de
 usuarios adicionales y módulos se consultan en `https://app.menoslios.com/precios`. El importe base,
 los asientos extra y las tarifas de módulos se publican desde **Superadmin → Planes y precios** en la
 aplicación. No hay precios de reserva en la landing: si falla el catálogo, se puede reintentar o abrir
