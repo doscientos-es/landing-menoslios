@@ -256,7 +256,7 @@ test('pricing shows the base price and links to the full catalogue without trial
   assert.ok(pricing)
   assert.match(
     pricing,
-    /href="https:\/\/app\.menoslios\.com\/precios"[^>]*>Ver precios de usuarios y módulos<\/a>/,
+    /href="https:\/\/app\.menoslios\.com\/precios"[^>]*>Configurar mi plan<\/a>/,
   )
   assert.match(pricing, />Desde<\/p>/)
   for (const feature of [

@@ -43,7 +43,7 @@ async function main() {
     const section = page.locator('#precios')
     assert.match(
       await section
-        .getByRole('link', { name: 'Ver precios de usuarios y módulos' })
+        .getByRole('link', { name: 'Configurar mi plan' })
         .getAttribute('href'),
       /app\.menoslios\.com\/precios$/,
     )
@@ -142,7 +142,7 @@ async function main() {
     assert.equal(await fallback.locator('[data-period]').isVisible(), false)
     assert.equal(await fallback.locator('[data-payment-charge]').isVisible(), false)
     assert.equal(
-      await fallback.getByRole('link', { name: 'Ver precios de usuarios y módulos' }).isVisible(),
+      await fallback.getByRole('link', { name: 'Configurar mi plan' }).isVisible(),
       true,
     )
   } finally {
