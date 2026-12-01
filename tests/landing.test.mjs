@@ -345,8 +345,8 @@ test('la importación de materiales distingue los PDF en pruebas de las conexion
   assert.match(supplierDocuments, /Estamos probando/)
   assert.match(supplierDocuments, /revisas las líneas que se han leído y eliges qué guardar/)
   assert.match(supplierDocuments, /No necesitas conectar una cuenta del proveedor/)
-  assert.match(supplierDocuments, />OBRAMAT<\/dt>\s*<dd[^>]*>Presupuestos y facturas en PDF/)
-  assert.match(supplierDocuments, />Leroy Merlin<\/dt>\s*<dd[^>]*>Facturas en PDF emitidas por Leroy Merlin/)
+  assert.match(supplierDocuments, /alt="OBRAMAT"[^>]*>\s*<\/dt>\s*<dd[^>]*>Presupuestos y facturas en PDF/)
+  assert.match(supplierDocuments, /alt="Leroy Merlin"[^>]*>\s*<\/dt>\s*<dd[^>]*>Facturas en PDF emitidas por Leroy Merlin/)
 })
 
 test('Microsoft Excel y CSV usa el icono local con una única etiqueta accesible', async () => {
