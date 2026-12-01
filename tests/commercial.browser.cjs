@@ -110,8 +110,15 @@ async function main() {
     )
     assert.doesNotMatch(integrations, /Conexión pendiente/)
     const supplierDocuments = page.getByRole('region', { name: 'Importar materiales desde PDF' })
-    assert.equal(await supplierDocuments.getByText('OBRAMAT', { exact: true }).isVisible(), true)
-    assert.equal(await supplierDocuments.getByText('Leroy Merlin', { exact: true }).isVisible(), true)
+    for (const name of ['OBRAMAT', 'Leroy Merlin']) {
+      const logo = supplierDocuments.getByRole('img', { name, exact: true })
+      await logo.scrollIntoViewIfNeeded()
+      assert.equal(await logo.isVisible(), true)
+      assert.ok(await logo.evaluate(async (image) => {
+        await image.decode()
+        return image.naturalWidth > 0
+      }))
+    }
     assert.match(await supplierDocuments.innerText(), /Estamos probando.*No necesitas conectar/s)
     assert.equal(pricingRequests, 2)
 
