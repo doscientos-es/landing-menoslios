@@ -61,17 +61,17 @@ const breadcrumbs = [
     <section aria-labelledby="privacy-title" class="site-container max-w-4xl py-16 sm:py-20">
       <h2 id="privacy-title" class="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Acceso y privacidad</h2>
       <ul class="mt-6 grid gap-4 pl-5 leading-relaxed text-gray-700 marker:text-primary">
-        <li>Necesitas una cuenta de propietario o administrador en Menos Líos, acceso a Lía y permiso para la empresa seleccionada.</li>
+        <li>Conecta una cuenta autorizada de la empresa. Las consultas generales requieren los permisos correspondientes; el parte de visita solo está disponible para visitas asignadas a tu usuario.</li>
         <li>Conectas la cuenta mediante OAuth y autorizas los permisos solicitados antes de usar la integración.</li>
         <li>Las consultas no muestran datos de contacto. Los presupuestos existentes son de solo lectura.</li>
-        <li>Preparar una propuesta crea un borrador temporal para revisar en Menos Líos; no guarda ni envía el presupuesto desde ChatGPT.</li>
+        <li>Preparar un trabajo o presupuesto crea una propuesta pendiente de revisión en Menos Líos. Un parte de visita se prepara para la visita asignada; el conector no envía documentos.</li>
         <li>La información disponible depende de los módulos y permisos habilitados para tu empresa. La función de existencias requiere el módulo de Compras.</li>
       </ul>
       <p class="mt-7 leading-relaxed text-gray-700">
         Consulta nuestra <a class="font-medium text-primary underline underline-offset-4" href="/privacidad">política de privacidad</a>,
         <a class="font-medium text-primary underline underline-offset-4" href="/aviso-legal">aviso legal</a> y
         <a class="font-medium text-primary underline underline-offset-4" href="/cookies">política de cookies</a>. Para ayuda,
-        <a class="font-medium text-primary underline underline-offset-4" href="mailto:{company.email}">escríbenos</a>.
+        <a class="font-medium text-primary underline underline-offset-4" href={`mailto:${company.email}`}>escríbenos</a>.
       </p>
       <p class="mt-10 border-t border-primary/10 pt-6 text-sm leading-relaxed text-gray-600">
         Menos Líos es un producto de {company.name}. La conexión requiere una cuenta activa y los permisos correspondientes. La disponibilidad de cada función puede depender del plan y de los módulos de la empresa.

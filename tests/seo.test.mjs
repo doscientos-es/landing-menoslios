@@ -18,6 +18,8 @@ const routes = [
   ...sectors.map((sector) => `/sectores/${sector}`),
   '/aviso-legal',
   '/privacidad',
+  '/privacidad-mcp',
+  '/condiciones-mcp',
   '/cookies',
 ]
 const dist = (path) => new URL(`../dist${path}`, import.meta.url)

@@ -1,0 +1,52 @@
+---
+import Legal from '../layouts/Legal.astro'
+import { company } from '../config/legal'
+---
+
+<Legal
+  title="Condiciones de Menos Líos MCP"
+  description="Condiciones específicas para conectar Menos Líos con ChatGPT."
+  current="/aviso-legal"
+>
+  <section aria-labelledby="servicio">
+    <h2 id="servicio">Qué ofrece la conexión</h2>
+    <p>
+      Menos Líos MCP permite a una persona autorizada consultar información de la empresa y preparar propuestas
+      para revisión desde ChatGPT. Las funciones dependen de los permisos de la cuenta y de los módulos contratados
+      por la empresa. La información disponible y el resultado deben comprobarse en Menos Líos antes de utilizarlos.
+    </p>
+  </section>
+
+  <section aria-labelledby="autorizacion">
+    <h2 id="autorizacion">Cuenta y permisos</h2>
+    <p>
+      Para utilizar el conector necesitas una cuenta activa en Menos Líos y autorización para la empresa elegida.
+      Al conectar la cuenta mediante OAuth, puedes revisar y conceder los permisos solicitados. No compartas tu
+      cuenta con otras personas y comunica al administrador de tu empresa cualquier uso no autorizado.
+    </p>
+  </section>
+
+  <section aria-labelledby="propuestas">
+    <h2 id="propuestas">Propuestas y revisión</h2>
+    <p>
+      Un trabajo o presupuesto preparado desde ChatGPT se guarda en Menos Líos como propuesta pendiente de revisión.
+      Un parte se limita a una visita asignada al usuario. Una persona autorizada debe comprobar los datos y confirmar
+      los cambios desde Menos Líos. El conector no confirma, programa, cierra ni envía documentos por sí mismo.
+    </p>
+  </section>
+
+  <section aria-labelledby="uso">
+    <h2 id="uso">Uso permitido y responsabilidad</h2>
+    <p>
+      Utiliza la conexión conforme a las condiciones de tu cuenta de Menos Líos, las políticas de tu empresa y la
+      normativa aplicable. Solo debes enviar información que estés autorizado a compartir con ChatGPT. Revisa las
+      respuestas y propuestas antes de actuar sobre ellas; el conector puede no disponer de todo el contexto de la
+      empresa ni sustituye la comprobación humana.
+    </p>
+    <p>
+      La conexión la presta {company.name}. Para consultas o soporte, escribe a
+      <a href={`mailto:${company.email}`}>{company.email}</a>. El resto de condiciones de uso de Menos Líos y el
+      aviso legal están disponibles en <a href="/aviso-legal">el aviso legal</a>.
+    </p>
+  </section>
+</Legal>

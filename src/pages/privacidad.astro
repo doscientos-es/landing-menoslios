@@ -13,8 +13,8 @@ import { company } from '../config/legal'
     <p>
       El responsable es {company.name} (NIF {company.taxId}), con domicilio en {company.address}.
       Puedes contactar con nosotros en <a href={`mailto:${company.email}`}>{company.email}</a>.
-      Esta política se refiere a la web comercial. Más abajo explicamos también el uso de datos de Contactos de Google
-      cuando una empresa activa esa opción en la aplicación. El registro, el uso del producto y los pagos no se realizan en esta web.
+      Esta política cubre la web comercial, la conexión opcional con ChatGPT y el uso de datos de Contactos de Google
+      cuando una empresa activa esa opción en la aplicación. El registro y los pagos no se realizan en esta web.
     </p>
   </section>
 
@@ -43,10 +43,10 @@ import { company } from '../config/legal'
   <section aria-labelledby="mcp">
     <h2 id="mcp">Conexión de Menos Líos con ChatGPT</h2>
     <p>
-      Si el administrador de una empresa conecta Menos Líos con ChatGPT mediante OAuth, el servicio procesa las consultas que envías y los datos de Menos Líos necesarios para responderlas, sujetos a los permisos y módulos habilitados para esa empresa. La integración permite consultar clientes por nombre sin devolver datos de contacto, agenda, trabajos, presupuestos y catálogo; las existencias requieren el módulo de Compras.
+      Si una persona autorizada conecta Menos Líos con ChatGPT mediante OAuth, el servicio procesa las instrucciones que envías y los datos de Menos Líos necesarios para responderlas, sujetos a los permisos y módulos habilitados para esa persona y empresa. La integración permite consultar clientes por nombre sin devolver datos de contacto, agenda, trabajos, presupuestos y catálogo; las existencias requieren el módulo de Compras. Los partes se limitan a las visitas asignadas al usuario autorizado.
     </p>
     <p>
-      Al preparar una propuesta, la integración genera un borrador temporal para revisar en Menos Líos. No guarda ni envía el presupuesto desde ChatGPT. Las consultas y los presupuestos existentes son de solo lectura. El acceso se limita a la autorización del administrador y a los permisos de su empresa. Para gestionar o retirar la conexión, utiliza los controles de la cuenta o de la integración.
+      El servicio puede crear una propuesta pendiente de revisión para trabajos o presupuestos y preparar un parte de visita. Estas propuestas se guardan en Menos Líos para que una persona las revise; la integración no confirma ni envía documentos. El acceso se limita a los permisos autorizados para la empresa y la persona. Para gestionar o retirar la conexión, utiliza los controles de la cuenta o de la integración.
     </p>
     <p>
       ChatGPT y OpenAI procesan la información que se comparte con ellos conforme a sus propios términos y políticas. Revisa la

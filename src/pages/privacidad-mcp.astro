@@ -1,0 +1,68 @@
+---
+import Legal from '../layouts/Legal.astro'
+import { company } from '../config/legal'
+---
+
+<Legal
+  title="Privacidad del conector de ChatGPT"
+  description="Cómo se tratan los datos cuando conectas Menos Líos MCP con ChatGPT."
+  current="/privacidad"
+>
+  <section aria-labelledby="responsable">
+    <h2 id="responsable">Responsable del servicio</h2>
+    <p>
+      Menos Líos es un producto de {company.name} (NIF {company.taxId}), con domicilio en {company.address}.
+      Puedes contactar con nosotros en <a href={`mailto:${company.email}`}>{company.email}</a>.
+      La empresa cliente decide qué información incorpora a Menos Líos y quién puede acceder a ella.
+    </p>
+  </section>
+
+  <section aria-labelledby="datos">
+    <h2 id="datos">Datos tratados</h2>
+    <p>
+      Cuando una persona autorizada conecta Menos Líos con ChatGPT mediante OAuth, tratamos la identidad y los permisos
+      necesarios para autorizar la conexión, las instrucciones que se envían al conector y los datos de Menos Líos que
+      hacen falta para responder. Según los permisos de la persona y los módulos de la empresa, esto puede incluir nombres
+      de clientes, agenda, trabajos, presupuestos, catálogo y existencias. La integración no devuelve datos de contacto
+      de los clientes. Los partes de trabajo se limitan a visitas asignadas al usuario autorizado.
+    </p>
+  </section>
+
+  <section aria-labelledby="finalidades">
+    <h2 id="finalidades">Uso y conservación</h2>
+    <p>
+      Usamos estos datos para autenticar la conexión y prestar las consultas o propuestas que solicita la persona.
+      Los trabajos y presupuestos preparados se conservan en Menos Líos como propuestas pendientes de revisión; el
+      conector no los confirma ni envía documentos. Los partes preparados se entregan para revisar la visita asignada.
+      La información que se consulta permanece en Menos Líos según las reglas de conservación configuradas por la empresa.
+    </p>
+    <p>
+      Los tokens de acceso de la integración tienen una duración limitada y no se emiten tokens de renovación. La
+      información que ChatGPT conserva en una conversación se rige por los controles y políticas de OpenAI y por la
+      configuración de la cuenta de ChatGPT. Revisa la
+      <a href="https://openai.com/policies/privacy-policy/">política de privacidad de OpenAI</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="proveedores">
+    <h2 id="proveedores">Proveedores y seguridad</h2>
+    <p>
+      Para prestar la conexión, las solicitudes pasan por Cloudflare y la información empresarial se consulta desde la
+      infraestructura de Menos Líos. Las comunicaciones usan HTTPS; cada solicitud se limita a la empresa y a los
+      permisos autorizados. No vendemos estos datos ni los usamos para publicidad. La empresa que conecta la cuenta
+      debe asegurarse de que tiene autorización para compartir con ChatGPT la información incluida en sus consultas.
+    </p>
+  </section>
+
+  <section aria-labelledby="derechos">
+    <h2 id="derechos">Gestionar la conexión y ejercer derechos</h2>
+    <p>
+      Puedes gestionar o retirar la autorización desde los controles de la conexión en ChatGPT o Menos Líos. Retirar
+      la autorización impide nuevas consultas desde esa conexión, pero no borra los datos empresariales que ya se
+      encuentran en Menos Líos ni el historial que ChatGPT haya conservado. Para ejercer derechos sobre los datos
+      tratados por Menos Líos, contacta con el administrador de tu empresa o escribe a
+      <a href={`mailto:${company.email}`}>{company.email}</a>. Para los datos tratados por ChatGPT, utiliza los
+      controles y canales de OpenAI.
+    </p>
+  </section>
+</Legal>
