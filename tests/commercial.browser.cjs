@@ -100,6 +100,17 @@ async function main() {
       await ai.locator('details[open]').innerText(),
       /trabajo realizado, incidencias y próximos pasos/s,
     )
+    const connector = ai.getByRole('article', { name: 'También desde ChatGPT' })
+    const setup = connector.locator('summary')
+    assert.match(await connector.innerText(), /Busca un cliente por nombre.*sin cambiar nada/s)
+    assert.match(await section.getByRole('article', { name: 'Lía · Módulo opcional' }).innerText(), /Sin coste adicional por el conector/)
+    assert.equal(await connector.locator('code').isVisible(), false)
+    await section.getByRole('link', { name: 'Ver cómo funciona en ChatGPT' }).click()
+    assert.equal(new URL(page.url()).hash, '#lia-en-chatgpt')
+    await setup.focus()
+    await setup.press('Enter')
+    assert.equal(await connector.locator('code').innerText(), 'https://mcp.menoslios.com/mcp')
+    assert.equal(await connector.getByRole('link', { name: 'Guía de ChatGPT' }).isVisible(), true)
     const integrations = await page.locator('#integraciones').innerText()
     assert.match(
       integrations,
@@ -138,6 +149,9 @@ async function main() {
       await fallback.getByRole('region', { name: 'Importar materiales desde PDF' }).isVisible(),
       true,
     )
+    const fallbackSetup = fallback.locator('#lia-en-chatgpt summary')
+    await fallbackSetup.click()
+    assert.equal(await fallback.locator('#lia-en-chatgpt code').isVisible(), true)
     assert.match(await fallback.locator('[data-price-status]').innerText(), /catálogo/)
     assert.equal(await fallback.locator('[data-period]').isVisible(), false)
     assert.equal(await fallback.locator('[data-payment-charge]').isVisible(), false)
