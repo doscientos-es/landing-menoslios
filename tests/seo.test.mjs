@@ -14,6 +14,7 @@ const sectors = [
 ]
 const routes = [
   '/',
+  '/mcp',
   ...sectors.map((sector) => `/sectores/${sector}`),
   '/aviso-legal',
   '/privacidad',

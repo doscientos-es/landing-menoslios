@@ -1,0 +1,81 @@
+---
+import { ArrowRight, CalendarDays, ClipboardList, Users, Warehouse } from '@lucide/astro'
+import { brand } from '../config/brand'
+import { company } from '../config/legal'
+import Base from '../layouts/Base.astro'
+
+const title = 'Menos Líos MCP para ChatGPT'
+const description = 'Conecta Menos Líos con ChatGPT para consultar clientes, agenda, trabajos, presupuestos y catálogo, y preparar borradores temporales para revisar en la aplicación.'
+const features = [
+  { icon: Users, title: 'Clientes', text: 'Busca clientes por nombre. La integración no devuelve datos de contacto.' },
+  { icon: CalendarDays, title: 'Agenda y trabajos', text: 'Consulta los trabajos de un día de la agenda y busca trabajos recientes por título, estado o cliente.' },
+  { icon: ClipboardList, title: 'Presupuestos y catálogo', text: 'Busca presupuestos y productos o servicios del catálogo. Los precios se muestran cuando constan y se pueden calcular de forma fiable.' },
+  { icon: Warehouse, title: 'Existencias y propuestas', text: 'Consulta existencias si tu empresa tiene activo el módulo de Compras. Prepara un borrador temporal para revisar en Menos Líos.' },
+]
+const breadcrumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Menos Líos MCP', path: '/mcp' },
+]
+---
+
+<Base title={`${title} | Menos Líos`} description={description} breadcrumbs={breadcrumbs}>
+  <header class="border-b border-primary/10 bg-white">
+    <div class="site-container flex min-h-17 items-center justify-between gap-4 py-3">
+      <a href="/" class="inline-flex items-center gap-2 rounded text-lg font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-4" aria-label={`${brand.name}, inicio`}>
+        <img src="/favicon.svg" alt="" width="32" height="32" />
+        {brand.name}
+      </a>
+      <a href="https://doscientos.es/contact" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white no-underline hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4">
+        Contactar <ArrowRight aria-hidden="true" class="size-4" />
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="site-container grid justify-items-center gap-6 py-20 text-center sm:py-28">
+      <img src="/favicon.svg" alt="" width="80" height="80" />
+      <h1 class="max-w-3xl text-balance text-5xl leading-tight font-semibold tracking-tight text-primary sm:text-7xl">Menos Líos, desde ChatGPT.</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-700 sm:text-xl">
+        Consulta la información de tu empresa en Menos Líos y prepara propuestas para revisar con tu equipo. La integración respeta los permisos de tu cuenta.
+      </p>
+      <a href="https://doscientos.es/contact" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white no-underline hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4">
+        Hablar con Doscientos <ArrowRight aria-hidden="true" class="size-5" />
+      </a>
+    </section>
+
+    <section aria-labelledby="features-title" class="bg-primary-light/40 py-16 sm:py-20">
+      <div class="site-container">
+        <h2 id="features-title" class="mb-8 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Qué puedes hacer</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {features.map(({ icon: Icon, title: featureTitle, text }) => (
+            <article class="rounded-3xl border border-primary/10 bg-white p-6 sm:p-8">
+              <Icon aria-hidden="true" class="size-7 text-primary" />
+              <h3 class="mt-5 text-xl font-semibold text-primary">{featureTitle}</h3>
+              <p class="mt-2 leading-relaxed text-gray-700">{text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="privacy-title" class="site-container max-w-4xl py-16 sm:py-20">
+      <h2 id="privacy-title" class="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Acceso y privacidad</h2>
+      <ul class="mt-6 grid gap-4 pl-5 leading-relaxed text-gray-700 marker:text-primary">
+        <li>Necesitas una cuenta de propietario o administrador en Menos Líos, acceso a Lía y permiso para la empresa seleccionada.</li>
+        <li>Conectas la cuenta mediante OAuth y autorizas los permisos solicitados antes de usar la integración.</li>
+        <li>Las consultas no muestran datos de contacto. Los presupuestos existentes son de solo lectura.</li>
+        <li>Preparar una propuesta crea un borrador temporal para revisar en Menos Líos; no guarda ni envía el presupuesto desde ChatGPT.</li>
+        <li>La información disponible depende de los módulos y permisos habilitados para tu empresa. La función de existencias requiere el módulo de Compras.</li>
+      </ul>
+      <p class="mt-7 leading-relaxed text-gray-700">
+        Consulta nuestra <a class="font-medium text-primary underline underline-offset-4" href="/privacidad">política de privacidad</a>,
+        <a class="font-medium text-primary underline underline-offset-4" href="/aviso-legal">aviso legal</a> y
+        <a class="font-medium text-primary underline underline-offset-4" href="/cookies">política de cookies</a>. Para ayuda,
+        <a class="font-medium text-primary underline underline-offset-4" href="mailto:{company.email}">escríbenos</a>.
+      </p>
+      <p class="mt-10 border-t border-primary/10 pt-6 text-sm leading-relaxed text-gray-600">
+        Menos Líos es un producto de {company.name}. La conexión requiere una cuenta activa y los permisos correspondientes. La disponibilidad de cada función puede depender del plan y de los módulos de la empresa.
+      </p>
+    </section>
+  </main>
+</Base>
