@@ -339,6 +339,21 @@ test('Lía presenta acciones disponibles y deja claro que las propuestas se revi
     )
 })
 
+test('el módulo de Lía separa la experiencia interna del conector para ChatGPT', () => {
+  const pricing = home.match(/<section[^>]+id="precios"[\s\S]*?<\/section>/)?.[0] ?? ''
+  const connector = home.match(/<article[^>]*id="lia-en-chatgpt"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? ''
+  assert.match(pricing, /Lía · Módulo opcional/)
+  assert.match(pricing, /Sin coste adicional por el conector/)
+  assert.match(pricing, /href="#lia-en-chatgpt"/)
+  assert.match(connector, /Busca un cliente por nombre/)
+  assert.match(connector, /Qué trabajos tenemos mañana/)
+  assert.match(connector, /sin cambiar nada/)
+  assert.match(connector, /permisos de administración en Menos Líos, Lía activa/)
+  assert.match(connector, /espacio de ChatGPT que permita conectores personalizados/)
+  assert.match(connector, /<code[^>]*>https:\/\/mcp\.menoslios\.com\/mcp<\/code>/)
+  assert.doesNotMatch(home, /href="https:\/\/mcp\.menoslios\.com\/mcp"/)
+})
+
 test('la importación de materiales distingue los PDF en pruebas de las conexiones de cuenta', () => {
   const supplierDocuments =
     home.match(/<section[^>]*aria-labelledby="supplier-documents-title"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? ''

@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Check } from '@lucide/astro';
+import { ArrowUpRight, Check, MessageSquare } from '@lucide/astro';
 
 const examples = [
   {
@@ -25,7 +25,7 @@ const examples = [
     <div class="grid items-start gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
       <div>
         <h2 id="ai-title" class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Lía de Menos Líos</h2>
-        <p class="mt-4 max-w-[42ch] text-base leading-relaxed text-white/88 sm:text-lg">Pídele a Lía que prepare un presupuesto, encuentre uno que ya enviaste o te ayude a poner en limpio las notas de una visita. Trabaja con los datos de tu empresa a los que tienes acceso.</p>
+        <p class="mt-4 max-w-[42ch] text-base leading-relaxed text-white/88 sm:text-lg">Dentro de Menos Líos, pídele a Lía que prepare un presupuesto, encuentre uno que ya enviaste o ponga en limpio las notas de una visita. Trabaja con los datos de tu empresa a los que tienes acceso.</p>
         <p class="mt-6 flex max-w-[44ch] items-start gap-2 text-sm leading-relaxed text-white/90">
           <Check class="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
           Lía prepara la propuesta. Tú la revisas antes de guardar.
@@ -34,16 +34,39 @@ const examples = [
           Ver precios y módulos <ArrowUpRight class="size-4" aria-hidden="true" />
         </a>
       </div>
-      <div class="examples" aria-label="Ejemplos de Lía">
-        {examples.map(({ name, prompt, result }, i) => (
-          <details name="asistente-ejemplos" open={i === 0}>
-            <summary><span aria-hidden="true">0{i + 1}</span>{name}</summary>
-            <div class="example">
-              <blockquote>«{prompt}»</blockquote>
-              <p>{result}</p>
+      <div>
+        <div class="examples" aria-label="Ejemplos de Lía dentro de Menos Líos">
+          {examples.map(({ name, prompt, result }, i) => (
+            <details name="asistente-ejemplos" open={i === 0}>
+              <summary><span aria-hidden="true">0{i + 1}</span>{name}</summary>
+              <div class="example">
+                <blockquote>«{prompt}»</blockquote>
+                <p>{result}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+        <article class="chatgpt mt-7" id="lia-en-chatgpt" aria-labelledby="chatgpt-title">
+          <h3 id="chatgpt-title" class="flex items-center gap-2 text-lg font-semibold sm:text-xl">
+            <MessageSquare class="size-5 shrink-0 text-accent" aria-hidden="true" />
+            También desde ChatGPT
+          </h3>
+          <p>Busca un cliente por nombre o pregunta «¿Qué trabajos tenemos mañana?». ChatGPT consulta los datos de la empresa que conectes, sin cambiar nada.</p>
+          <details class="chatgpt-setup">
+            <summary>Cómo conectar Menos Líos a ChatGPT</summary>
+            <div class="space-y-3 pb-2">
+              <p>Necesitas permisos de administración en Menos Líos, Lía activa y un espacio de ChatGPT que permita conectores personalizados. No hace falta contratar otro módulo de Menos Líos.</p>
+              <ol class="list-decimal space-y-2 ps-5 text-sm leading-relaxed">
+                <li>En ChatGPT web, abre Plugins y elige Añadir servidor MCP personalizado.</li>
+                <li>Pon «Menos Líos» como nombre, pega <code>https://mcp.menoslios.com/mcp</code> y elige OAuth.</li>
+                <li>Inicia sesión con tu cuenta de Menos Líos y autoriza la empresa que quieras consultar.</li>
+              </ol>
+              <a class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4" href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">
+                Guía de ChatGPT <ArrowUpRight class="size-4" aria-hidden="true" />
+              </a>
             </div>
           </details>
-        ))}
+        </article>
       </div>
     </div>
   </div>
@@ -118,6 +141,10 @@ const examples = [
   .example{padding:0 .25rem .9rem 1.75rem}
   .example blockquote{max-width:44ch;border-inline-start:2px solid #afdf88;margin:0;padding:.4rem .75rem;background:#2b4737;font-weight:500;color:white}
   .example p{margin-top:.55rem;font-size:.9rem;line-height:1.5;color:#e7f0e8}
+  .chatgpt{border-top:1px solid #698374;padding-top:1.15rem;scroll-margin-top:6rem}
+  .chatgpt p{margin-top:.45rem;max-width:53ch;color:#e7f0e8;font-size:.925rem;line-height:1.55}
+  .chatgpt-setup summary{display:list-item;align-content:center;min-height:2.75rem;color:#c1ef9c;cursor:pointer;font-size:.875rem;font-weight:600}
+  .chatgpt-setup code{overflow-wrap:anywhere;color:#f4faef}
   .integration{display:flex;gap:.8rem;padding:1.15rem 0;border-top:1px solid #c8d4c6;color:#263c2a}
   .integration > img{width:26px;height:26px;flex:none}
   .integration p{margin-top:.25rem;max-width:34ch;color:#37473b;font-size:.92rem;line-height:1.6}
