@@ -15,41 +15,43 @@ const views = [
   <h2 id="product-title" class="mb-5 max-w-[28ch] text-3xl font-semibold tracking-tight text-primary text-balance sm:mb-8 sm:text-4xl">Una sola vista para la oficina y el equipo en ruta</h2>
   <RecorridoGuiado />
 
-  <div class="product-lead">
-    <figure class="product-mobile">
-      <ZoomableImage {...captures.semana} class="product-preview" badge={false} />
-      <figcaption>
-        <h3>La semana del técnico</h3>
-        <p>Consulta las visitas hechas y las que quedan por hacer. Abre la dirección de la próxima visita en Maps desde el móvil.</p>
-        <a href="#ejemplo-ruta">Ver la jornada <ArrowUpRight size={15} aria-hidden="true" /></a>
-      </figcaption>
-    </figure>
-    <div class="product-office">
-      <h3>El cierre del trimestre</h3>
-      <p>Filtra las facturas por fecha de emisión. El total y el CSV corresponden a las facturas que ves. Para preparar renovaciones, exporta los contratos que vencen en los próximos 30 o 60 días.</p>
-      <a href="#ejemplo-trimestre">Probar el filtro y el CSV <ArrowUpRight size={15} aria-hidden="true" /></a>
-      <ZoomableImage {...captures.trimestre} class="product-preview office-preview" />
+  <details class="rounded-2xl border border-primary/15 bg-white px-5 sm:px-8">
+    <summary class="cursor-pointer py-5 font-semibold text-primary">Ver más capturas de la agenda, los partes y la facturación</summary>
+    <div class="product-lead">
+      <figure class="product-mobile">
+        <ZoomableImage {...captures.semana} class="product-preview" badge={false} />
+        <figcaption>
+          <h3>La semana del técnico</h3>
+          <p>Consulta las visitas hechas y las que quedan por hacer. Abre la dirección de la próxima visita en Maps desde el móvil.</p>
+          <a href="#ejemplo-ruta">Ver la jornada <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </figcaption>
+      </figure>
+      <div class="product-office">
+        <h3>El cierre del trimestre</h3>
+        <p>Filtra las facturas por fecha de emisión. El total y el CSV corresponden a las facturas que ves. Para preparar renovaciones, exporta los contratos que vencen en los próximos 30 o 60 días.</p>
+        <a href="#ejemplo-trimestre">Probar el filtro y el CSV <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <ZoomableImage {...captures.trimestre} class="product-preview office-preview" />
+      </div>
     </div>
-  </div>
 
-  <ul class="product-gallery" aria-label="Más pantallas de la aplicación">
-    {views.map(({ name, copy, capture }) => (
-      <li>
-        <button type="button" class="gallery-link image-zoom-trigger" data-image-zoom aria-haspopup="dialog" aria-controls="image-zoom" aria-label={`Ampliar captura de ${name}`}>
-          <span class="gallery-media">
-            <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" decoding="async" />
-          </span>
-          <span class="gallery-label">{name} <ZoomIn size={17} aria-hidden="true" /></span>
-        </button>
-        <p>{copy}</p>
-      </li>
-    ))}
-  </ul>
-
+    <ul class="product-gallery" aria-label="Más pantallas de la aplicación">
+      {views.map(({ name, copy, capture }) => (
+        <li>
+          <button type="button" class="gallery-link image-zoom-trigger" data-image-zoom aria-haspopup="dialog" aria-controls="image-zoom" aria-label={`Ampliar captura de ${name}`}>
+            <span class="gallery-media">
+              <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" decoding="async" />
+            </span>
+            <span class="gallery-label">{name} <ZoomIn size={17} aria-hidden="true" /></span>
+          </button>
+          <p>{copy}</p>
+        </li>
+      ))}
+    </ul>
+  </details>
 </section>
 <style>
   .product-lead { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(1.5rem,4vw,4rem); }
-  .product-mobile { display:grid; align-self:center; grid-template-columns:minmax(4rem,7rem) minmax(0,1fr); align-items:center; gap:clamp(.85rem,3vw,2rem); background:#e9efe4; padding:clamp(1rem,3.5vw,2.5rem); }
+  .product-mobile { display:grid; align-self:center; grid-template-columns:minmax(4rem,7rem) minmax(0,1fr); align-items:center; gap:clamp(.85rem,3vw,2rem); border-radius:1rem; background:var(--primary-light); padding:clamp(1rem,3.5vw,2.5rem); }
   .product-preview { display:block; width:100%; }
   .product-mobile :global(img) { width:100%; height:auto; border-radius:.5rem; }
   .product-office { align-self:center; }

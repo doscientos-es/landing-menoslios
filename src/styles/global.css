@@ -9,13 +9,13 @@
 }
 
 :root {
-  --primary: #2a4227;
+  --primary: #153c2e;
   --primary-foreground: #fff;
-  --primary-light: #e8f0e7;
-  --accent: #bdff7b;
+  --primary-light: #edf4e9;
+  --accent: #c0fa80;
   --accent-foreground: #171717;
-  --background: #fbfbf7;
-  --foreground: #1e2820;
+  --background: #fafbf7;
+  --foreground: #162e25;
 }
 
 @theme inline {

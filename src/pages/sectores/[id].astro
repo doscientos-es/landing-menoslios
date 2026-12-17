@@ -50,7 +50,7 @@ const preguntas = faq_sector?.length ? faq_sector : [
 <Base title={`${editorial.query} | ${brand.name}`} description={editorial.description} image={isMobileScreen ? seo.shareImage : editorial.image} imageAlt={isMobileScreen ? seo.shareImageAlt : editorial.imageAlt} breadcrumbs={crumbs} faq={preguntas}>
   <Header />
   <main id="contenido" tabindex="-1">
-    <section class="bg-primary text-primary-foreground" aria-labelledby="sector-title">
+    <section class="bg-linear-to-br from-[#102e25] to-primary text-primary-foreground" aria-labelledby="sector-title">
       <div class="site-container grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-2">
         <div>
           <nav aria-label="Ruta de navegación" class="mb-4 flex flex-wrap items-center gap-2 text-sm text-white/85">
@@ -58,7 +58,7 @@ const preguntas = faq_sector?.length ? faq_sector : [
             <span aria-hidden="true">/</span>
             <span aria-current="page">{titulo}</span>
           </nav>
-          <h1 class="text-4xl font-black tracking-tight text-balance sm:text-5xl" id="sector-title">{editorial.query}</h1>
+          <h1 class="text-4xl font-semibold tracking-[-.045em] text-balance sm:text-5xl" id="sector-title">{editorial.query}</h1>
           <p class="mt-5 max-w-[42ch] text-lg leading-relaxed">{editorial.description}</p>
           <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
             <DemoLink />
@@ -72,11 +72,11 @@ const preguntas = faq_sector?.length ? faq_sector : [
     </section>
 
     <section class="site-container py-14 sm:py-18" aria-labelledby="sector-steps-title">
-      <h2 id="sector-steps-title" class="text-3xl font-black tracking-tight text-pretty text-primary sm:text-4xl">{caso_uso?.titulo ?? titulo}</h2>
+      <h2 id="sector-steps-title" class="text-3xl font-semibold tracking-[-.045em] text-pretty text-primary sm:text-4xl">{caso_uso?.titulo ?? titulo}</h2>
 
       {caso_uso && (
         <div class="mt-6 grid gap-4 sm:grid-cols-2">
-          <article class="overflow-hidden rounded-2xl bg-primary text-primary-foreground">
+          <article class="overflow-hidden rounded-2xl bg-linear-to-br from-[#102e25] to-primary text-primary-foreground">
             {contextPhoto && <ZoomableImage {...contextPhoto} class="w-full" imageClass="aspect-[2/1] w-full object-cover" />}
             <p class="max-w-[54ch] p-6 leading-relaxed text-white/95">{caso_uso.descripcion}</p>
           </article>
@@ -115,7 +115,7 @@ const preguntas = faq_sector?.length ? faq_sector : [
     <section class="border-t border-primary/10 bg-primary-light" id="preguntas" aria-labelledby="preguntas-sector-title">
       <div class="site-container grid gap-8 py-14 sm:py-18 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <header>
-          <h2 class="text-3xl font-black tracking-tight text-balance sm:text-4xl" id="preguntas-sector-title">Preguntas frecuentes</h2>
+          <h2 class="text-3xl font-semibold tracking-[-.045em] text-balance sm:text-4xl" id="preguntas-sector-title">Preguntas frecuentes</h2>
           <a href="https://doscientos.es/contact" class="mt-4 inline-flex min-h-11 items-center rounded-full font-bold text-primary underline underline-offset-4">Contacta con nosotros</a>
         </header>
         <div class="grid gap-3">

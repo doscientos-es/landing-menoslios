@@ -1,35 +1,96 @@
 ---
-import { ArrowDown } from '@lucide/astro';
+import { Play, CalendarDays, Zap, Wind, Droplets, Hammer, Wrench, HardHat, Sparkles } from '@lucide/astro';
+import { getCollection } from 'astro:content';
 import ZoomableImage from '../ui/ZoomableImage.astro';
 import SignupLink from '../ui/SignupLink.astro';
 import { brand } from '../../config/brand';
 import { captures } from '../../config/product-media';
+import { demo } from '../../config/demo';
+
+const icons: Record<string, typeof Zap> = {
+  electricidad: Zap, climatizacion: Wind, fontaneria: Droplets, reformas: Hammer,
+  mantenimiento: Wrench, instalaciones: HardHat, limpieza: Sparkles,
+};
+const sectors = (await getCollection('sectores')).sort((a, b) => a.data.orden - b.data.orden);
 ---
 <section class="hero" aria-labelledby="hero-title">
+  <svg class="lines" viewBox="0 0 920 660" fill="none" aria-hidden="true" preserveAspectRatio="none">
+    {Array.from({ length: 28 }, (_, i) => (
+      <path d={`M${i * 13} 690 C${470 + i * 7} 340, ${120 + i * 24} 120, ${670 + i * 20} -30`} />
+    ))}
+  </svg>
   <div class="site-container hero-layout">
     <div>
+      <p class="kicker">{brand.promise}</p>
       <h1 id="hero-title">{brand.category}</h1>
-      <p class="hero-copy">Organiza visitas y partes con fotos. Ten claro lo pendiente de facturar y cobrar.</p>
-      <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mt-8">
+      <p class="hero-copy">Asigna las visitas, recibe los partes con fotos desde el móvil y revisa qué trabajos quedan por facturar y cobrar.</p>
+      <div class="actions">
         <SignupLink />
-        <a href="#demo-producto" class="hero-link">
-          Probar un trabajo de ejemplo <ArrowDown size={16} aria-hidden="true" />
-        </a>
+        <a href="#demo-producto" class="try"><Play size={16} aria-hidden="true" />Probar sin cuenta</a>
       </div>
+      <a href={demo.url} class="demo"><CalendarDays size={17} aria-hidden="true" />Apuntarme a la demo semanal</a>
     </div>
-    <figure class="hero-figure">
-      <ZoomableImage {...captures.agenda} eager class="hero-image" />
+    <figure>
+      <div class="screen"><ZoomableImage {...captures.agenda} eager badge={false} /></div>
+      <div class="phone"><ZoomableImage {...captures.jornada} badge={false} /></div>
     </figure>
   </div>
 </section>
+<nav aria-label="Software por sector">
+  <div class="site-container trades">
+    {sectors.map(({ id, data }) => {
+      const Icon = icons[id] ?? Wrench;
+      return <a href={`/sectores/${id}`}><Icon size={21} aria-hidden="true" />{data.titulo}</a>;
+    })}
+  </div>
+</nav>
 <style>
-  .hero { background: #edf2e9; color: #1d3124; }
-  .hero-layout { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2.75rem, 6vw, 6.75rem); }
-  .hero-layout > * { min-width: 0; }
-  h1 { max-width: 20ch; text-wrap: balance; font-size: clamp(2.55rem, 5.15vw, 4.55rem); font-weight: 550; line-height: 1.035; letter-spacing: -.067em; }
-  .hero-copy { max-width: 40ch; margin-top: 1.2rem; font-size: clamp(1rem, 1.6vw, 1.18rem); line-height: 1.62; color: #435448; }
-  .hero-link { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; text-underline-offset: .28em; text-decoration: underline; }
-  .hero-image { width: 100%; }
-  .hero-figure :global(img) { display: block; width: 100%; height: auto; border-radius: .65rem; box-shadow: 0 16px 28px -18px #263a29a6; }
-  @media (min-width: 55rem) { .hero-layout { grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); } }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    color: white;
+    background: radial-gradient(ellipse at 86% 60%, #38694d, transparent 53%), #102e25;
+  }
+  .lines { position: absolute; z-index: -1; right: 0; height: 100%; width: 65%; stroke: var(--accent); opacity: .16; }
+  .hero-layout { display: grid; align-items: center; gap: 6%; padding-block: clamp(4rem, 6.5vw, 6.25rem); grid-template-columns: 45% 49%; }
+  .kicker { display: flex; align-items: center; gap: .75rem; color: var(--accent); font-size: .79rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 690; }
+  .kicker::before { content: ''; width: 2rem; height: 2px; background: currentColor; }
+  h1 { margin-top: 1.25rem; font-size: clamp(2.5rem, 4.15vw, 3.42rem); line-height: 1.035; letter-spacing: -.061em; font-weight: 620; text-wrap: balance; }
+  .hero-copy { margin-block: 1.35rem 1.8rem; color: #d7e6dc; max-width: 42ch; font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.55; }
+  .actions, .try, .demo { display: flex; align-items: center; gap: .65rem; }
+  .actions { flex-wrap: wrap; }
+  .try { border: 1px solid #ffffff70; border-radius: 2rem; padding: 0 1.1rem; min-height: 3rem; justify-content: center; font-size: .9rem; font-weight: 560; }
+  .try:hover { background: #ffffff19; }
+  .demo { width: fit-content; min-height: 44px; margin-top: .55rem; font-size: .88rem; color: #dae8df; text-decoration: underline; text-underline-offset: .24em; }
+  .demo:hover { color: var(--accent); }
+  figure { position: relative; margin: 0 0 7% 0; }
+  .screen, .phone { background: white; border-radius: 1rem; box-shadow: 0 24px 50px -14px #02191080; }
+  .screen { outline: 7px solid #ffffff24; }
+  .phone { position: absolute; width: 29%; bottom: -12%; right: -4%; border: 5px solid #10211b; border-radius: 1.5rem; box-shadow: 0 0 0 1px #91a299, 0 16px 35px #06190c55; }
+  figure :global(button), figure :global(img) { border-radius: inherit; width: 100%; height: auto; }
+  .trades { display: flex; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; padding-block: 1.2rem; }
+  nav { background: var(--primary-light); }
+  .trades a { display: flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .91rem; font-weight: 580; color: var(--primary); }
+  .trades a:hover { text-decoration: underline; text-underline-offset: .25rem; }
+  @media (max-width: 66rem) {
+    .trades { justify-content: center; }
+    .trades a { flex-basis: 21%; justify-content: center; }
+  }
+  @media (max-width: 58rem) {
+    .hero-layout { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 3rem; max-width: 40rem; }
+    h1 { font-size: clamp(1.94rem, 9.5vw, 3.65rem); }
+    .lines { width: 110%; height: 58%; bottom: -5%; }
+    figure { margin-inline: 1% 4%; }
+    .phone { border-width: 3px; border-radius: 1rem; }
+  }
+  @media (max-width: 30rem) {
+    .kicker { font-size: .7rem; letter-spacing: .1em; }
+    .trades a { justify-content: start; }
+    .actions :global(a) { width: 100%; }
+    .demo { margin-inline: auto; }
+    .trades { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: .35rem; }
+    .trades a { font-size: .8rem; gap: .35rem; }
+    .trades :global(svg) { width: 1rem; }
+  }
 </style>

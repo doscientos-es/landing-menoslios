@@ -18,17 +18,29 @@ import { homeFaq } from '../config/faq';
 
 <Base faq={homeFaq}>
 	<Header />
-	<main id="contenido" tabindex="-1">
+	<main class="landing" id="contenido" tabindex="-1">
 		<Hero />
 		<RecorridoInteractivo />
-		<Precios />
-		<ProductoEnPantalla />
 		<ComoFunciona />
-		<Asistente />
-		<EjemplosDeJornada />
+		<Precios />
 		<Sectores />
+		<ProductoEnPantalla />
+		<EjemplosDeJornada />
+		<Asistente />
 		<PreguntasFrecuentes />
 		<Alta />
 	</main>
 	<Footer />
 </Base>
+
+<style>
+  .landing :global(h2) {
+    font-weight: 630;
+    letter-spacing: -.047em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .landing :global(#alta) { margin-bottom: clamp(3rem, 6vw, 6rem); }
+  .landing :global(#preguntas details[open]) { background: var(--primary-light); }
+  .landing :global(#preguntas summary span) { font-weight: 580; }
+</style>
