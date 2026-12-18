@@ -2,7 +2,7 @@ export const demoCases = [
   {
     id: 'instalaciones', name: 'Instalaciones', customer: 'Oficinas Brisa',
     title: 'Montaje de luminarias en una oficina', location: 'Planta 2',
-    context: 'La oficina renueva las luces de una sala y necesita que el montaje quede registrado.',
+    context: 'Oficinas Brisa ha pedido presupuesto para cambiar las luces. Cuando lo acepte, elige quién irá y a qué hora.',
     question: '¿Comprobaréis las luminarias después del montaje?',
     clarification: 'Sí. La propuesta incluye montaje y una comprobación de encendido antes de acabar.',
     price: 78000, firstPayment: 30000, quoteNumber: 'PRE-043', invoiceNumber: 'FAC-043',
@@ -13,7 +13,7 @@ export const demoCases = [
   {
     id: 'mantenimiento', name: 'Mantenimiento', customer: 'Taller Roble',
     title: 'Revisión del equipo de climatización', location: 'Zona de taller',
-    context: 'El taller quiere revisar un equipo que ha perdido rendimiento sin parar su actividad.',
+    context: 'En Taller Roble el aire apenas enfría. Programa una revisión sin interrumpir el trabajo del taller.',
     question: '¿La revisión incluye cambiar piezas?',
     clarification: 'La propuesta incluye diagnóstico y limpieza. Si hace falta una pieza, se presupuestará aparte.',
     price: 26000, firstPayment: 10000, quoteNumber: 'PRE-042', invoiceNumber: 'FAC-042',

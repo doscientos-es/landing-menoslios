@@ -20,20 +20,20 @@ const [first] = demoCases;
   <div class="site-container walkthrough py-12 sm:py-18">
     <header class="mb-6 max-w-[55ch]">
       <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl" id="demo-producto-title">Del presupuesto al cobro.</h2>
-      <p class="mt-5 leading-relaxed text-gray-700 sm:text-lg">Prueba los cuatro pasos con un trabajo de ejemplo.</p>
+      <p class="mt-5 leading-relaxed text-gray-700 sm:text-lg">Elige un trabajo y prueba los cuatro pasos sin crear una cuenta. Los datos son de ejemplo.</p>
     </header>
 
     <div data-recorrido class="demo-window" role="group" aria-labelledby="demo-window-title">
-      <div class="demo-window-bar" id="demo-window-title">Demo interactiva</div>
+      <div class="demo-window-bar" id="demo-window-title">Ejemplo interactivo</div>
       <div data-recorrido-interactive class="demo-window-body" hidden>
-        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 pb-2 sm:pb-4">
-          <label class="flex items-center gap-2 text-sm text-gray-700">
-            Ejemplo
-            <select data-demo-case class="min-h-11 cursor-pointer rounded-lg border border-primary/25 bg-white px-2 text-sm font-medium text-primary">
-              {demoCases.map((item) => <option value={item.id}>{item.name}</option>)}
-            </select>
-          </label>
-          <p data-demo-value="title" class="text-sm text-gray-600">{first.title}</p>
+        <div role="group" aria-label="Elige tu actividad" class="flex flex-wrap gap-1">
+          {demoCases.map((item, index) => (
+            <button type="button" class="case-choice" data-demo-case={item.id} aria-pressed={index === 0}>{item.name}</button>
+          ))}
+        </div>
+        <div class="my-4" aria-live="polite">
+          <p data-demo-value="title" class="font-semibold">{first.title}</p>
+          <p data-demo-value="context" class="mt-1 text-sm leading-relaxed text-gray-700">{first.context}</p>
         </div>
 
         <div class="demo-steps grid grid-cols-2 gap-x-2 gap-y-1 border-b border-primary/15 sm:grid-cols-4" role="tablist" aria-label="Pasos del trabajo">
@@ -151,6 +151,10 @@ const [first] = demoCases;
                     </div>
                     <p data-demo-if="unpaid" class="text-sm text-gray-700">Registra solo lo que ya has recibido.</p>
                     <p data-demo-if="paid" tabindex="-1" hidden class="demo-heading text-sm font-medium text-primary">Trabajo completado. No queda nada por cobrar.</p>
+                    <div data-demo-if="paid" hidden class="space-y-3">
+                      <p>¿Quieres ver cómo hacerlo con tu equipo? En la demo grupal puedes plantear tu caso.</p>
+                      <DemoLink />
+                    </div>
                   </div>
                 </>
               )}
@@ -189,13 +193,19 @@ const [first] = demoCases;
     </div>
 
     <div class="follow flex flex-wrap items-center gap-3">
-      <SignupLink variant="primary" />
-      <DemoLink variant="outline" />
+      <DemoLink variant="primary" />
+      <SignupLink />
     </div>
   </div>
 </section>
 
 <style>
+  .case-choice { min-height:44px; padding:.45rem .7rem; font-size:.875rem; font-weight:580; border-radius:.45rem; cursor:pointer; }
+  @media(max-width: 30rem) {
+    .case-choice { padding-inline: .35rem; font-size: .8125rem; }
+  }
+  .case-choice:hover { background:var(--primary-light); }
+  .case-choice[aria-pressed=true] { background:var(--primary); color:white; }
   .follow { margin-top: 1.8rem; }
   @media (min-width: 68rem) {
     .walkthrough { display:grid; grid-template-columns: 35% minmax(0,1fr); grid-template-rows: auto 1fr; column-gap: 5%; }

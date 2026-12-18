@@ -26,11 +26,11 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-demo-tab]')];
   const panels = [...root.querySelectorAll<HTMLElement>('[data-recorrido-panel]')];
   const checks = [...root.querySelectorAll<HTMLInputElement>('[data-recorrido-comprobacion]')];
-  const casePicker = root.querySelector<HTMLSelectElement>('[data-demo-case]');
+  const caseButtons = root.querySelectorAll<HTMLButtonElement>('[data-demo-case]');
   const prerequisites = [...root.querySelectorAll<HTMLButtonElement>('[data-demo-prerequisite]')];
   const person = root.querySelector<HTMLSelectElement>('[data-demo-select="person"]');
   const slot = root.querySelector<HTMLSelectElement>('[data-demo-select="slot"]');
-  if (!interactive || !fallback || !announcement || !person || !slot || !casePicker ||
+  if (!interactive || !fallback || !announcement || !person || !slot || !caseButtons.length ||
       tabs.length !== ids.length || panels.length !== ids.length || checks.length !== 2) continue;
 
   const bind = new Map<string, HTMLElement[]>();
@@ -65,7 +65,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
       remaining === 0 ? 'Cobrada' : state.paid > 0 ? 'Cobro parcial' : 'Pendiente de cobro';
 
     const values: Record<string, string> = {
-      title: variation.title, customer: variation.customer,
+      title: variation.title, context: variation.context, customer: variation.customer,
       question: variation.question, clarification: variation.clarification, location: variation.location,
       quoteNumber: 'Presupuesto · ' + variation.quoteNumber,
       invoiceNumber: state.invoice ? 'Factura · ' + variation.invoiceNumber : 'Factura',
@@ -91,7 +91,9 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
       for (const element of elements) element.textContent = values[key] ?? '';
     }
     for (const element of visibility) element.hidden = !visible[element.dataset.demoIf ?? ''];
-    if (casePicker) casePicker.value = variation.id;
+    for (const button of caseButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.demoCase === variation.id));
+    }
     const prerequisite = !accepted ? 0 : !assigned ? 1 : 2;
     for (const button of prerequisites) {
       button.dataset.demoGo = String(prerequisite);
@@ -228,16 +230,17 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-recorrido]')) {
     if (restore) nextFocus?.focus();
   });
 
-  interactive.addEventListener('change', (event) => {
-    if (event.target instanceof HTMLSelectElement && event.target === casePicker) {
-      const selected = event.target.value;
-      const next = demoCases.find(({ id }) => id === selected);
+  for (const button of caseButtons) {
+    button.addEventListener('click', () => {
+      const next = demoCases.find(({ id }) => id === button.dataset.demoCase);
       if (next && next !== variation) {
         reset(next);
         say('Ejemplo de ' + next.name.toLowerCase() + ' listo.');
       }
-      return;
-    }
+    });
+  }
+
+  interactive.addEventListener('change', (event) => {
     if (!(event.target instanceof HTMLInputElement)) return;
     if (event.target.dataset.recorridoComprobacion === undefined || !state.assignment || state.closed) return;
     const index = Number(event.target.dataset.recorridoComprobacion);
