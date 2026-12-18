@@ -7,8 +7,8 @@ import Base from '../layouts/Base.astro'
 const title = 'Menos Líos MCP para ChatGPT'
 const description = 'Conecta Menos Líos con ChatGPT para consultar clientes, agenda, trabajos, presupuestos y catálogo, y preparar borradores temporales para revisar en la aplicación.'
 const features = [
-  { icon: Users, title: 'Clientes', text: 'Busca clientes por nombre. Con permisos de escritura puedes crear y editar fichas.' },
-  { icon: CalendarDays, title: 'Agenda y trabajos', text: 'Consulta tu jornada, inicia visitas y añade notas a partes con permiso. En oficina puedes revisar trabajos y bloqueos de facturación.' },
+  { icon: Users, title: 'Clientes', text: 'Busca clientes por nombre. Si tu conexión tiene habilitada y autorizada la edición, también puedes crear y editar fichas.' },
+  { icon: CalendarDays, title: 'Agenda y trabajos', text: 'Consulta tu jornada. Cuando estén habilitados, puedes revisar y confirmar el inicio de una visita o añadir una nota con permiso. En oficina puedes revisar trabajos y bloqueos de facturación.' },
   { icon: ClipboardList, title: 'Presupuestos y catálogo', text: 'Busca presupuestos y productos o servicios del catálogo. Los precios se muestran cuando constan y se pueden calcular de forma fiable.' },
   { icon: Warehouse, title: 'Existencias y propuestas', text: 'Consulta existencias si tu empresa tiene activo el módulo de Compras. Prepara un borrador temporal para revisar en Menos Líos.' },
 ]
@@ -46,7 +46,7 @@ const breadcrumbs = [
             <div class="space-y-3 pb-2">
               <p>Necesitas acceso a Lía y un espacio de ChatGPT que permita conectores personalizados. No hace falta contratar otro módulo de Menos Líos.</p>
               <ol class="list-decimal space-y-2 ps-5 text-sm leading-relaxed">
-                <li>En ChatGPT web, abre Plugins y busca MenosLíos. Si aún no aparece y tienes permiso, elige Añadir servidor MCP personalizado.</li>
+                <li>En ChatGPT web, abre la configuración de aplicaciones. Si tu espacio admite conexiones personalizadas y tienes permiso, añade un servidor MCP.</li>
                 <li>Si configuras el servidor manualmente, pon «Menos Líos» como nombre, pega <code class="break-all">https://mcp.menoslios.com/mcp</code> y elige OAuth.</li>
                 <li>Inicia sesión con tu cuenta de Menos Líos y autoriza la empresa que quieras consultar.</li>
               </ol>
@@ -75,10 +75,10 @@ const breadcrumbs = [
     <section aria-labelledby="privacy-title" class="site-container max-w-4xl py-16 sm:py-20">
       <h2 id="privacy-title" class="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Acceso y privacidad</h2>
       <ul class="mt-6 grid gap-4 pl-5 leading-relaxed text-gray-700 marker:text-primary">
-        <li>Conecta una cuenta autorizada de la empresa. Las consultas generales requieren los permisos correspondientes; el parte de visita solo está disponible para visitas asignadas a tu usuario.</li>
+        <li>Conecta una cuenta autorizada de la empresa. Las consultas generales requieren los permisos correspondientes; los técnicos solo pueden acceder a las visitas que les corresponden según sus asignaciones.</li>
         <li>Conectas la cuenta mediante OAuth y autorizas los permisos solicitados antes de usar la integración.</li>
-        <li>Las consultas no muestran datos de contacto. Los presupuestos existentes son de solo lectura.</li>
-        <li>Preparar un trabajo, presupuesto o parte crea una propuesta temporal para abrirla y revisarla en Menos Líos. No guarda ni envía documentos automáticamente.</li>
+        <li>La búsqueda de clientes no devuelve datos de contacto. Si la escritura está habilitada y autorizada, puedes crear o editar clientes y guardar o modificar presupuestos en borrador, pero no confirmar ni enviar el presupuesto.</li>
+        <li>Preparar una propuesta crea un borrador temporal para revisar en Menos Líos. Si la conexión lo permite, puedes confirmar explícitamente desde el chat el inicio de una visita o añadir una nota al parte. El conector no cierra visitas ni envía documentos.</li>
         <li>La información disponible depende de los módulos y permisos habilitados para tu empresa. La función de existencias requiere el módulo de Compras.</li>
       </ul>
       <p class="mt-7 leading-relaxed text-gray-700">
