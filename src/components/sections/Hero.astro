@@ -1,96 +1,141 @@
 ---
-import { Play, CalendarDays, Zap, Wind, Droplets, Hammer, Wrench, HardHat, Sparkles } from '@lucide/astro';
-import { getCollection } from 'astro:content';
-import ZoomableImage from '../ui/ZoomableImage.astro';
-import SignupLink from '../ui/SignupLink.astro';
+import { ArrowDown, ArrowRight, RotateCcw } from '@lucide/astro';
 import { brand } from '../../config/brand';
-import { captures } from '../../config/product-media';
 import { demo } from '../../config/demo';
+import { getCollection } from 'astro:content';
 
-const icons: Record<string, typeof Zap> = {
-  electricidad: Zap, climatizacion: Wind, fontaneria: Droplets, reformas: Hammer,
-  mantenimiento: Wrench, instalaciones: HardHat, limpieza: Sparkles,
-};
-const sectors = (await getCollection('sectores')).sort((a, b) => a.data.orden - b.data.orden);
+const sectors = (await getCollection('sectores')).sort((a,b) => a.data.orden - b.data.orden);
+const steps = [
+  { title: 'Parte de trabajo', ref: 'PT–028', state: 'Sin facturar', action: 'Preparar factura', amount: 'Importe' },
+  { title: 'Factura', ref: 'F–028', state: 'Pendiente de cobro', action: 'Registrar cobro', amount: 'Por cobrar' },
+  { title: 'Factura', ref: 'F–028', state: 'Cobrada', action: 'Volver al inicio', amount: 'Cobrado' },
+];
 ---
-<section class="hero" aria-labelledby="hero-title">
-  <svg class="lines" viewBox="0 0 920 660" fill="none" aria-hidden="true" preserveAspectRatio="none">
-    {Array.from({ length: 28 }, (_, i) => (
-      <path d={`M${i * 13} 690 C${470 + i * 7} 340, ${120 + i * 24} 120, ${670 + i * 20} -30`} />
-    ))}
-  </svg>
-  <div class="site-container hero-layout">
-    <div>
-      <p class="kicker">{brand.promise}</p>
-      <h1 id="hero-title">{brand.category}</h1>
-      <p class="hero-copy">Asigna las visitas, recibe los partes con fotos desde el móvil y revisa qué trabajos quedan por facturar y cobrar.</p>
+<section class="desk" aria-labelledby="hero-title">
+  <div class="site-container spread">
+    <div class="pitch">
+      <h1 id="hero-title">¿Lo de ayer<br /> ya está<br /> <span>facturado?
+        <svg aria-hidden="true" viewBox="0 0 425 26" fill="none">
+          <path d="M5 22Q146 -2 415 10 Q337 6 248 18" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span></h1>
+      <p>Con Menos Líos, tu equipo cierra el parte desde el móvil. En la oficina ves qué trabajos quedan por facturar y qué clientes aún te deben dinero.</p>
       <div class="actions">
-        <SignupLink />
-        <a href="#demo-producto" class="try"><Play size={16} aria-hidden="true" />Probar sin cuenta</a>
+        <a href="#demo-producto">Probar sin cuenta <ArrowDown size={18} aria-hidden="true" /></a>
+        <a href={demo.url}>Apuntarme a la demo</a>
       </div>
-      <a href={demo.url} class="demo"><CalendarDays size={17} aria-hidden="true" />Apuntarme a la demo semanal</a>
     </div>
-    <figure>
-      <div class="screen"><ZoomableImage {...captures.agenda} eager badge={false} /></div>
-      <div class="phone"><ZoomableImage {...captures.jornada} badge={false} /></div>
-    </figure>
+    <div class="scene" role="group" aria-label="Ejemplo interactivo de facturación" data-job>
+      <div class="file" aria-hidden="true"></div>
+      <div class="paper">
+        <div class="head"><strong>{brand.name}</strong></div>
+        <div aria-live="polite" aria-atomic="true">
+          {steps.map((s, i) => (
+            <div class="sheet" data-sheet hidden={i !== 0}>
+              <div class="reference">EJEMPLO · {s.ref}</div>
+              <p class="title">{s.title}</p>
+              <div class="job"><strong>Instalación de aire acondicionado</strong><br />C. del Mar, 14 · Mataró</div>
+              <div class="total">{s.amount} <strong>780,00 €</strong></div>
+              <div class="status">
+                <span class:list={['stamp', { paid: i === 2 }]}>{s.state}</span>
+                <svg viewBox="0 0 119 58" fill="none" stroke="#304fa3" stroke-width="2" aria-hidden="true">
+                  <path d="M2 42C21 31 58 -12 32 6C17 16 7 59 19 52S57 5 47 16S24 54 34 47Q51 26 45 42Q62 24 54 39Q68 29 66 35L107 21M10 55L115 29"/>
+                </svg>
+              </div>
+            </div>
+          ))}
+        </div>
+        <button type="button" data-advance hidden>
+          {steps.map((s,i) => (
+            <span hidden={i !== 0}>{s.action}
+              {i === 2 ? <RotateCcw size={16} aria-hidden="true" /> : <ArrowRight size={17} aria-hidden="true" />}
+            </span>
+          ))}
+        </button>
+        <noscript><a href="#demo-producto">Probar un ejemplo</a></noscript>
+      </div>
+      <figure aria-hidden="true">
+        <img src="/sectores/instalacion.avif" width="1200" height="630" fetchpriority="high" alt="" />
+      </figure>
+    </div>
+  </div>
+  <div class="site-container">
+    <nav aria-label="Software por sector">
+      <p>{brand.category}</p>
+      <div>{sectors.map(({id,data}) => <a href={`/sectores/${id}`}>{data.titulo}</a>)}</div>
+    </nav>
   </div>
 </section>
-<nav aria-label="Software por sector">
-  <div class="site-container trades">
-    {sectors.map(({ id, data }) => {
-      const Icon = icons[id] ?? Wrench;
-      return <a href={`/sectores/${id}`}><Icon size={21} aria-hidden="true" />{data.titulo}</a>;
-    })}
-  </div>
-</nav>
+<script>
+  const job = document.querySelector('[data-job]');
+  const advance = job?.querySelector<HTMLButtonElement>('[data-advance]');
+  if (job && advance) {
+    const sheets = job.querySelectorAll<HTMLElement>('[data-sheet]');
+    const labels = advance.querySelectorAll('span');
+    let step = 0;
+    advance.hidden = false;
+    advance.addEventListener('click', () => {
+      sheets[step].hidden = labels[step].hidden = true;
+      step = (step + 1) % sheets.length;
+      sheets[step].hidden = labels[step].hidden = false;
+    });
+  }
+</script>
 <style>
-  .hero {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    color: white;
-    background: radial-gradient(ellipse at 86% 60%, #38694d, transparent 53%), #102e25;
+  .desk { overflow: clip; }
+  .spread { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: clamp(4rem,5.7vw,6.5rem); }
+  h1 { font-size: clamp(4rem,7vw,6.45rem); font-weight: 690; line-height: 1.015; letter-spacing: -.071em; color: #17241d; }
+  h1 span { position: relative; }
+  h1 svg { position: absolute; width: 102%; bottom: -.09em; left: 0; color: #399660; }
+  .pitch p { max-width: 39ch; color: #3e4841; line-height: 1.48; margin: 2.65rem 0 1.65rem; font-size: clamp(1.05rem,1.45vw,1.24rem); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.5rem; }
+  .actions a { display: inline-flex; gap: 1rem; align-items: center; justify-content: center; min-height: 50px; font-size: .96rem; font-weight: 600; }
+  .actions a:first-child { padding: .8rem 1.25rem; color: white; background: var(--primary); border-radius: .55rem; }
+  .actions a:first-child:hover { background: #245c43; }
+  .actions a + a { text-decoration: underline; text-underline-offset: .3em; }
+  .scene { position: relative; isolation: isolate; width: 100%; max-width: 35rem; aspect-ratio: 1.1; justify-self: center; container-type: inline-size; }
+  .file { position: absolute; inset: 9% 9% 2% 12%; transform: rotate(-8deg); background: #29573e; border-radius: 2cqw; box-shadow: inset 0 1px 2px #ffffff69, 0 15px 24px -16px #222a18a6; }
+  .file::before { content:''; position: absolute; bottom: 99%; height: 7%; width: 44%; border-radius: 1.8cqw 2cqw 0 0; background: #29573e; clip-path: polygon(0 0,88% 0,100% 100%,0 100%); }
+  .paper { position: absolute; width: 71%; top: 5%; left: 16%; background: #fffefa; padding: 5cqw; transform: rotate(3deg); box-shadow: 0 1px 3px #35372a25, 0 14px 30px #18231830; color: #242d26; }
+  .paper::after { content:''; position: absolute; inset: 100% 0 auto; height: 1.35cqw; background: linear-gradient(135deg,#fffefa 50%,transparent 51%) 0 0/2.5cqw 100%,linear-gradient(225deg,#fffefa 50%,transparent 51%) 0 0/2.5cqw 100%; margin-top: -1px; }
+  .head, .total, .status { display:flex; align-items:center; justify-content:space-between; }
+  .head, .reference, .total { font: 500 2.35cqw ui-monospace, monospace; }
+  .head { padding-bottom: 2cqw; border-bottom: 2px solid; }
+  .head strong { font: 740 3.5cqw Onest,sans-serif; letter-spacing: -.055em; }
+  .reference { margin-top: 3cqw; }
+  .title { font-size: 4.8cqw; font-weight: 660; letter-spacing: -.055em; }
+  .job { font-size: 2.85cqw; line-height: 1.55; padding: 3cqw 0; }
+  .total { padding: 2cqw 0; border-block: 1px dashed #989a8e; }
+  .total strong { font-size: 3.8cqw; }
+  .status { height: 14cqw; }
+  .status svg { width: 18cqw; }
+  .stamp { font: 700 2.55cqw ui-monospace, monospace; color: #ad4529; border: .4cqw solid; padding: .5cqw 1cqw; transform: rotate(-5deg); text-transform: uppercase; }
+  .paid { color: #186c46; }
+  button { width: 100%; cursor: pointer; background: var(--accent); color: #15291e; border-radius: .9cqw; font-size: max(.8rem,2.85cqw); font-weight: 630; }
+  button span:not([hidden]) { display:flex; align-items:center; justify-content:center; gap: 1.8cqw; min-height: max(44px,8.5cqw); }
+  button:hover { background: #aff166; }
+  figure { position:absolute; width: 34%; right: 0; top: -1%; padding: 1.3cqw 1.3cqw 3.5cqw; transform: rotate(11deg); background:white; box-shadow: 0 2px 6px #32302122, 0 10px 24px #32302124; pointer-events: none; }
+  figure::before { position:absolute; content:''; width: 54%; height: 15%; top:-6%; left:24%; transform:rotate(-5deg); background: #e0d4abc7; }
+  figure img { width: 100%; aspect-ratio: 1.28; object-fit: cover; object-position: 34% center; }
+  nav { border-top: 1px solid #bec5b9; padding: 1.65rem 0; display: flex; align-items: center; gap: 1.5rem; justify-content: space-between; font-size: .92rem; }
+  nav p { max-width: 23ch; font-weight: 670; line-height: 1.3; }
+  nav div { display:flex; flex-wrap:wrap; flex:1; justify-content: space-between; gap: .3rem .9rem; }
+  nav a { padding-block: .7rem; }
+  nav a:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion:no-preference) {
+    .sheet:not([hidden]) .stamp { animation: stamp .32s ease-out both; }
+    @keyframes stamp { from { opacity:0; transform:scale(1.35) rotate(-12deg); } }
   }
-  .lines { position: absolute; z-index: -1; right: 0; height: 100%; width: 65%; stroke: var(--accent); opacity: .16; }
-  .hero-layout { display: grid; align-items: center; gap: 6%; padding-block: clamp(4rem, 6.5vw, 6.25rem); grid-template-columns: 45% 49%; }
-  .kicker { display: flex; align-items: center; gap: .75rem; color: var(--accent); font-size: .79rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 690; }
-  .kicker::before { content: ''; width: 2rem; height: 2px; background: currentColor; }
-  h1 { margin-top: 1.25rem; font-size: clamp(2.5rem, 4.15vw, 3.42rem); line-height: 1.035; letter-spacing: -.061em; font-weight: 620; text-wrap: balance; }
-  .hero-copy { margin-block: 1.35rem 1.8rem; color: #d7e6dc; max-width: 42ch; font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.55; }
-  .actions, .try, .demo { display: flex; align-items: center; gap: .65rem; }
-  .actions { flex-wrap: wrap; }
-  .try { border: 1px solid #ffffff70; border-radius: 2rem; padding: 0 1.1rem; min-height: 3rem; justify-content: center; font-size: .9rem; font-weight: 560; }
-  .try:hover { background: #ffffff19; }
-  .demo { width: fit-content; min-height: 44px; margin-top: .55rem; font-size: .88rem; color: #dae8df; text-decoration: underline; text-underline-offset: .24em; }
-  .demo:hover { color: var(--accent); }
-  figure { position: relative; margin: 0 0 7% 0; }
-  .screen, .phone { background: white; border-radius: 1rem; box-shadow: 0 24px 50px -14px #02191080; }
-  .screen { outline: 7px solid #ffffff24; }
-  .phone { position: absolute; width: 29%; bottom: -12%; right: -4%; border: 5px solid #10211b; border-radius: 1.5rem; box-shadow: 0 0 0 1px #91a299, 0 16px 35px #06190c55; }
-  figure :global(button), figure :global(img) { border-radius: inherit; width: 100%; height: auto; }
-  .trades { display: flex; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; padding-block: 1.2rem; }
-  nav { background: var(--primary-light); }
-  .trades a { display: flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .91rem; font-weight: 580; color: var(--primary); }
-  .trades a:hover { text-decoration: underline; text-underline-offset: .25rem; }
-  @media (max-width: 66rem) {
-    .trades { justify-content: center; }
-    .trades a { flex-basis: 21%; justify-content: center; }
+  @media(max-width: 68rem) { nav { display:block; } nav p { max-width:none; } }
+  @media(max-width: 54rem) {
+    .spread { grid-template-columns: 100%; padding-block: 3rem 2rem; gap: 3.75rem; max-width: 37rem; }
+    h1 { font-size: min(16vw,5.75rem); }
+    .pitch p { margin-block: 2rem 1.1rem; }
+    .actions { column-gap: 1rem; }
+    .actions a { font-size: .88rem; gap:.45rem; }
+    .actions a:first-child { padding-inline: .85rem; }
+    nav div { justify-content: start; gap: 0 1rem; }
+    .scene { margin-bottom: 1rem; }
   }
-  @media (max-width: 58rem) {
-    .hero-layout { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 3rem; max-width: 40rem; }
-    h1 { font-size: clamp(1.94rem, 9.5vw, 3.65rem); }
-    .lines { width: 110%; height: 58%; bottom: -5%; }
-    figure { margin-inline: 1% 4%; }
-    .phone { border-width: 3px; border-radius: 1rem; }
-  }
-  @media (max-width: 30rem) {
-    .kicker { font-size: .7rem; letter-spacing: .1em; }
-    .trades a { justify-content: start; }
-    .actions :global(a) { width: 100%; }
-    .demo { margin-inline: auto; }
-    .trades { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: .35rem; }
-    .trades a { font-size: .8rem; gap: .35rem; }
-    .trades :global(svg) { width: 1rem; }
-  }
+  @media(max-width: 23rem) { .actions a { width:100%; } }
 </style>

@@ -90,7 +90,10 @@ test('las páginas publican entidades JSON-LD coherentes y preguntas visibles', 
   assert.equal(faq?.mainEntity.length, 7)
   assert.ok(home.includes(faq.mainEntity[0].name))
   assert.ok(home.includes(faq.mainEntity[0].acceptedAnswer.text))
-  assert.match(home, /<h1[^>]*>Software de gestión para empresas de servicios<\/h1>/)
+  const heading = home.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1].replace(/<[^>]*>/g, '').trim()
+  assert.equal(heading, '¿Lo de ayer ya está facturado?')
+  assert.match(home, /<title>Software de gestión para empresas de servicios \| Menos Líos<\/title>/)
+  assert.match(home, /<p[^>]*>Software de gestión para empresas de servicios<\/p>/)
 
   for (const sector of sectors) {
     const path = `/sectores/${sector}`

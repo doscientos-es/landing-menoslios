@@ -35,12 +35,12 @@ import { homeFaq } from '../config/faq';
 
 <style>
   .landing :global(h2) {
-    font-weight: 630;
-    letter-spacing: -.047em;
+    font-weight: 675;
+    letter-spacing: -.058em;
     line-height: 1.08;
     text-wrap: balance;
   }
   .landing :global(#alta) { margin-bottom: clamp(3rem, 6vw, 6rem); }
-  .landing :global(#preguntas details[open]) { background: var(--primary-light); }
+  .landing :global(#preguntas details) { background: transparent; padding-inline: 0; border: 0; border-bottom: 1px solid #bec5b9; border-radius: 0; }
   .landing :global(#preguntas summary span) { font-weight: 580; }
 </style>

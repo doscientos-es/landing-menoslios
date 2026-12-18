@@ -10,20 +10,20 @@ const stages = [
   { id: 'parte', label: 'Parte de trabajo', action: 'Deja constancia del trabajo' },
   { id: 'factura', label: 'Factura y cobro', action: 'Registra un cobro recibido' },
 ] as const;
-const primary = 'min-h-11 max-w-full rounded-full bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/85 disabled:bg-primary-light disabled:text-primary/65';
+const primary = 'min-h-11 max-w-full rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/85 disabled:bg-primary-light disabled:text-primary/65';
 const secondary = 'min-h-11 max-w-full rounded px-1 py-2 text-sm font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary disabled:opacity-65';
 const nextCopy = ['Ir a la agenda', 'Abrir el parte', 'Ir a factura y cobro'];
 const [first] = demoCases;
 ---
 
 <section id="demo-producto" class="border-y border-primary/10 bg-white" aria-labelledby="demo-producto-title">
-  <div class="site-container py-12 sm:py-20">
-    <header class="mx-auto mb-6 max-w-[65ch] text-center sm:mb-9">
-      <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl" id="demo-producto-title">Del presupuesto al cobro.</h2>
-      <p class="mt-2 leading-relaxed text-gray-700">Elige un ejemplo de limpieza, mantenimiento o instalaciones y completa los cuatro pasos sin registrarte.</p>
+  <div class="site-container walkthrough py-14 sm:py-24">
+    <header class="mb-6 max-w-[55ch]">
+      <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl" id="demo-producto-title">Un cliente acepta el presupuesto. ¿Y ahora?</h2>
+      <p class="mt-5 leading-relaxed text-gray-700 sm:text-lg">Elige un trabajo, busca un hueco en la agenda y cierra el parte. Puedes probar hasta qué pasa si el cliente paga una parte.</p>
     </header>
 
-    <div data-recorrido class="demo-window mx-auto max-w-[55rem]" role="group" aria-labelledby="demo-window-title">
+    <div data-recorrido class="demo-window" role="group" aria-labelledby="demo-window-title">
       <div class="demo-window-bar" id="demo-window-title">Demo interactiva</div>
       <div data-recorrido-interactive class="demo-window-body" hidden>
         <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 pb-2 sm:pb-4">
@@ -188,7 +188,7 @@ const [first] = demoCases;
       </details>
     </div>
 
-    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+    <div class="follow flex flex-wrap items-center gap-3">
       <SignupLink variant="primary" />
       <DemoLink variant="outline" />
     </div>
@@ -196,9 +196,15 @@ const [first] = demoCases;
 </section>
 
 <style>
+  .follow { margin-top: 1.8rem; }
+  @media (min-width: 68rem) {
+    .walkthrough { display:grid; grid-template-columns: 35% minmax(0,1fr); grid-template-rows: auto 1fr; column-gap: 5%; }
+    .demo-window { grid-area: 1/2/3/3; align-self: start; }
+    .follow { align-self: start; margin-top: 0; }
+  }
   [data-recorrido-interactive][hidden], [data-recorrido-panel][hidden], [data-recorrido-fallback][hidden], [data-demo-if][hidden], [data-demo-action][hidden] { display: none !important; }
-  .demo-window { border: 1px solid #c8d7c3; border-radius: 1rem; box-shadow: 0 18px 48px -22px #143c2f40; background: #fff; color: var(--primary); }
-  .demo-window-bar { padding: 1rem clamp(.8rem, 3.5vw, 1.5rem); background: var(--primary); color: white; border-bottom: 1px solid #d6e3d3; border-radius: .8rem .8rem 0 0; font-weight: 650; font-size: .9rem; }
+  .demo-window { border: 1px solid #c8d7c3; border-radius: .4rem; box-shadow: 5px 5px 0 #e7eee6; background: #fff; color: var(--primary); }
+  .demo-window-bar { padding: 1rem clamp(.8rem, 3.5vw, 1.5rem); background: var(--primary); color: white; border-bottom: 1px solid #d6e3d3; border-radius: .4rem .4rem 0 0; font-weight: 650; font-size: .9rem; }
   .demo-window-body { padding: 1rem clamp(.8rem, 3.5vw, 1.5rem) 1rem; }
   .demo-window-reading { padding: 0 clamp(.8rem, 3.5vw, 1.5rem); }
   .demo-step { color: var(--color-gray-700); box-shadow: inset 0 -2px transparent; }
