@@ -24,9 +24,10 @@ import { company } from '../config/legal'
       Cuando una persona autorizada conecta Menos Líos con ChatGPT mediante OAuth, el servicio comprueba su identidad,
       empresa, rol y acceso a Lía. Trata las instrucciones que se envían al conector y los datos de Menos Líos que
       hacen falta para responder. Según los permisos de la persona y los módulos de la empresa, esto puede incluir nombres
-      de clientes, agenda, trabajos, presupuestos, catálogo y existencias. La integración no devuelve datos de contacto
-      de los clientes. Propietarios o administradores con acceso a Lía pueden usar las funciones generales; los técnicos
-      con acceso a Lía solo pueden preparar partes de visitas que tengan asignadas.
+      de clientes, datos de contacto que aportes al crear o editar fichas, proyectos, rentabilidad, trabajos,
+      presupuestos, catálogo, existencias y facturación pendiente. La búsqueda de clientes omite los datos de contacto.
+      La jornada puede mostrar direcciones, horarios, notas y partes de visitas. Los técnicos con acceso a Lía
+      solo pueden trabajar con las visitas asignadas a ellos o a su equipo.
     </p>
   </section>
 
@@ -36,11 +37,12 @@ import { company } from '../config/legal'
       Usamos estos datos para autorizar la conexión y prestar las consultas o propuestas que solicita la persona.
       Las propuestas de trabajo, presupuesto o parte se guardan temporalmente en el servicio de conexión para poder
       abrirlas en el editor. Solo la misma cuenta y empresa pueden acceder a ellas y caducan como máximo a los 15 minutos.
-      No se crea un trabajo o presupuesto de Menos Líos hasta que una persona confirma el paso correspondiente en la
-      aplicación. El conector no envía documentos.
+      Las propuestas de inicio de visita y anotación caducan a los cinco minutos. Con permisos específicos puedes
+      confirmar esos cambios en el chat, crear y editar clientes y guardar o modificar presupuestos en borrador.
+      El conector no envía documentos.
     </p>
     <p>
-      Los tokens de acceso de la integración tienen una duración limitada y no se emiten tokens de renovación. La
+      Los tokens de acceso duran hasta 15 minutos. El servicio conserva cifrada la credencial de renovación de una sesión independiente para mantener la conexión durante un máximo de 90 días. La
       información que ChatGPT conserva en una conversación se rige por los controles y políticas de OpenAI y por la
       configuración de la cuenta de ChatGPT. Revisa la
       <a href="https://openai.com/policies/privacy-policy/">política de privacidad de OpenAI</a>.
@@ -61,8 +63,7 @@ import { company } from '../config/legal'
   <section aria-labelledby="derechos">
     <h2 id="derechos">Gestionar la conexión y ejercer derechos</h2>
     <p>
-      Puedes desconectar el conector desde ChatGPT. La autorización inicial caduca como máximo a los 15 minutos y no
-      se renueva automáticamente; Menos Líos vuelve a comprobar el acceso a la empresa al realizar cada consulta.
+      Puedes desconectar el conector desde ChatGPT. También puedes retirar el acceso de tu cuenta desde Ajustes → Integraciones en Menos Líos. El servicio vuelve a comprobar el acceso a la empresa al realizar cada consulta.
       Desconectarlo impide nuevas consultas desde esa conexión, pero no borra los resultados que ya estuvieran en una
       conversación ni el historial que ChatGPT haya conservado. Los datos empresariales que ya se encuentran en Menos Líos
       siguen sujetos a las reglas de la cuenta de la empresa. Para ejercer derechos sobre los datos
