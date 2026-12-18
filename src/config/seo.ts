@@ -1,7 +1,7 @@
 export const seo = {
-  homeTitle: 'Software de gestión para empresas de servicios | Menos Líos',
+  homeTitle: 'Software para instalaciones y mantenimiento | Menos Líos',
   homeDescription:
-    'Gestiona presupuestos, visitas, partes de trabajo y facturas desde la oficina y el móvil. Prueba Menos Líos sin registro con un ejemplo de tu sector.',
+    'Asigna avisos a tus técnicos, recibe partes con fotos y materiales y controla facturas y cobros. Prueba un ejemplo de Menos Líos sin registrarte.',
   shareImage: '/producto/agenda.webp',
   shareImageAlt: 'Agenda de Menos Líos con visitas asignadas y por resolver, con datos de ejemplo.',
 } as const

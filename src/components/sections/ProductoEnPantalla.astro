@@ -6,9 +6,9 @@ import RecorridoGuiado from './RecorridoGuiado.astro';
 import EjemplosDeJornada from './EjemplosDeJornada.astro';
 
 const views = [
-  { icon: CalendarDays, name: 'Agenda', copy: 'Asigna la visita y el técnico la verá en su móvil.', screens: [captures.agenda, captures.jornada] },
-  { icon: FileText, name: 'Presupuestos', copy: 'Localiza las propuestas que siguen sin respuesta.', screens: [captures.presupuesto] },
-  { icon: ClipboardCheck, name: 'Partes', copy: 'Añade fotos, materiales e incidencias al terminar cada visita.', screens: [captures.semana, captures.parte] },
+  { icon: CalendarDays, name: 'Agenda', copy: 'Asigna una instalación o una revisión periódica. Cada técnico ve en el móvil dónde tiene que ir y a qué hora.', screens: [captures.agenda, captures.jornada] },
+  { icon: FileText, name: 'Presupuestos', copy: 'Antes de encargar el material, comprueba qué presupuestos están aceptados y cuáles siguen sin respuesta.', screens: [captures.presupuesto] },
+  { icon: ClipboardCheck, name: 'Partes', copy: 'El técnico deja las fotos, los materiales y las incidencias en el parte. La oficina puede consultarlo sin pedirlos por WhatsApp.', screens: [captures.semana, captures.parte] },
   { icon: Wallet, name: 'Cobros', copy: 'Comprueba qué facturas han vencido y cuánto falta por cobrar.', screens: [captures.cobros] },
 ];
 ---
@@ -16,7 +16,7 @@ const views = [
   <div class="site-container py-14 sm:py-20" id="en-pantalla">
     <div class="showcase">
       <div>
-        <h2 id="product-title">De la oficina al móvil.</h2>
+        <h2 id="product-title">La oficina y los técnicos, conectados.</h2>
         <div class="choices" role="group" aria-label="Elige una pantalla" hidden>
           {views.map(({icon: Icon, name}, i) => (
             <button type="button" aria-pressed={i===0} aria-controls="screens">

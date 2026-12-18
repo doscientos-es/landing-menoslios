@@ -6,23 +6,23 @@ import { getCollection } from 'astro:content';
 
 const sectors = (await getCollection('sectores')).sort((a,b) => a.data.orden - b.data.orden);
 const steps = [
-  { title: 'Parte de trabajo', ref: 'PT–028', state: 'Sin facturar', action: 'Preparar factura', amount: 'Importe' },
-  { title: 'Factura', ref: 'F–028', state: 'Pendiente de cobro', action: 'Registrar cobro', amount: 'Por cobrar' },
-  { title: 'Factura', ref: 'F–028', state: 'Cobrada', action: 'Volver al inicio', amount: 'Cobrado' },
+  { title: 'Parte de trabajo', ref: 'PT–043', state: 'Sin facturar', action: 'Preparar factura', amount: 'Importe' },
+  { title: 'Factura', ref: 'F–043', state: 'Pendiente de cobro', action: 'Registrar cobro', amount: 'Por cobrar' },
+  { title: 'Factura', ref: 'F–043', state: 'Cobrada', action: 'Volver al inicio', amount: 'Cobrado' },
 ];
 ---
 <section class="desk" aria-labelledby="hero-title">
   <div class="site-container spread">
     <div class="pitch">
-      <h1 id="hero-title">¿Lo de ayer<br /> ya está<br /> <span>facturado?
+      <h1 id="hero-title">Agenda, partes<br /> y facturas<br /> <span>en una app.
         <svg aria-hidden="true" viewBox="0 0 425 26" fill="none">
           <path d="M5 22Q146 -2 415 10 Q337 6 248 18" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </span></h1>
-      <p>Tu equipo cierra el parte en el móvil. Tú ves qué queda por facturar y cobrar.</p>
+      <p><strong>Menos Líos es la app para empresas de instalaciones y mantenimiento.</strong> Asigna los avisos desde la oficina. El técnico completa el parte en el móvil con fotos y materiales. Tú ves qué falta por facturar y cobrar.</p>
       <div class="actions">
-        <a href="#demo-producto">Probar sin cuenta <ArrowDown size={18} aria-hidden="true" /></a>
-        <a href={demo.url}>Apuntarme a la demo</a>
+        <a href="#demo-producto">Probar un ejemplo <ArrowDown size={18} aria-hidden="true" /></a>
+        <a href={demo.url}>{demo.label}</a>
       </div>
     </div>
     <div class="scene" role="group" aria-label="Ejemplo interactivo de facturación" data-job>
@@ -34,7 +34,7 @@ const steps = [
             <div class="sheet" data-sheet hidden={i !== 0}>
               <div class="reference">EJEMPLO · {s.ref}</div>
               <p class="title">{s.title}</p>
-              <div class="job"><strong>Instalación de aire acondicionado</strong><br />C. del Mar, 14 · Mataró</div>
+              <div class="job"><strong>Montaje de luminarias</strong><br />Oficinas Brisa · Planta 2</div>
               <div class="total">{s.amount} <strong>780,00 €</strong></div>
               <div class="status">
                 <span class:list={['stamp', { paid: i === 2 }]}>{s.state}</span>
@@ -84,10 +84,11 @@ const steps = [
 <style>
   .desk { overflow: clip; }
   .spread { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: clamp(4rem,5.7vw,6.5rem); }
-  h1 { font-size: clamp(4rem,7vw,6.45rem); font-weight: 690; line-height: 1.015; letter-spacing: -.071em; color: #17241d; }
+  h1 { font-size: clamp(3.2rem,6.45vw,5.75rem); font-weight: 690; line-height: 1.015; letter-spacing: -.071em; color: #17241d; }
   h1 span { position: relative; }
   h1 svg { position: absolute; width: 102%; bottom: -.09em; left: 0; color: #399660; }
-  .pitch p { max-width: 39ch; color: #3e4841; line-height: 1.48; margin: 2.65rem 0 1.65rem; font-size: clamp(1.05rem,1.45vw,1.24rem); }
+  .pitch p { max-width: min(46ch, 94%); color: #3e4841; line-height: 1.48; margin: 2rem 0 1.45rem; font-size: clamp(1.05rem,1.45vw,1.24rem); }
+  .pitch strong { color: var(--primary); font-weight: 610; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.5rem; }
   .actions a { display: inline-flex; gap: 1rem; align-items: center; justify-content: center; min-height: 50px; font-size: .96rem; font-weight: 600; }
   .actions a:first-child { padding: .8rem 1.25rem; color: white; background: var(--primary); border-radius: .55rem; }
@@ -130,8 +131,8 @@ const steps = [
   @media(max-width: 68rem) { nav { display:block; } nav p { max-width:none; } }
   @media(max-width: 54rem) {
     .spread { grid-template-columns: 100%; padding-block: 3rem 2rem; gap: 3.75rem; max-width: 37rem; }
-    h1 { font-size: min(16vw,5.75rem); }
-    .pitch p { margin-block: 2rem 1.1rem; }
+    h1 { font-size: min(12.5vw,4.6rem); }
+    .pitch p { margin-block: 1.65rem 1.1rem; max-width: none; }
     .actions { column-gap: 1rem; }
     .actions a { font-size: .88rem; gap:.45rem; }
     .actions a:first-child { padding-inline: .85rem; }
