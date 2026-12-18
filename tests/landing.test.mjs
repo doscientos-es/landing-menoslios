@@ -10,12 +10,12 @@ const sector = await readFile(
 
 test('la landing utiliza la nueva marca y el dominio canónico', () => {
   assert.match(home, /<html lang="es"/)
-  assert.match(home, /<title>Software de gestión para empresas de servicios \| Menos Líos<\/title>/)
+  assert.match(home, /<title>Software para instalaciones y mantenimiento \| Menos Líos<\/title>/)
   assert.match(home, /rel="canonical" href="https:\/\/www\.menoslios\.com\/"/)
   assert.match(home, /property="og:site_name" content="Menos Líos"/)
   assert.match(
     home,
-    /name="twitter:title" content="Software de gestión para empresas de servicios \| Menos Líos"/,
+    /name="twitter:title" content="Software para instalaciones y mantenimiento \| Menos Líos"/,
   )
   assert.doesNotMatch(home, /Ábaco|PoolOps|MenosLios|Menos Lios|abaco-logo\.svg/)
   assert.doesNotMatch(home, /href="https:\/\/abaco\.doscientos\.es\//)
@@ -56,7 +56,7 @@ test('los sectores sin comparativa se generan correctamente', async () => {
   assert.doesNotMatch(climatizacion, /undefined/)
 })
 
-test('los CTA comerciales enlazan a la inscripción de la demo semanal', () => {
+test('los CTA comerciales enlazan a la inscripción de la demo grupal', () => {
   for (const [html, minimum] of [
     [home, 5],
     [sector, 4],
@@ -67,7 +67,7 @@ test('los CTA comerciales enlazan a la inscripción de la demo semanal', () => {
       ),
     ]
     assert.ok(links.length >= minimum)
-    for (const [, content] of links) assert.match(content, /Unirme a la siguiente demo/)
+    for (const [, content] of links) assert.match(content, /Reservar demo grupal/)
     assert.doesNotMatch(html, /href="https:\/\/abaco\.doscientos\.es\//)
   }
 })
@@ -80,25 +80,25 @@ test('las preguntas frecuentes enlazan al contacto de Doscientos', () => {
 
 test('la portada conserva el hero activo y sus secciones principales', () => {
   assert.match(home, /<main\b[^>]*id="contenido"/)
-  assert.match(home, /<img\b[^>]*src="\/producto\/agenda\.webp"[^>]*fetchpriority="high"/)
+  assert.match(home, /<img\b[^>]*src="\/sectores\/instalacion\.avif"[^>]*fetchpriority="high"/)
   assert.doesNotMatch(home, /\/fondo\.mp4/)
-  assert.match(home, /<h1[^>]*>Software de gestión para empresas de servicios<\/h1>/)
+  assert.match(home, /<h1[^>]*>Agenda, partes[\s\S]*?y facturas[\s\S]*?en una app\./)
   assert.equal((home.match(/<h1\b/g) ?? []).length, 1)
   assert.match(
     home,
-    /Organiza visitas y partes con fotos\. Ten claro lo pendiente de facturar y cobrar\./,
+    /El técnico completa el parte en el móvil con fotos y materiales\./,
   )
-  assert.match(home, /href="#demo-producto"[^>]*>\s*Probar un trabajo de ejemplo/)
-  assert.match(home, /id="sectores-title"[^>]*>¿Cuál es tu sector\?<\/h2>/)
-  assert.match(home, /id="pricing-title"[^>]*>Precios<\/h2>/)
+  assert.match(home, /href="#demo-producto"[^>]*>\s*Ver ejemplo/)
+  assert.match(home, /id="sectores-title"[^>]*>¿A qué os dedicáis\?<\/h2>/)
+  assert.match(home, /id="pricing-title"[^>]*>¿Cuánto cuesta Menos Líos\?<\/h2>/)
   assert.doesNotMatch(home, /<video\b[^>]*autoplay/)
   assert.match(home, /href="#contenido"[^>]*>Saltar al contenido/)
   assert.match(home, /<details\b[^>]*data-header-menu/)
   for (const step of [
-    'Presupuesta y envía',
-    'Organiza las visitas',
-    'Deja el parte hecho',
-    'Factura y sigue los cobros',
+    'Aceptar presupuesto',
+    'Asignar visita',
+    'Cerrar parte',
+    'Registrar saldo recibido',
   ]) {
     assert.ok(home.includes(step), step)
   }
@@ -120,23 +120,26 @@ test('la portada conserva el hero activo y sus secciones principales', () => {
 })
 
 test('el embudo separa alta, prueba interactiva y demo con el equipo', () => {
-  const signup = /href="https:\/\/app\.menoslios\.com\/registro"[^>]*>\s*Configurar mi empresa/
+  const signup = /href="https:\/\/app\.menoslios\.com\/registro"[^>]*>\s*Crear mi cuenta/
   const cal = /href="https:\/\/cal\.com\/demo-grupal-de-menoslios"/
   const hero = home.match(/<section[^>]*aria-labelledby="hero-title"[\s\S]*?<\/section>/)?.[0]
   const interactive = home.match(/<section[^>]*id="demo-producto"[\s\S]*?<\/section>/)?.[0]
   const close = home.match(/<section[^>]*id="alta"[\s\S]*?<\/section>/)?.[0]
   assert.ok(hero && interactive && close)
-  assert.match(hero, signup)
-  assert.match(hero, /href="#demo-producto"[^>]*>\s*Probar un trabajo de ejemplo/)
-  assert.doesNotMatch(hero, cal)
-  assert.match(interactive, /aquí mismo, sin cuenta/)
+  assert.doesNotMatch(hero, signup)
+  assert.match(hero, /href="#demo-producto"[^>]*>\s*Ver ejemplo/)
+  assert.match(hero, cal)
+  assert.match(interactive, /sin registrarte/)
+  for (const id of ['instalaciones', 'mantenimiento', 'limpieza']) {
+    assert.ok(interactive.includes('data-demo-case="' + id + '"'))
+  }
   assert.match(interactive, signup)
   assert.match(interactive, cal)
-  assert.match(close, signup)
+  assert.doesNotMatch(close, signup)
   assert.match(close, cal)
   assert.match(sector, signup)
   assert.ok(home.indexOf('id="demo-producto"') < home.indexOf('id="precios"'))
-  assert.ok(home.indexOf('id="precios"') < home.indexOf('id="asistente"'))
+  assert.ok(home.indexOf('id="asistente"') < home.indexOf('id="precios"'))
   assert.ok(home.indexOf('id="preguntas"') < home.indexOf('id="alta"'))
   assert.doesNotMatch(
     home,
@@ -229,7 +232,7 @@ test('la demo y los ejemplos secundarios son superficies independientes', () => 
   const demo = home.match(/<section[^>]+id="demo-producto"[\s\S]*?<\/section>/)?.[0]
   assert.ok(demo)
   assert.match(demo, /data-recorrido[^>]*aria-labelledby="demo-window-title"/)
-  assert.match(demo, /id="demo-window-title"[^>]*>Demo interactiva/)
+  assert.match(demo, /id="demo-window-title"[^>]*>Ejemplo interactivo/)
   assert.doesNotMatch(demo, /id="ejemplo-(?:ruta|trimestre)"/)
   assert.match(
     home,

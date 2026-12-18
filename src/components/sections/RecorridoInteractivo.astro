@@ -20,7 +20,7 @@ const [first] = demoCases;
   <div class="site-container walkthrough py-12 sm:py-18">
     <header class="mb-6 max-w-[55ch]">
       <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl" id="demo-producto-title">Del presupuesto al cobro.</h2>
-      <p class="mt-5 leading-relaxed text-gray-700 sm:text-lg">Elige un trabajo y prueba los cuatro pasos sin crear una cuenta. Los datos son de ejemplo.</p>
+      <p class="mt-5 leading-relaxed text-gray-700 sm:text-lg">Prueba un ejemplo sin registrarte.</p>
     </header>
 
     <div data-recorrido class="demo-window" role="group" aria-labelledby="demo-window-title">
@@ -31,9 +31,9 @@ const [first] = demoCases;
             <button type="button" class="case-choice" data-demo-case={item.id} aria-pressed={index === 0}>{item.name}</button>
           ))}
         </div>
-        <div class="my-4" aria-live="polite">
+        <div class="my-2 sm:my-4" aria-live="polite">
           <p data-demo-value="title" class="font-semibold">{first.title}</p>
-          <p data-demo-value="context" class="mt-1 text-sm leading-relaxed text-gray-700">{first.context}</p>
+          <p data-demo-value="context" class="mt-1 hidden text-sm leading-relaxed text-gray-700 sm:block">{first.context}</p>
         </div>
 
         <div class="demo-steps grid grid-cols-2 gap-x-2 gap-y-1 border-b border-primary/15 sm:grid-cols-4" role="tablist" aria-label="Pasos del trabajo">
@@ -217,6 +217,16 @@ const [first] = demoCases;
   .demo-window-bar { padding: 1rem clamp(.8rem, 3.5vw, 1.5rem); background: var(--primary); color: white; border-bottom: 1px solid #d6e3d3; border-radius: .4rem .4rem 0 0; font-weight: 650; font-size: .9rem; }
   .demo-window-body { padding: 1rem clamp(.8rem, 3.5vw, 1.5rem) 1rem; }
   .demo-window-reading { padding: 0 clamp(.8rem, 3.5vw, 1.5rem); }
+  @media(max-width: 40rem) {
+    #demo-producto { scroll-margin-top: 4.5rem; }
+    .walkthrough { padding-top: 1.25rem; }
+    .walkthrough header { margin-bottom: 1rem; }
+    .walkthrough header p { margin-top: .5rem; }
+    .demo-window-bar { padding-block: .6rem; }
+    .demo-window-body { padding-top: .5rem; }
+    [data-recorrido-panel] { padding-top: .75rem; }
+    [data-demo-value="title"] { font-size: .9rem; }
+  }
   .demo-step { color: var(--color-gray-700); box-shadow: inset 0 -2px transparent; }
   .demo-step:hover { background: var(--primary-light); }
   .demo-step[aria-selected="true"] { color: var(--primary); font-weight: 600; box-shadow: inset 0 -2px var(--primary); }
