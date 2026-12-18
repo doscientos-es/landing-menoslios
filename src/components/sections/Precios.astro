@@ -4,11 +4,11 @@ import { brand } from '../../config/brand';
 const app = new URL(brand.appLoginUrl).origin;
 // Group the coreFeatures available in the app's public pricing catalogue; add-ons are separate.
 const included = [
-  ['Clientes y presupuestos', 'Clientes, centros, catálogo, plantillas, envío y aceptación en línea.'],
-  ['Agenda y trabajo de campo', 'Planificación, trabajos, contratos recurrentes, visitas y partes.'],
-  ['Jornada', 'Horario personal y solicitudes de ausencia.'],
-  ['Facturación', 'Facturas, cobros y contabilidad básica.'],
-  ['Acceso y soporte', 'Permisos por rol y soporte por correo.'],
+  'Clientes y presupuestos',
+  'Agenda, visitas y partes de trabajo',
+  'Horario y solicitudes de ausencia',
+  'Facturas y seguimiento de cobros',
+  'Permisos y soporte por correo',
 ];
 ---
 
@@ -17,7 +17,7 @@ const included = [
     <div class="mb-7 sm:mb-9">
       <div>
         <h2 class="text-3xl font-semibold tracking-tight text-primary sm:text-5xl" id="pricing-title">¿Cuánto cuesta Menos Líos?</h2>
-        <p class="mt-3 max-w-[54ch] leading-relaxed text-gray-700">El plan base incluye a una persona. Añade usuarios y módulos para calcular tu cuota mensual o anual.</p>
+        <p class="mt-3 max-w-[54ch] leading-relaxed text-gray-700">Una persona incluida. Usuarios adicionales y módulos opcionales aparte.</p>
       </div>
     </div>
 
@@ -44,29 +44,28 @@ const included = [
             <p class="savings mt-3" data-price-savings hidden></p>
             <p class="mt-3 max-w-[42ch] text-sm leading-relaxed text-white/80" data-payment-charge></p>
           </div>
-          <button type="button" class="mt-4 min-h-11 text-sm font-medium underline underline-offset-4" data-pricing-retry hidden>Reintentar carga</button>
+          <button type="button" class="mt-4 mr-4 min-h-11 text-sm font-medium underline underline-offset-4" data-pricing-retry hidden>Reintentar carga</button>
+          <a class="details-cta mt-4" href={`${app}/precios`}>Configurar mi plan</a>
         </div>
         <div class="plan-aside">
           <h4 class="font-semibold">Incluido en la cuota base</h4>
-          <p class="mt-1 text-sm text-white/85">1 persona incluida.</p>
           <ul class="inclusions">
-            {included.map(([label, description]) => (
+            {included.map((label) => (
               <li>
                 <Check class="size-4 shrink-0 text-accent" aria-hidden="true" />
-                <div><strong>{label}</strong> <span class="text-white/85">{description}</span></div>
+                <span>{label}</span>
               </li>
             ))}
           </ul>
-          <p class="mt-5 max-w-[42ch] text-sm leading-relaxed text-white/85">Las personas adicionales y los módulos opcionales se contratan aparte. Calcula el total según lo que necesites.</p>
-          <a class="details-cta mt-4" href={`${app}/precios`}>Configurar mi plan</a>
+
         </div>
       </article>
       <article class="mt-5 grid items-center gap-2 border-t border-[#c8d4c6] pt-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6" aria-labelledby="lia-price-title">
         <div>
           <h3 class="font-semibold text-primary" id="lia-price-title">Lía · Módulo opcional</h3>
-          <p class="mt-1 max-w-[60ch] text-sm leading-relaxed text-gray-700">Incluye el asistente dentro de Menos Líos y el conector de consulta para ChatGPT. Sin coste adicional por el conector.</p>
+          <p class="mt-1 max-w-[60ch] text-sm leading-relaxed text-gray-700">Conector para ChatGPT incluido con Lía.</p>
         </div>
-        <a class="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 text-sm" href="#lia-en-chatgpt">Ver cómo funciona en ChatGPT</a>
+        <a class="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 text-sm" href="/mcp">Ver cómo funciona en ChatGPT</a>
       </article>
     </div>
     <p class="mt-4 text-sm text-gray-700">Importes sin IVA.</p>
@@ -74,7 +73,7 @@ const included = [
 </section>
 
 <style is:global>
-  .pricing{max-width:68rem}
+  .pricing{width:100%}
   .pricing .plan{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center;min-width:0;border-radius:.45rem;padding:clamp(1.1rem,3.3vw,2.1rem)}
   .pricing .plan{color:#fff;background:var(--primary)}
   .pricing .plan-main,.pricing .plan-aside{min-width:0}
@@ -144,7 +143,7 @@ const included = [
         if (fromRetry) periodGroup!.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
         retry.hidden = true;
       } catch {
-        status.textContent = 'No se pudieron cargar los precios. Reintenta o consulta el catálogo completo.';
+        status.textContent = 'Consulta el precio actualizado al configurar tu plan.';
         retry.hidden = false;
       } finally {
         retry.disabled = false;

@@ -1,151 +1,96 @@
 ---
-import { ArrowUpRight, Check, MessageSquare } from '@lucide/astro';
-
+import { ArrowUpRight, MessageCircle, FileText, Search, ClipboardCheck } from '@lucide/astro';
 const examples = [
-  {
-    name: 'Preparar un presupuesto',
-    prompt: 'Lía, prepara un presupuesto para el mantenimiento trimestral de Servicios Horizonte.',
-    result: 'Lía busca al cliente y prepara una propuesta con las partidas que le indiques. Tú revisas los importes antes de guardar el borrador.',
-  },
-  {
-    name: 'Buscar un presupuesto',
-    prompt: '¿Qué presupuestos de Servicios Horizonte siguen pendientes de respuesta?',
-    result: 'Lía busca entre los presupuestos a los que tienes acceso y te muestra los que siguen en estado enviado.',
-  },
-  {
-    name: 'Redactar un parte',
-    prompt: 'Cambié el filtro, comprobé la presión y hay que volver el martes.',
-    result: 'Desde el parte de la visita, Lía ordena tus notas en trabajo realizado, incidencias y próximos pasos. Puedes corregir el texto antes de añadirlo al borrador.',
-  },
+  { icon: ClipboardCheck, label: 'Parte', prompt: 'Cambié el filtro, comprobé la presión y hay que volver el martes.', title: 'Parte de mantenimiento', rows: ['Filtro sustituido', 'Presión comprobada', 'Próxima visita · Martes'] },
+  { icon: FileText, label: 'Presupuesto', prompt: 'Prepara un presupuesto para dos revisiones de 80 € cada una.', title: 'Borrador de presupuesto', rows: ['Revisión · 2 × 80 €', 'Subtotal · 160 €'] },
+  { icon: Search, label: 'Consulta', prompt: '¿Qué presupuestos de Servicios Horizonte siguen sin respuesta?', title: 'Servicios Horizonte', rows: ['PRE-041 · Revisión anual', 'Enviado · Pendiente de respuesta'] },
+];
+const integrations = [
+  ['google-calendar-logo.svg','Google Calendar','Visitas en tu calendario'],
+  ['google-contacts-logo.png','Contactos de Google','Importa clientes'],
+  ['microsoft-excel-logo.svg','Excel y CSV','Contactos y facturas'],
+  ['stripe-logo.svg','Stripe','Conexión disponible. Cobros aún inactivos.'],
 ];
 ---
-
-<section id="asistente" class="ai-section" aria-labelledby="ai-title">
-  <div class="site-container py-16 sm:py-22">
-    <div class="grid items-start gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
-      <div>
-        <h2 id="ai-title" class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Lía, tu asistente de IA</h2>
-        <p class="mt-4 max-w-[42ch] text-base leading-relaxed text-white/88 sm:text-lg">Dentro de Menos Líos, pídele a Lía que prepare un presupuesto, encuentre uno que ya enviaste o ponga en limpio las notas de una visita. Trabaja con los datos de tu empresa a los que tienes acceso.</p>
-        <p class="mt-6 flex max-w-[44ch] items-start gap-2 text-sm leading-relaxed text-white/90">
-          <Check class="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
-          Lía prepara la propuesta. Tú la revisas antes de guardar.
-        </p>
-        <a href="https://app.menoslios.com/precios" class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4">
-          Ver precios y módulos <ArrowUpRight class="size-4" aria-hidden="true" />
-        </a>
-      </div>
-      <div>
-        <div class="examples" aria-label="Ejemplos de Lía dentro de Menos Líos">
-          {examples.map(({ name, prompt, result }, i) => (
-            <details name="asistente-ejemplos" open={i === 0}>
-              <summary><span aria-hidden="true">0{i + 1}</span>{name}</summary>
-              <div class="example">
-                <blockquote>«{prompt}»</blockquote>
-                <p>{result}</p>
-              </div>
-            </details>
-          ))}
-        </div>
-        <article class="chatgpt mt-7" id="lia-en-chatgpt" aria-labelledby="chatgpt-title">
-          <h3 id="chatgpt-title" class="flex items-center gap-2 text-lg font-semibold sm:text-xl">
-            <MessageSquare class="size-5 shrink-0 text-accent" aria-hidden="true" />
-            También desde ChatGPT
-          </h3>
-          <p>Busca un cliente por nombre o pregunta «¿Qué trabajos tenemos mañana?». ChatGPT consulta los datos de la empresa que conectes, sin cambiar nada.</p>
-          <details class="chatgpt-setup">
-            <summary>Cómo conectar Menos Líos a ChatGPT</summary>
-            <div class="space-y-3 pb-2">
-              <p>Necesitas permisos de administración en Menos Líos, Lía activa y un espacio de ChatGPT que permita conectores personalizados. No hace falta contratar otro módulo de Menos Líos.</p>
-              <ol class="list-decimal space-y-2 ps-5 text-sm leading-relaxed">
-                <li>En ChatGPT web, abre Plugins y elige Añadir servidor MCP personalizado.</li>
-                <li>Pon «Menos Líos» como nombre, pega <code>https://mcp.menoslios.com/mcp</code> y elige OAuth.</li>
-                <li>Inicia sesión con tu cuenta de Menos Líos y autoriza la empresa que quieras consultar.</li>
-              </ol>
-              <a class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4" href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">
-                Guía de ChatGPT <ArrowUpRight class="size-4" aria-hidden="true" />
-              </a>
-            </div>
-          </details>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="integraciones" class="site-container py-14 sm:py-18" aria-labelledby="integrations-title">
-  <h2 id="integrations-title" class="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Integraciones</h2>
-  <div class="mt-6 grid gap-x-5 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
-    <article class="integration">
-      <img src="/integraciones/google-calendar-logo.svg" alt="" width="26" height="26" loading="lazy" decoding="async" />
-      <div>
-        <h3 class="text-lg font-medium">Google Calendar</h3>
-        <p>Conecta tu calendario para ver allí las visitas que te asignen en Menos Líos.</p>
-      </div>
-    </article>
-    <article class="integration">
-      <img src="/integraciones/google-contacts-logo.png" alt="" width="26" height="26" loading="lazy" decoding="async" class="rounded-full" />
-      <div>
-        <h3 class="text-lg font-medium">Contactos de Google</h3>
-        <p>Elige qué contactos de tu agenda quieres añadir como clientes.</p>
-      </div>
-    </article>
-    <article class="integration">
-      {/* Source: Microsoft Excel product page, app icon Icon-Excel-28x281. */}
-      <img src="/integraciones/microsoft-excel-logo.svg" alt="" width="26" height="26" loading="lazy" decoding="async" />
-      <div>
-        <h3 class="text-lg font-medium">Microsoft Excel y CSV</h3>
-        <p>Importa contactos desde Excel y abre los CSV de facturas en tu hoja de cálculo.</p>
-      </div>
-    </article>
-    <article class="integration">
-      <img src="/integraciones/stripe-logo.svg" alt="" width="26" height="26" loading="lazy" decoding="async" />
-      <div>
-        <h3 class="text-lg font-medium">Stripe</h3>
-        <p>Conecta la cuenta de tu empresa. Los cobros con Stripe aún no están activos.</p>
-      </div>
-    </article>
-  </div>
-  <section class="mt-8 grid items-start gap-5 border-t border-[#c8d4c6] pt-6 sm:grid-cols-2 sm:gap-8" aria-labelledby="supplier-documents-title">
+<section id="asistente" aria-labelledby="ai-title">
+  <div class="site-container assistant">
     <div>
-      <h3 id="supplier-documents-title" class="text-xl font-semibold tracking-tight text-primary">Importar materiales desde PDF</h3>
-      <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-[#37473b]">Estamos probando cómo llevar los materiales de tus compras al catálogo sin copiarlos a mano. Subes tu PDF, revisas las líneas que se han leído y eliges qué guardar. No necesitas conectar una cuenta del proveedor.</p>
+      <h2 id="ai-title">Cuéntaselo a Lía.</h2>
+      <p class="mt-4 max-w-[36ch] text-lg">Tu asistente de IA prepara partes y presupuestos. Tú los revisas antes de guardar.</p>
+      <a id="lia-en-chatgpt" href="/mcp"><MessageCircle size={19} aria-hidden="true" />Ver cómo funciona en ChatGPT <ArrowUpRight size={17} aria-hidden="true" /></a>
     </div>
-    <dl class="grid gap-4 text-sm leading-relaxed text-[#37473b] min-[440px]:grid-cols-2">
-      <div>
-        <dt class="mb-2 flex h-12 items-center">
-          {/* Official OBRAMAT asset from its technical sheet for Serie Porosa Pasta Blanca 25021448. */}
-          <img src="/integraciones/obramat-logo.jpg" alt="OBRAMAT" width="253" height="57" class="h-auto w-28" loading="lazy" decoding="async" />
-        </dt>
-        <dd>Presupuestos y facturas en PDF</dd>
+    <div class="conversation">
+      <div class="switch" role="group" aria-label="Ejemplos de Lía" hidden>
+        {examples.map(({label, icon: Icon}, i) => <button type="button" aria-pressed={i===0}><Icon size={16} aria-hidden="true" />{label}</button>)}
       </div>
-      <div>
-        <dt class="mb-2 flex h-12 items-center">
-          {/* Official Leroy Merlin Spain press kit: 0leroy-merlin-04.jpg. */}
-          <img src="/integraciones/leroy-merlin-logo.webp" alt="Leroy Merlin" width="256" height="154" class="h-10 w-auto bg-white" loading="lazy" decoding="async" />
-        </dt>
-        <dd>Facturas en PDF emitidas por Leroy Merlin</dd>
+      <div aria-live="polite">
+        {examples.map(({prompt, title, rows}, i) => (
+          <div class="example" hidden={i!==0}>
+            <p>{prompt}</p>
+            <div class="answer">
+              <strong><img alt="" src="/favicon.svg" height="27" width="27"/> Lía · Ejemplo</strong>
+              <h3>{title}</h3>
+              <ul>{rows.map(row => <li>{row}</li>)}</ul>
+            </div>
+          </div>
+        ))}
       </div>
-    </dl>
-  </section>
+    </div>
+  </div>
 </section>
-
+<section class="site-container py-12" id="integraciones" aria-labelledby="integrations-title">
+  <h2 id="integrations-title" class="text-3xl sm:text-4xl">Integraciones</h2>
+  <ul class="tools">
+    {integrations.map(([src, name, text]) => <li>
+      <img src={`/integraciones/${src}`} alt="" width="40" height="40" loading="lazy" />
+      <h3>{name}</h3><p>{text}</p>
+    </li>)}
+  </ul>
+  <details>
+    <summary>Importar materiales desde PDF · En pruebas</summary>
+    <div class="suppliers">
+      <img src="/integraciones/obramat-logo.jpg" alt="OBRAMAT" width="110" height="25" loading="lazy" />
+      <img src="/integraciones/leroy-merlin-logo.webp" alt="Leroy Merlin" width="75" height="45" loading="lazy" />
+      <p>Revisa las líneas de tus facturas o presupuestos de OBRAMAT y facturas de Leroy Merlin antes de añadirlas al catálogo.</p>
+    </div>
+  </details>
+</section>
+<script>
+  const picker = document.querySelector<HTMLElement>('#asistente .switch');
+  if (picker) {
+    const prompts = picker.querySelectorAll('button');
+    const examples = document.querySelectorAll<HTMLElement>('#asistente .example');
+    prompts.forEach((prompt,i) => prompt.addEventListener('click', () => {
+      prompts.forEach((button,j) => {
+        button.setAttribute('aria-pressed',String(i===j));
+        examples[j].hidden = i!==j;
+      });
+    }));
+    picker.hidden = false;
+  }
+</script>
 <style>
-  .ai-section{background:var(--primary);color:#fff}
-  .examples details{border-bottom:1px solid #698374}
-  .examples details:first-child{border-top:1px solid #698374}
-  .examples summary{display:flex;align-items:center;gap:.7rem;min-height:3.2rem;cursor:pointer;padding:.4rem .25rem;font-weight:550;list-style:none}
-  .examples summary::-webkit-details-marker{display:none}
-  .examples summary span{color:#c1ef9c;font-variant-numeric:tabular-nums;font-size:.75rem}
-  .examples summary::after{content:'+';margin-inline-start:auto;color:#c1ef9c;font-size:1.25rem;font-weight:400}
-  .examples details[open] summary::after{content:'−'}
-  .example{padding:0 .25rem .9rem 1.75rem}
-  .example blockquote{max-width:44ch;border-inline-start:2px solid #afdf88;margin:0;padding:.4rem .75rem;background:#2b4737;font-weight:500;color:white}
-  .example p{margin-top:.55rem;font-size:.9rem;line-height:1.5;color:#e7f0e8}
-  .chatgpt{border-top:1px solid #698374;padding-top:1.15rem;scroll-margin-top:6rem}
-  .chatgpt p{margin-top:.45rem;max-width:53ch;color:#e7f0e8;font-size:.925rem;line-height:1.55}
-  .chatgpt-setup summary{display:list-item;align-content:center;min-height:2.75rem;color:#c1ef9c;cursor:pointer;font-size:.875rem;font-weight:600}
-  .chatgpt-setup code{overflow-wrap:anywhere;color:#f4faef}
-  .integration{display:flex;gap:.8rem;padding:1.15rem 0;border-top:1px solid #c8d4c6;color:#263c2a}
-  .integration > img{width:26px;height:26px;flex:none}
-  .integration p{margin-top:.25rem;max-width:34ch;color:#37473b;font-size:.92rem;line-height:1.6}
+  #asistente { background:var(--primary); color:white; }
+  .assistant { display:grid; gap:2rem; align-items:center; padding-block:clamp(3rem,6vw,5.5rem); }
+  #ai-title { font-size:clamp(2.6rem,5vw,4.7rem); }
+  #lia-en-chatgpt { display:inline-flex; gap:.6rem; align-items:center; min-height:44px; margin-top:1.2rem; color:var(--accent); scroll-margin-top:8rem; }
+  #lia-en-chatgpt:hover { text-decoration:underline; }
+  .switch:not([hidden]),button,.answer strong,.suppliers { display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; }
+  button { font-size:.86rem; padding:.55rem .7rem; border:1px solid #ffffff50; min-height:44px; cursor:pointer; border-radius:.5rem; }
+  button[aria-pressed=true] { background:white; color:var(--primary); }
+  .example { margin-top:1.35rem; min-height:18rem; font-size:.94rem; color:var(--primary); }
+  .example p,.answer { width:fit-content; max-width:88%; padding:1rem 1.25rem; }
+  .example p { margin-left:auto; background:var(--accent); border-radius:1.35rem 1.35rem .15rem 1.35rem; }
+  .answer { margin-top:1rem; background:white; border-radius:1.35rem 1.35rem 1.35rem .15rem; }
+  .answer strong { font-size:.8rem; margin-bottom:.55rem; }
+  .answer li { padding-top:.35rem; font-size:.88rem; }
+  h3 { font-weight:650; }
+  .tools { margin-block:1.75rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; }
+  .tools img { height:40px; object-fit:contain; margin-bottom:.8rem; }
+  .tools p,.suppliers { font-size:.88rem; color:#465149; }
+  summary { cursor:pointer; border-top:1px solid #bdc3b9; padding:1rem 0; font-weight:550; }
+  .suppliers { gap:1.25rem; }
+  .suppliers p { max-width:56ch; }
+  @media(min-width:52rem) { .assistant { grid-template-columns:1fr 1fr; } .tools { grid-template-columns:repeat(4,1fr); } }
+  @media(max-width:33rem) { button :global(svg) { display:none; } button { font-size:.8rem; padding:.4rem; } }
 </style>

@@ -41,6 +41,20 @@ const breadcrumbs = [
       <a href="https://doscientos.es/contact" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white no-underline hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4">
         Hablar con Doscientos <ArrowRight aria-hidden="true" class="size-5" />
       </a>
+      <details class="mx-auto mt-8 max-w-2xl text-left">
+            <summary class="cursor-pointer py-3 font-semibold">Cómo conectar Menos Líos a ChatGPT</summary>
+            <div class="space-y-3 pb-2">
+              <p>Necesitas permisos de administración en Menos Líos, Lía activa y un espacio de ChatGPT que permita conectores personalizados. No hace falta contratar otro módulo de Menos Líos.</p>
+              <ol class="list-decimal space-y-2 ps-5 text-sm leading-relaxed">
+                <li>En ChatGPT web, abre Plugins y elige Añadir servidor MCP personalizado.</li>
+                <li>Pon «Menos Líos» como nombre, pega <code class="break-all">https://mcp.menoslios.com/mcp</code> y elige OAuth.</li>
+                <li>Inicia sesión con tu cuenta de Menos Líos y autoriza la empresa que quieras consultar.</li>
+              </ol>
+              <a class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4" href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">
+                Guía de ChatGPT <ArrowRight class="size-4" aria-hidden="true" />
+              </a>
+            </div>
+          </details>
     </section>
 
     <section aria-labelledby="features-title" class="bg-primary-light/40 py-16 sm:py-20">

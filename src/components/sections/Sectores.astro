@@ -1,35 +1,44 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight, Hammer, HardHat, Sparkles, Wrench } from '@lucide/astro';
 import { getCollection } from 'astro:content';
-import DemoLink from '../ui/DemoLink.astro';
-
-const sectores = (await getCollection('sectores')).sort((a, b) => a.data.orden - b.data.orden);
+const sectors = (await getCollection('sectores')).sort((a,b) => a.data.orden - b.data.orden);
+const photos = ['climatizacion','electricidad','fontaneria'];
+const icons: Record<string, typeof Hammer> = { instalaciones: HardHat, reformas: Hammer, mantenimiento: Wrench, limpieza: Sparkles };
 ---
-
-<section class="border-y border-primary/10 bg-background" id="sectores" aria-labelledby="sectores-title">
-  <div class="site-container py-14 sm:py-18">
-    <div class="grid gap-6 lg:grid-cols-[0.6fr_1.4fr] lg:gap-12">
-      <div>
-        <h2 id="sectores-title" class="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">¿A qué os dedicáis?</h2>
-        <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
-          <p class="text-sm text-gray-700">¿No está en la lista?</p>
-          <DemoLink class="!min-h-11 !px-3 !text-xs" />
-        </div>
-      </div>
-      <ul class="divide-y divide-primary/25 border-y border-primary/25">
-        {sectores.map(({ id, data }, i) => (
-          <li>
-            <a href={`/sectores/${id}`} class="group flex min-h-11 items-start gap-4 py-5 hover:text-primary">
-              <span class="pt-1 font-mono text-sm text-primary/75" aria-hidden="true">{String(i+1).padStart(2, '0')}</span>
-              <div class="grow">
-                <h3 class="text-xl tracking-tight font-semibold text-primary group-hover:underline">{data.titulo}</h3>
-                <p class="mt-1 text-sm leading-relaxed text-gray-700">{data.descripcion}</p>
-              </div>
-              <ArrowUpRight class="mt-1 size-6 shrink-0 text-primary motion-safe:transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+<section class="site-container py-14 sm:py-20" id="sectores" aria-labelledby="sectores-title">
+  <h2 id="sectores-title" class="mb-8 text-4xl sm:text-5xl">¿A qué os dedicáis?</h2>
+  <div class="photos">
+    {sectors.filter(s => photos.includes(s.id)).map(({id, data}) => (
+      <a href={`/sectores/${id}`}>
+        <img src={data.imagen} alt="" loading="lazy" decoding="async" />
+        <span>{data.titulo}<ArrowUpRight aria-hidden="true" /></span>
+      </a>
+    ))}
+  </div>
+  <div class="trades">
+    {sectors.filter(s => !photos.includes(s.id)).map(({id, data}) => {
+      const Icon = icons[id] ?? Wrench;
+      return <a href={`/sectores/${id}`}><Icon aria-hidden="true" size={21}/>{data.titulo}<ArrowUpRight size={17} aria-hidden="true" /></a>;
+    })}
   </div>
 </section>
+<style>
+  .photos,.trades { display:grid; gap:1rem; }
+  .photos { grid-template-columns:repeat(3,1fr); }
+  .photos a { position:relative; aspect-ratio:1.45; overflow:hidden; border-radius:.5rem; }
+  img { position:absolute; width:100%; height:100%; object-fit:cover; }
+  .photos span,.trades a { display:flex; align-items:center; gap:.55rem; font-weight:600; }
+  .photos span { position:absolute; inset:0; background:linear-gradient(transparent 25%,#071810ed); align-items:end; padding:clamp(1rem,2vw,1.6rem); font-size:clamp(1.25rem,2vw,1.75rem); letter-spacing:-.04em; color:white; }
+  a :global(svg:last-child) { margin-left:auto; flex:none; }
+  .trades { grid-template-columns:repeat(4,1fr); margin-top:1.3rem; }
+  .trades a { padding-block:1rem; border-bottom:1px solid #bdc3b9; }
+  a:hover { text-decoration:underline; text-underline-offset:.2em; }
+  @media(prefers-reduced-motion:no-preference) { img { transition:transform .35s ease; } a:hover img { transform:scale(1.05); } }
+  @media(max-width:48rem) {
+    .photos { grid-template-columns:1fr; gap:.6rem; }
+    .photos a { aspect-ratio:auto; height:7.8rem; }
+    .trades { grid-template-columns:repeat(2,1fr); gap:.25rem .75rem; font-size:.85rem; margin-top:.5rem; }
+    .trades a { gap:.3rem; }
+  }
+  @media(max-width:24rem) { .trades a :global(svg:last-child) { display:none; } }
+</style>

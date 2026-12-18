@@ -19,7 +19,7 @@ const steps = [
           <path d="M5 22Q146 -2 415 10 Q337 6 248 18" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </span></h1>
-      <p>Con Menos Líos, tu equipo cierra el parte desde el móvil. En la oficina ves qué trabajos quedan por facturar y qué clientes aún te deben dinero.</p>
+      <p>Tu equipo cierra el parte en el móvil. Tú ves qué queda por facturar y cobrar.</p>
       <div class="actions">
         <a href="#demo-producto">Probar sin cuenta <ArrowDown size={18} aria-hidden="true" /></a>
         <a href={demo.url}>Apuntarme a la demo</a>
@@ -28,7 +28,7 @@ const steps = [
     <div class="scene" role="group" aria-label="Ejemplo interactivo de facturación" data-job>
       <div class="file" aria-hidden="true"></div>
       <div class="paper">
-        <div class="head"><strong>{brand.name}</strong></div>
+        <div class="head"><strong><img src="/favicon.svg" width="28" height="28" alt="" />{brand.name}</strong></div>
         <div aria-live="polite" aria-atomic="true">
           {steps.map((s, i) => (
             <div class="sheet" data-sheet hidden={i !== 0}>
@@ -100,8 +100,9 @@ const steps = [
   .paper::after { content:''; position: absolute; inset: 100% 0 auto; height: 1.35cqw; background: linear-gradient(135deg,#fffefa 50%,transparent 51%) 0 0/2.5cqw 100%,linear-gradient(225deg,#fffefa 50%,transparent 51%) 0 0/2.5cqw 100%; margin-top: -1px; }
   .head, .total, .status { display:flex; align-items:center; justify-content:space-between; }
   .head, .reference, .total { font: 500 2.35cqw ui-monospace, monospace; }
-  .head { padding-bottom: 2cqw; border-bottom: 2px solid; }
-  .head strong { font: 740 3.5cqw Onest,sans-serif; letter-spacing: -.055em; }
+  .head { padding-bottom: 1cqw; border-bottom: 2px solid; }
+  .head strong img { width:5cqw; }
+  .head strong { display:flex; gap:.75cqw; align-items:center; font: 740 3.5cqw Onest,sans-serif; letter-spacing: -.055em; }
   .reference { margin-top: 3cqw; }
   .title { font-size: 4.8cqw; font-weight: 660; letter-spacing: -.055em; }
   .job { font-size: 2.85cqw; line-height: 1.55; padding: 3cqw 0; }
